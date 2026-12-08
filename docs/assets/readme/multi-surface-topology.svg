@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="Worka local-first multi-surface topology with standalone relay, WebRTC direct lane, iOS app, and single-note sharing">
+  <defs>
+    <filter id="sh4" x="-5%" y="-5%" width="110%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="426" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Local-First Multi-Surface &amp; Remote Access Topology</text>
+  <text x="36" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#475569">All business data and authorization stay on your machine — reach your desk from mobile or share a single live note with zero cloud DB.</text>
+
+  <!-- LEFT: Local Machine -->
+  <g filter="url(#sh4)">
+    <rect x="32" y="92" width="350" height="306" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+  <rect x="50" y="108" width="194" height="22" rx="11" fill="#2563eb"/>
+  <text x="147" y="122.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">YOUR MACHINE (AUTHORITY)</text>
+
+  <rect x="50" y="144" width="314" height="72" rx="10" fill="#1e293b"/>
+  <text x="66" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Worka + DeepSeek Harness</text>
+  <text x="66" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#cbd5e1">SQLite state · Notes · DSH sessions &amp; tools</text>
+  <text x="66" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#93c5fd">Final authz, CAS &amp; revocation enforced here</text>
+
+  <rect x="50" y="228" width="314" height="68" rx="10" fill="#1e293b"/>
+  <text x="66" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Local Desktop / Browser</text>
+  <text x="66" y="269" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#cbd5e1">Electron App (macOS arm64 / Windows x64)</text>
+  <text x="66" y="285" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#94a3b8">or localhost /workbench/ on existing DSH</text>
+
+  <rect x="50" y="308" width="314" height="72" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1"/>
+  <text x="66" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#eff6ff">worka-tunnel (Outbound Client)</text>
+  <text x="66" y="349" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#bfdbfe">Pinned Go binary (tunwg) · SHA-256 audited</text>
+  <text x="66" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#93c5fd">No open inbound firewall ports required</text>
+
+  <!-- CENTER: Transport Layer -->
+  <g filter="url(#sh4)">
+    <rect x="444" y="106" width="290" height="132" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  </g>
+  <rect x="460" y="120" width="166" height="20" rx="10" fill="#1d4ed8"/>
+  <text x="543" y="133.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#ffffff">STANDALONE HTTPS RELAY</text>
+  <text x="460" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Public Tunnel Routing</text>
+  <text x="460" y="179" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">• Zero business payload persistence</text>
+  <text x="460" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">• One-time QR pairing &amp; route lookup</text>
+  <text x="460" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">• Automatic tunnel reconnect</text>
+
+  <g filter="url(#sh4)">
+    <rect x="444" y="256" width="290" height="128" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  </g>
+  <rect x="460" y="270" width="184" height="20" rx="10" fill="#0f766e"/>
+  <text x="552" y="283.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#ffffff">DIRECT WEBRTC + CODE CACHE</text>
+  <text x="460" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Fast Owner Data Plane</text>
+  <text x="460" y="329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">• Parallel WebRTC &amp; HTTPS race</text>
+  <text x="460" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">• 750ms HTTPS fallback on stall</text>
+  <text x="460" y="363" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">• SHA-256 prefix JS/CSS cache (64 MiB)</text>
+
+  <!-- Connections Left <-> Center -->
+  <line x1="382" y1="172" x2="442" y2="172" stroke="#2563eb" stroke-width="2.2" marker-start="url(#arDark)" marker-end="url(#arDark)"/>
+  <line x1="382" y1="322" x2="442" y2="322" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5 3" marker-start="url(#arEmerald)" marker-end="url(#arEmerald)"/>
+
+  <!-- RIGHT: Remote Clients -->
+  <!-- Owner Phone / iOS / PWA -->
+  <g filter="url(#sh4)">
+    <rect x="796" y="92" width="372" height="154" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
+  <rect x="814" y="108" width="194" height="22" rx="11" fill="#0f172a"/>
+  <text x="911" y="122.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#ffffff">OWNER · iOS APP &amp; MOBILE PWA</text>
+  <text x="814" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Full Workbench on the Go</text>
+  <text x="814" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155">• QR device pairing · Keychain-backed credentials</text>
+  <text x="814" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155">• Local SQLite / IndexedDB cold-start recovery</text>
+  <text x="814" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155">• iOS Home/Lock-screen Widgets &amp; Mascot PiP</text>
+  <text x="814" y="229" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#2563eb">• Per-device instant revocation from host</text>
+
+  <!-- Guest Live Share -->
+  <g filter="url(#sh4)">
+    <rect x="796" y="264" width="372" height="134" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  </g>
+  <rect x="814" y="280" width="180" height="22" rx="11" fill="#be185d"/>
+  <text x="904" y="294.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#ffffff">GUEST · SINGLE-NOTE SHARE</text>
+  <text x="814" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Live Scoped Note URL</text>
+  <text x="814" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155">• Zero install — live data with CAS conflict checks</text>
+  <text x="814" y="363" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#334155">• Scoped to one note &amp; permitted actions only</text>
+  <text x="814" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#9f1239">• Closing or resetting link kills active streams</text>
+
+  <!-- Connections Center <-> Right -->
+  <line x1="734" y1="168" x2="794" y2="168" stroke="#2563eb" stroke-width="2.2" marker-start="url(#arDark)" marker-end="url(#arDark)"/>
+  <path d="M 734 322 C 764 322, 764 198, 794 198" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arEmerald)"/>
+  <path d="M 734 198 C 768 198, 768 332, 794 332" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arDark)"/>
+</svg>

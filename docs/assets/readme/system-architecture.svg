@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Worka and DeepSeek Harness layered system architecture">
+  <defs>
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="downArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Container -->
+  <rect x="2" y="2" width="1196" height="596" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#0f172a">System Architecture — Worka on DeepSeek Harness (DSH)</text>
+  <text x="36" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#475569">Clear ownership boundary: Worka owns the spatial canvas, notes, and durable state; DSH owns models, sessions, permissions, and processes.</text>
+
+  <!-- LAYER 1: Client Surfaces -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="84" width="1136" height="100" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
+  <rect x="46" y="96" width="142" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="117" y="110.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">1 · CLIENT SURFACES</text>
+  <text x="202" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#64748b">Shared React Web Shell · ResourceClient · Isolated Note Iframes · Protected Frontend Drafts</text>
+
+  <rect x="48" y="128" width="352" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Worka Desktop (Electron)</text>
+  <text x="64" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b">macOS arm64 &amp; Windows x64 · bundles Node, Bun, DSH</text>
+
+  <rect x="424" y="128" width="352" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="440" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Web &amp; Installable PWA</text>
+  <text x="440" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b">/workbench/ · Service Worker · IndexedDB working set</text>
+
+  <rect x="800" y="128" width="352" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="816" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Worka iOS (SwiftUI + WKWebView)</text>
+  <text x="816" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b">SharedWorkbench · SQLite cache · Widgets &amp; Mascot PiP</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="600" y1="184" x2="600" y2="210" stroke="#64748b" stroke-width="1.8" marker-end="url(#downArrow)"/>
+  <rect x="415" y="186" width="370" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="600" y="199.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">Typed RPC · Resource Streams · Direct WebRTC / HTTPS</text>
+
+  <!-- LAYER 2: Worka Host Plugin -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="214" width="1136" height="122" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  </g>
+  <rect x="46" y="226" width="214" height="22" rx="11" fill="#2563eb"/>
+  <text x="153" y="240.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">2 · WORKA PLUGIN (@realiz3r/worka)</text>
+  <text x="274" y="241" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#1e40af">Frozen narrow-capability facades (src/service.ts) · No mutable God-object exposed to extensions</text>
+
+  <rect x="48" y="258" width="258" height="64" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="62" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">RPC &amp; Dispatch Boundary</text>
+  <text x="62" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">src/rpc-methods.ts · dispatch/*</text>
+  <text x="62" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">Schema validation · caller admission</text>
+
+  <rect x="322" y="258" width="268" height="64" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="336" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Application Use Cases</text>
+  <text x="336" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">SessionApp · Queries · HomeAttention</text>
+  <text x="336" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">Prepare/send · RunNarrator · URI refs</text>
+
+  <rect x="606" y="258" width="268" height="64" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="620" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Domain Services</text>
+  <text x="620" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">Desktops · Notes · Canvas · Connections</text>
+  <text x="620" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">RecordResolver · Skills · Follow-up</text>
+
+  <rect x="890" y="258" width="262" height="64" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="904" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Extension Host &amp; Providers</text>
+  <text x="904" y="295" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">src/host.ts · provider-worker</text>
+  <text x="904" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">Child-process isolation · drain/unload</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="600" y1="336" x2="600" y2="360" stroke="#64748b" stroke-width="1.8" marker-end="url(#downArrow)"/>
+
+  <!-- LAYER 3: Runtime & Durable Storage -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="364" width="1136" height="106" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  </g>
+  <rect x="46" y="375" width="218" height="22" rx="11" fill="#7c3aed"/>
+  <text x="155" y="389.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">3 · DURABLE RUNTIME &amp; STORAGE</text>
+  <text x="278" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#5b21b6">Single-writer record worker · SQLite CAS · Idempotent receipts · Sleeping note workers</text>
+
+  <rect x="48" y="405" width="258" height="54" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="62" y="425" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Isolated Note Workers</text>
+  <text x="62" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">ABI 4 · Separate query/action workers</text>
+
+  <rect x="322" y="405" width="268" height="54" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="336" y="425" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Scheduler &amp; Execution Lanes</text>
+  <text x="336" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">SerialLanes · Action fences · Recovery</text>
+
+  <rect x="606" y="405" width="268" height="54" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="620" y="425" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">SQLite State &amp; Execution Store</text>
+  <text x="620" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">Hot catalogs · Cold records/note_db</text>
+
+  <rect x="890" y="405" width="262" height="54" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="904" y="425" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">File Memory (dataRoot/memory)</text>
+  <text x="904" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">soul.md · preferences · core · topics/</text>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="600" y1="470" x2="600" y2="494" stroke="#64748b" stroke-width="1.8" marker-end="url(#downArrow)"/>
+
+  <!-- LAYER 4: DeepSeek Harness (DSH) Host -->
+  <g filter="url(#softShadow)">
+    <rect x="32" y="498" width="1136" height="84" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+  <rect x="46" y="510" width="234" height="22" rx="11" fill="#334155"/>
+  <text x="163" y="524.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#f8fafc">4 · DEEPSEEK HARNESS (DSH HOST)</text>
+  <text x="294" y="525" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#94a3b8">Cordis service container · Authoritative owner of credentials, approvals, and OS processes</text>
+
+  <rect x="48" y="540" width="258" height="30" rx="8" fill="#1e293b"/>
+  <text x="177" y="559.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Models &amp; Relays (DSH · Codex · Claude)</text>
+
+  <rect x="322" y="540" width="268" height="30" rx="8" fill="#1e293b"/>
+  <text x="456" y="559.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Native Sessions &amp; JSONL Persistence</text>
+
+  <rect x="606" y="540" width="268" height="30" rx="8" fill="#1e293b"/>
+  <text x="740" y="559.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Tools, Sandbox Policy &amp; Approvals</text>
+
+  <rect x="890" y="540" width="262" height="30" rx="8" fill="#1e293b"/>
+  <text x="1021" y="559.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Credentials &amp; Subprocess Lifecycle</text>
+</svg>

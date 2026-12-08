@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-label="Worka file memory and daytime-nighttime attention consolidation loop">
+  <defs>
+    <filter id="sh3" x="-5%" y="-5%" width="110%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4338ca"/>
+    </marker>
+    <marker id="arTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="446" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#0f172a">File Memory &amp; Two-Beat Attention Loop</text>
+  <text x="36" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#475569">Plain Markdown memory under dataRoot/memory/ — captured with zero extra round-trips by day and surgically consolidated at night.</text>
+
+  <!-- LEFT: Daytime Loop -->
+  <g filter="url(#sh3)">
+    <rect x="32" y="88" width="356" height="330" rx="16" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  </g>
+  <rect x="48" y="104" width="154" height="22" rx="11" fill="#b45309"/>
+  <text x="125" y="118.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">DAYTIME · CAPTURE</text>
+
+  <rect x="48" y="138" width="324" height="76" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+  <text x="62" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Conversations &amp; Signals</text>
+  <text x="62" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">• Human turns advance session cursors</text>
+  <text x="62" y="195" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#92400e">• Trailing &lt;worka:remember&gt; -&gt; inbox.md</text>
+
+  <rect x="48" y="226" width="324" height="84" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+  <text x="62" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Home Proactive Wake Gate</text>
+  <text x="62" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">• HomeAttentionLog filters source changes</text>
+  <text x="62" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#334155">• /v1/decisions fast skip gate</text>
+  <text x="62" y="299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">• Emits visible digest or quiet capsule</text>
+
+  <rect x="48" y="322" width="324" height="80" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+  <text x="62" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Immediate Explicit Writes</text>
+  <text x="62" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">When asked to remember/forget, sessions call</text>
+  <text x="62" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#92400e">memory.write({ edits })</text>
+  <text x="62" y="393" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#64748b">and confirm only after atomic disk commit.</text>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="388" y1="250" x2="432" y2="250" stroke="#b45309" stroke-width="2.2" marker-end="url(#arAmber)"/>
+
+  <!-- CENTER: Nighttime Daydream -->
+  <g filter="url(#sh3)">
+    <rect x="438" y="88" width="324" height="330" rx="16" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  </g>
+  <rect x="454" y="104" width="212" height="22" rx="11" fill="#4338ca"/>
+  <text x="560" y="118.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">NIGHTTIME · DAYDREAM (03:00)</text>
+
+  <rect x="454" y="138" width="292" height="90" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="468" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Bounded Evidence Staging</text>
+  <text x="468" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">• FIFO inbox.md + human session turns</text>
+  <text x="468" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">• Pure worker chatter excluded</text>
+  <text x="468" y="211" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#4338ca">• Zero model calls on quiet nights</text>
+
+  <rect x="454" y="240" width="292" height="82" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="468" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Surgical Patch &amp; Validation</text>
+  <text x="468" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">• Prefers targeted edits over rewrites</text>
+  <text x="468" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">• Requires user-message provenance</text>
+  <text x="468" y="313" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">• Undo archive/daydream-&lt;runId&gt;/</text>
+
+  <rect x="454" y="334" width="292" height="68" rx="10" fill="#312e81"/>
+  <text x="468" y="355" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Morning Desk Briefing</text>
+  <text x="468" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#c7d2fe">Posted once on first Home open of the day</text>
+  <text x="468" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#c7d2fe">after overdue 03:00 catch-up settles.</text>
+
+  <!-- Arrow Center -> Right -->
+  <line x1="762" y1="250" x2="806" y2="250" stroke="#4338ca" stroke-width="2.2" marker-end="url(#arIndigo)"/>
+
+  <!-- RIGHT: Durable Markdown Memory Space -->
+  <g filter="url(#sh3)">
+    <rect x="812" y="88" width="356" height="330" rx="16" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  </g>
+  <rect x="828" y="104" width="194" height="22" rx="11" fill="#0f766e"/>
+  <text x="925" y="118.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">MARKDOWN MEMORY TREE</text>
+
+  <rect x="828" y="138" width="324" height="44" rx="9" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="842" y="157" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f766e">soul.md</text>
+  <text x="924" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">Home persona &amp; voice</text>
+  <text x="842" y="173" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b">Injected only into Home system sections</text>
+
+  <rect x="828" y="190" width="324" height="44" rx="9" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="842" y="209" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f766e">topics/preferences.md</text>
+  <text x="842" y="225" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b">Standing instructions &amp; autonomy principles</text>
+
+  <rect x="828" y="242" width="324" height="44" rx="9" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="842" y="261" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f766e">core.md  +  inbox.md</text>
+  <text x="842" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b">Topic pointer index + unmerged fresh captures</text>
+
+  <rect x="828" y="294" width="324" height="44" rx="9" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="842" y="313" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f766e">topics/&lt;readable-name&gt;.md</text>
+  <text x="842" y="329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748b">On-demand domain context &amp; know-how (&lt;= 8 KB)</text>
+
+  <rect x="828" y="348" width="324" height="54" rx="9" fill="#134e4a"/>
+  <text x="842" y="369" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Shared Across Every Session Type</text>
+  <text x="842" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#99f6e4">Home, notes, connections &amp; workers pick up updates</text>
+</svg>
