@@ -1,0 +1,68 @@
+{
+  "agents": [
+    {
+      "provider": "relay-claude",
+      "name": "Claude",
+      "package": "@anthropic-ai/claude-agent-sdk-darwin-arm64",
+      "version": "0.3.278",
+      "binary": "claude",
+      "sizeMB": 208,
+      "loginProbe": [
+        "auth",
+        "status",
+        "--json"
+      ]
+    },
+    {
+      "provider": "relay-codex",
+      "name": "Codex",
+      "package": "@openai/codex-darwin-arm64",
+      "version": "latest",
+      "releasePackage": "@openai/codex",
+      "binary": "vendor/aarch64-apple-darwin/bin/codex",
+      "sizeMB": 147,
+      "loginProbe": [
+        "login",
+        "status"
+      ]
+    },
+    {
+      "provider": "antigravity-acp",
+      "name": "Antigravity",
+      "kind": "plugin",
+      "package": "dsh-bundle-antigravity-host",
+      "version": "0.1.53",
+      "sizeMB": 1,
+      "resolved": "https://registry.npmjs.org/dsh-bundle-antigravity-host/-/dsh-bundle-antigravity-host-0.1.53.tgz",
+      "integrity": "sha512-I9yDZneDILvV4cM1KubuuetTi6aIjEpOgdO3MGAST1nDf3OHwTFL0bye7xf2EhCu0a2HosQXmmpdlpPkhI/eIA==",
+      "settingsSection": "antigravity-acp"
+    }
+  ],
+  "optionalPackages": [
+    {
+      "id": "libreoffice-kit",
+      "name": "LibreOfficeKit 文档预览",
+      "package": "@deepseek-ai/libreoffice-kit-darwin-arm64",
+      "version": "0.1.5",
+      "entry": "prebuilds.json",
+      "executable": "bin/libreoffice-kit",
+      "sizeMB": 148
+    },
+    {
+      "id": "sherpa-onnx",
+      "name": "SenseVoice 本地语音识别",
+      "package": "sherpa-onnx-darwin-arm64",
+      "version": "1.13.8",
+      "entry": "sherpa-onnx.node",
+      "sizeMB": 33
+    },
+    {
+      "id": "playwright-core",
+      "name": "Playwright 界面检查组件",
+      "package": "playwright-core",
+      "version": "1.63.0",
+      "entry": "index.mjs",
+      "sizeMB": 13
+    }
+  ]
+}

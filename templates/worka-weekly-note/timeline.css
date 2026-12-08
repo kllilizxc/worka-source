@@ -1,0 +1,23 @@
+.product-week { width: 100%; max-width: 48rem; margin: 0 auto; overflow-wrap: anywhere; }
+.week-navigation { display: flex; align-items: center; gap: 6px; width: fit-content; margin-bottom: 10px; font-size: var(--ui-text-small); }
+.week-navigation time, .week-timeline time { font-variant-numeric: tabular-nums; }
+.week-navigation button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--ui-radius-sm); }
+.week-navigation button:disabled { opacity: .3; }
+.product-week h2 { margin: 0 0 18px; font-size: clamp(19px, 2vw, 24px); font-weight: 650; line-height: 1.3; }
+.week-timeline { list-style: none; margin: 0; padding: 0; }
+.week-timeline li { position: relative; display: grid; grid-template-columns: 60px minmax(0,1fr) 32px; gap: 12px; padding: 4px 0 16px; }
+.week-timeline li:last-child { padding-bottom: 0; }
+.week-timeline li::before { content: ""; position: absolute; top: 12px; bottom: -12px; left: 58px; width: 1px; background: var(--border); }
+.week-timeline li:last-child::before { display: none; }
+.week-timeline li::after { content: ""; position: absolute; top: 11px; left: 55px; width: 7px; height: 7px; border-radius: 50%; background: var(--note-accent, var(--primary)); }
+.week-timeline time { padding-top: 2px; font-size: var(--ui-text-small); color: var(--muted-foreground); }
+.week-timeline h3 { margin: 0; font-weight: 600; font-size: var(--ui-text-body); line-height: 1.5; }
+.week-timeline p { margin: 3px 0 0; line-height: 1.55; color: var(--muted-foreground); font-size: var(--ui-text-body); }
+.week-timeline a { display: grid; place-items: center; align-self: start; min-height: 32px; color: var(--muted-foreground); border-radius: var(--ui-radius-sm); }
+.week-timeline a:hover { color: var(--note-accent, var(--primary)); background: var(--card); }
+@media (max-width: 680px) {
+  .week-navigation button, .week-timeline a { width: var(--ui-touch); min-height: var(--ui-touch); }
+  .week-timeline li { grid-template-columns: 57px minmax(0,1fr) var(--ui-touch); gap: 8px; }
+  .week-timeline li::before { left: 55px; }
+  .week-timeline li::after { left: 52px; }
+}

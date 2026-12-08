@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "vendor/dsh-conversation/src",
+    "vendor/dsh-layout/src",
+    "vendor/dsh-tool/src"
+  ],
+  "exclude": [],
+  "compilerOptions": {
+    "types": [
+      "bun"
+    ],
+    "paths": {
+      "@deepseek-ai/dsh-client-ui-conversation/client": [
+        "./vendor/dsh-conversation/src/client/index.ts"
+      ],
+      "@deepseek-ai/dsh-client-ui-layout/client": [
+        "./vendor/dsh-layout/src/client/index.ts"
+      ],
+      "@deepseek-ai/dsh-client-ui-tool/client": [
+        "./vendor/dsh-tool/src/client/index.ts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1174 @@
+@import '../shared/composer-identity-title.css';
+
+/* Native content retains its own scrolling, composer and interaction takeovers. */
+.native-conversation-popover {
+  --native-inline-start: max(24px, env(safe-area-inset-left, 0px));
+  --native-inline-end: max(24px, var(--ui-safe-right, env(safe-area-inset-right, 0px)));
+  --native-inline-offset: calc((var(--native-inline-start) - var(--native-inline-end)) / 2);
+  --native-side-space: calc(var(--native-inline-start) + var(--native-inline-end));
+  --native-width-rest: 1000px;
+  --native-width-peek: 1000px;
+  --native-width-expanded: 1000px;
+  --native-motion-width: var(--native-width-rest);
+  --native-resting-bottom-gap: max(16px, env(safe-area-inset-bottom, 0px));
+  --native-bottom-gap: max(4px, calc(var(--native-resting-bottom-gap) - var(--native-keyboard-occlusion, var(--native-keyboard-inset, 0px))));
+  --native-top-gap: 0px;
+  --native-frame-bleed-bottom: var(--native-bottom-gap);
+  --native-frame-bleed-inline: 32px;
+  --native-panel-bottom: var(--native-bottom-gap);
+  --native-panel-height: max(0px, calc(var(--native-visible-height, 100dvh) - var(--native-bottom-gap) - var(--native-top-gap, 0px)));
+  --native-message-height: max(0px, calc(var(--native-panel-height) - var(--native-header-height, 0px) - var(--native-accessory-height, 0px) - var(--native-composer-seat-height, 48px)));
+  --native-peek-height: min(var(--native-message-height), max(0px, calc(var(--native-preview-height) - var(--native-composer-seat-height))));
+  --native-reveal-height: 0px;
+  /* The reading plane behind an open conversation. Declared here, in the first rule of this selector: the production
+     bundler merges later same-selector rules into it and has dropped a lone `--chat-base` rule, which left the plane
+     transparent in the light theme (dark and notes set it on their own selectors below). */
+  --chat-base: var(--background);
+  position: fixed;
+  z-index: var(--z-conversation);
+  left: var(--native-inline-start);
+  right: var(--native-inline-end);
+  bottom: var(--native-panel-bottom);
+  /* Center via auto inline margins so no resting CSS transform flattens child iframe CABackdropLayer sampling on WebKit;
+     apply compositor translate only while the soft keyboard offsets the viewport. */
+  margin-bottom: 0;
+  margin-inline: auto;
+  translate: none;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--native-motion-width), calc(100vw - var(--native-side-space)));
+  max-width: calc(100vw - var(--native-side-space));
+  /* Empty sessions need the same viewport for command, model and access menus. */
+  height: var(--native-panel-height);
+  max-height: calc(var(--native-visible-height, 100dvh) - var(--native-panel-bottom));
+  min-height: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: translate 220ms ease, width 220ms ease;
+}
+.native-conversation-popover[data-presentation="peek"] { --native-motion-width: var(--native-width-peek); }
+.native-conversation-popover[data-presentation="expanded"], .native-conversation-popover[data-layout="window"] { --native-motion-width: var(--native-width-expanded); }
+/* Give the native split and fullscreen preview the available workspace. The
+   frame width is independent of the column being measured inside it. */
+.native-conversation-popover[data-rightbar] { --native-motion-width: 100vw; --native-frame-bleed-inline: 0px; }
+/* The same conversation frame occupies the right column while a note is open. */
+.native-conversation-popover:is([data-keyboard-open], [data-keyboard-moving]) {
+  translate: 0 calc(-1 * var(--native-keyboard-inset, 0px));
+}
+.native-conversation-popover[data-keyboard-translate]:not([data-split], [data-centered], [data-layout="window"]) {
+  --native-bottom-gap: var(--native-resting-bottom-gap);
+  --native-panel-height: max(0px, calc(var(--native-unoccluded-height, var(--native-visible-height, 100dvh)) - var(--native-bottom-gap) - var(--native-top-gap, 0px)));
+  max-height: calc(var(--native-unoccluded-height, var(--native-visible-height, 100dvh)) - var(--native-panel-bottom));
+}
+.native-conversation-popover[data-keyboard-open][data-keyboard-translate]:not([data-keyboard-moving], [data-split], [data-centered], [data-layout="window"]) {
+  bottom: calc(var(--native-panel-bottom) + var(--native-keyboard-inset, 0px));
+  translate: none;
+}
+.native-conversation-popover[data-split] {
+  --native-frame-bleed-bottom: 0px;
+  --native-frame-bleed-inline: 0px;
+  --native-panel-bottom: var(--note-expanded-bottom-inset, var(--note-expanded-block, 68px));
+  --native-panel-height: calc(var(--worka-viewport-height, var(--native-visible-height, 100dvh)) - var(--note-expanded-top-inset, var(--note-expanded-block, 68px)) - var(--native-panel-bottom));
+  left: auto; right: var(--note-expanded-inline-end, var(--note-expanded-inline)); margin-inline: 0;
+  width: var(--note-split-column-width); max-width: none; max-height: none;
+  box-sizing: border-box; padding: 0;
+  pointer-events: auto; transition: none;
+}
+.native-conversation-column-body, .native-conversation-column-aperture, .native-conversation-column-inner { display: contents; }
+.native-conversation-popover[data-split] .native-conversation-column-body {
+  position: absolute; inset: 0; display: block; box-sizing: border-box;
+  container: split-column / inline-size;
+  overflow: clip; border-radius: var(--ui-radius-xl);
+  box-shadow: var(--shadow-popover);
+}
+.native-conversation-popover[data-split] .native-conversation-column-aperture {
+  position: absolute; inset: 0; display: block; overflow: clip; border-radius: var(--ui-radius-xl);
+}
+.native-conversation-popover[data-split] .native-conversation-column-inner {
+  position: absolute; inset: 0; display: flex; flex-direction: column; box-sizing: border-box;
+  padding: 0 10px 10px; border-radius: inherit; background: var(--note-surface-bg, var(--background));
+  isolation: isolate; backface-visibility: hidden;
+}
+.native-conversation-popover[data-split] :is(.native-conversation-dome, .native-conversation-dome-solid, .native-conversation-sheet-glass, .native-conversation-peek-glass, .native-conversation-halo) { display: none; }
+.native-conversation-popover[data-split-preview] { width: calc(100vw - var(--note-expanded-inline-start, var(--note-expanded-inline)) - var(--note-expanded-inline-end, var(--note-expanded-inline))); }
+.native-conversation-popover[data-split-preview] .native-conversation-column-inner { padding: 0; }
+/* In the column the composer card keeps the column's 10px inset, on the solid sheet: its own shadow, no accent wash or redundant backdrop blur. */
+.native-conversation-popover[data-split] .native-conversation-composer-material { left: 10px; right: 10px; bottom: calc(10px + var(--native-composer-bottom, 0px)); }
+.native-conversation-popover[data-split][data-keyboard-open] .native-conversation-column-inner { padding: 0 8px 6px; }
+.native-conversation-popover[data-split][data-keyboard-open] .native-conversation-composer-material { left: 8px; right: 8px; bottom: calc(6px + var(--native-composer-bottom, 0px)); }
+.native-conversation-popover[data-split] .native-conversation-composer-plate { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.native-conversation-popover[data-split] .native-conversation-composer-plate::before { box-shadow: var(--ui-shadow-composer); }
+.native-conversation-popover[data-split] .native-conversation-composer-plate::after { box-shadow: var(--ui-shadow-composer-focus); }
+/* While the seat switches, host stand-ins carry it and the real panel waits in its destination. */
+.native-conversation-popover[data-seat-flight="open"] :is(.native-conversation-composer-material, .native-conversation-loading) { opacity: 0; }
+.native-conversation-popover[data-seat-flight="close"] :is(.native-conversation-column-body, .native-conversation-column-inner > *) { opacity: 0; }
+/* The card carries the tag between seats; a second flying tag would race it. */
+.native-conversation-popover[data-seat-flight] .native-conversation-identity-flight { opacity: 0; }
+.native-seat-sheet, .native-seat-card { position: fixed; left: 0; top: 0; z-index: var(--z-conversation); pointer-events: none; box-sizing: border-box; }
+.native-seat-sheet { overflow: clip; border-radius: var(--ui-radius-xl); }
+.native-seat-sheet-plane { position: absolute; inset: 0; border-radius: var(--ui-radius-xl); background: var(--background); box-shadow: var(--shadow-popover); will-change: transform, opacity; }
+.native-seat-card { transform-origin: 50% 0; will-change: transform; }
+.native-seat-card-half { position: absolute; top: -48px; bottom: -80px; overflow: hidden; }
+.native-seat-card-half[data-side="start"] { left: -80px; right: 50%; }
+.native-seat-card-half[data-side="end"] { left: 50%; right: -80px; }
+.native-seat-card-shadow {
+  position: absolute; top: 48px; bottom: 80px; width: 100%; box-sizing: border-box;
+  border-radius: var(--ui-radius-composer); corner-shape: round; box-shadow: var(--ui-shadow-composer); will-change: transform;
+}
+.native-seat-card[data-direction="close"] .native-seat-card-shadow {
+  color: var(--note-accent, var(--primary));
+  box-shadow: var(--ui-shadow-composer), var(--ui-shadow-composer-tint);
+}
+.native-seat-card-shadow[data-side="start"] { left: 80px; }
+.native-seat-card-shadow[data-side="end"] { right: 80px; }
+.native-seat-card-edge { position: absolute; top: 0; bottom: 0; width: 0; pointer-events: none; will-change: transform; }
+.native-seat-card-edge[data-side="start"] { left: 0; }
+.native-seat-card-edge[data-side="end"] { right: 0; }
+.native-seat-card-pill {
+  position: absolute; inset: 0; overflow: hidden; box-sizing: border-box;
+  border-radius: var(--ui-radius-composer); corner-shape: round; will-change: transform;
+}
+.native-seat-card-surface {
+  position: absolute; inset: 0; overflow: hidden; box-sizing: border-box;
+  border-radius: var(--ui-radius-composer); corner-shape: round; will-change: transform;
+  background: color-mix(in srgb, var(--background) 60%, var(--seat-column-bg, var(--background)));
+}
+.native-seat-card[data-tinted] .native-seat-card-tint {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: color-mix(in srgb, var(--note-accent, var(--primary)) var(--ui-composer-tint-strength), transparent);
+}
+.native-seat-card[data-direction="close"] .native-seat-card-surface {
+  background: color-mix(in srgb, var(--background) 82%, var(--card));
+}
+.native-seat-card-composer, .native-seat-card-chrome, .native-seat-card-mascot { position: absolute; inset: 0; pointer-events: none; will-change: opacity; }
+.native-seat-card-mascot-pill {
+  position: absolute; inset: 0; overflow: hidden; box-sizing: border-box;
+  border-radius: var(--ui-radius-composer); corner-shape: round; pointer-events: none; will-change: transform, opacity;
+}
+.native-seat-card-mascot-host { position: absolute; left: 0; bottom: 0; pointer-events: none; transform-origin: 0 100%; will-change: transform; }
+.native-seat-card-mascot-hint {
+  position: absolute; left: 72px; bottom: 0; box-sizing: border-box; padding-block: 17px;
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--ui-text-composer); line-height: 22px;
+  pointer-events: none; transform-origin: 0 100%; will-change: transform;
+}
+.native-seat-card-leading {
+  position: absolute; left: 6px; bottom: 6px; display: flex; align-items: flex-end; gap: 8px;
+  max-width: calc(100% - 122px); min-width: 0; pointer-events: none; transform-origin: 0 100%; will-change: transform;
+}
+.native-seat-card-label { flex: none; }
+.native-seat-card-hint { color: var(--muted-foreground); }
+.native-seat-card-more {
+  position: absolute; right: 66px; bottom: 6px; display: grid; place-items: center; width: var(--ui-touch); height: var(--ui-touch);
+  color: var(--muted-foreground); transform-origin: 50% 100%; will-change: transform;
+}
+.native-seat-card-send {
+  position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: var(--ui-touch); height: var(--ui-touch); border-radius: 50%;
+  color: color-mix(in srgb, var(--note-accent, var(--primary)) 55%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--note-accent, var(--primary)) 9%, transparent); transform-origin: 50% 100%; will-change: transform;
+}
+.native-conversation-popover[data-centered] {
+  /* Keep the composer centred and give its menus the space above that seat. */
+  --native-top-gap: 70px;
+  --native-frame-bleed-bottom: 0px;
+  --native-frame-bleed-inline: 0px;
+  --native-panel-height: max(0px, calc(var(--native-visible-height, 100dvh) / 2 + var(--native-composer-seat-height, 48px) / 2 - var(--native-top-gap, 70px)));
+  --native-panel-bottom: calc(var(--native-visible-height, 100dvh) / 2 - var(--native-composer-seat-height, 48px) / 2);
+}
+.native-conversation-popover[hidden] { display: none; }
+.native-conversation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+}
+.native-conversation-avatar { display: grid; flex: none; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: var(--primary); background: var(--accent); }
+.native-conversation-frame-wrap { position: relative; flex: 1 1 auto; min-height: 0; margin-inline: calc(-1 * var(--native-frame-bleed-inline, 0px)); margin-bottom: calc(-1 * var(--native-frame-bleed-bottom, 0px)); }
+.native-conversation-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; opacity: 1; transition: opacity var(--ui-duration) var(--ui-ease-out); }
+/* The loading row occupies the same seat, identity and frosted card as the live
+   composer. Only the quiet trailing activity indicator changes on connection. */
+.native-conversation-frame-wrap[data-loading] .native-conversation-frame { pointer-events: none; }
+.native-conversation-frame-wrap[data-loading]:not([data-retained-paint]) .native-conversation-frame { opacity: 0; transition: none; }
+.native-conversation-skeleton, .native-conversation-loading-label, .native-conversation-loading-hint, .native-conversation-loading-action { transition: opacity 120ms ease-out; }
+.native-conversation-skeleton[data-fading], .native-conversation-loading[data-fading] .native-conversation-loading-hint, .native-conversation-loading[data-fading] .native-conversation-loading-action { opacity: 0; }
+.native-conversation-popover[data-seat-flight] .native-conversation-loading[data-fading] :is(.native-conversation-loading-hint, .native-conversation-loading-action) { transition: none; }
+.native-conversation-loading:is([data-fading], [data-retained-paint])[data-tag-ready] .native-conversation-loading-label { opacity: 0; transition: none; }
+.native-conversation-loading[data-retained-paint] .native-conversation-loading-hint { visibility: hidden; transition: none; }
+.native-conversation-loading[data-retained-paint] .native-conversation-loading-action { visibility: hidden; }
+@starting-style { .native-conversation-loading-action { opacity: 0; } }
+.native-conversation-skeleton { position: absolute; inset: 0 var(--native-frame-bleed-inline, 0px) calc(max(var(--native-composer-seat-height, 48px), var(--native-overlay-height, 0px)) + var(--native-frame-bleed-bottom, 0px)); --worka-skeleton-delay: 560ms; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: var(--ui-gutter-compact); overflow: clip; pointer-events: none; }
+.native-conversation-popover[data-presentation="peek"] .native-conversation-skeleton { display: none; }
+.native-conversation-popover[data-split] .native-conversation-skeleton { --worka-skeleton-delay: var(--ui-duration-slow); }
+.native-conversation-popover[data-seat-flight] .native-conversation-skeleton { opacity: 0; }
+.native-conversation-skeleton[data-fading] :is(.worka-conversation-skeleton, .worka-conversation-skeleton-lines) { animation-play-state: paused; }
+/* The host has not loaded the incoming history yet. The shared skeleton's
+   pretend outgoing-message bubble is a dark rounded rectangle over the desk
+   during a Session open; keep only the neutral reply placeholders here.
+   The native iframe still uses the full conversation skeleton. */
+.native-conversation-skeleton .worka-conversation-skeleton-prompt { display: none; }
+/* The loading row is the native card's twin (InputBar .embedded): a 6px inset, the tag, the editor's 44px line and the send
+   button on its bottom row. At any card height (a cold 56px seat, a retained multiline draft) the tag, hint and spinner sit
+   where the live composer has them, and where the flying circle lands. */
+.native-conversation-loading { position: absolute; inset: auto var(--native-frame-bleed-inline, 0px) calc(var(--native-composer-bottom, 0px) + var(--native-frame-bleed-bottom, 0px)); z-index: 1; display: flex; align-items: flex-end; gap: 8px; height: var(--native-composer-height, 56px); min-height: 56px; box-sizing: border-box; padding: 6px; border-radius: var(--ui-radius-composer); background: transparent; color: var(--muted-foreground); pointer-events: none; }
+.native-conversation-loading-label { display: inline-flex; flex: none; align-items: center; gap: 8px; height: var(--ui-control); max-width: min(168px, calc(43% - 6px)); min-width: 0; margin: 6px 0 6px 6px; padding: 4px 12px 4px 4px; box-sizing: border-box; border-radius: var(--ui-radius-pill); color: var(--note-accent, var(--primary)); background: color-mix(in srgb, var(--note-accent, var(--primary)) 10%, transparent); }
+.native-conversation-popover[data-arriving] .native-conversation-loading-label { visibility: hidden; }
+.native-conversation-loading-label > span { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; }
+.native-conversation-loading-label > strong { font-size: var(--ui-text-small); font-weight: 650; }
+.native-conversation-loading-hint { flex: 1; min-width: 0; padding-block: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ui-text-composer); line-height: 22px; }
+/* With no identity tag, the live editor starts 22px in (14px card padding + 8px grid gap). */
+.native-conversation-loading-hint:first-child { margin-left: 16px; }
+.native-conversation-popover[data-mascot][data-presentation="expanded"] .native-conversation-loading-hint:first-child { margin-left: 60px; }
+.native-conversation-loading-action { display: grid; place-items: center; flex: none; width: var(--ui-touch); height: var(--ui-touch); border-radius: 50%; background: var(--hover); }
+/* The failure replaces the input hint in the same composer seat; its native
+   draft and editor stay in the retained iframe. Diagnostics remain opt-in. */
+.native-conversation-loading[data-error] { align-items: center; pointer-events: auto; }
+.native-conversation-error { flex: 1; min-width: 0; font-size: var(--ui-text-small); }
+.native-conversation-error > summary { display: flex; align-items: center; gap: 8px; min-height: var(--ui-control); padding: 0 4px; border-radius: var(--ui-radius-md); color: var(--foreground); cursor: pointer; list-style: none; }
+.native-conversation-error > summary::-webkit-details-marker { display: none; }
+.native-conversation-error > summary > svg { flex: none; color: var(--destructive); }
+.native-conversation-error > summary:hover { color: var(--foreground); background: var(--hover); }
+.native-conversation-error > summary:focus-visible { outline: var(--ui-ring-focus); outline-offset: 2px; }
+.native-conversation-error-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.native-conversation-error-copy > [role="alert"] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ui-text-body); }
+.native-conversation-error-hint { display: flex; align-items: center; gap: 4px; color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+.native-conversation-error-hint > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.native-conversation-error-hint > svg { flex: none; }
+.native-conversation-error[open] .native-conversation-error-hint > svg { rotate: 180deg; }
+.native-conversation-error-details { position: absolute; bottom: calc(100% + 8px); right: 0; width: min(360px, 100%); max-height: min(240px, 35dvh); box-sizing: border-box; padding: var(--ui-gutter-compact); border-radius: var(--ui-radius-lg); color: var(--foreground); }
+.native-conversation-error-details strong { font-size: var(--ui-text-body); font-weight: 600; }
+.native-conversation-error-details p { margin: 6px 0; color: var(--muted-foreground); }
+.native-conversation-error-details pre { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--ui-font-mono); font-size: var(--ui-text-small); color: var(--foreground); }
+.native-conversation-retry { flex: none; }
+@media (max-width: 680px), (pointer: coarse) {
+  .native-conversation-loading[data-error] { padding-block: 2px; }
+  .native-conversation-error > summary, .native-conversation-retry { min-height: var(--ui-touch); }
+}
+@media (max-width: 480px) {
+  .native-conversation-loading[data-error] { gap: 4px; }
+  .native-conversation-loading[data-error] .native-conversation-loading-label { max-width: 96px; }
+  .native-conversation-error > summary { gap: 4px; padding-inline: 0; }
+}
+@media (max-width: 680px) {
+  .native-conversation-header { gap: 2px; padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .native-conversation-popover { transition: none; }
+  .native-conversation-frame, .native-conversation-skeleton, .native-conversation-loading-label, .native-conversation-loading-hint, .native-conversation-loading-action { transition: none; }
+}
+/* Related run: collapsed by default so the conversation keeps its space. */
+.conversation-run-context { flex: 0 0 auto; max-height: 40%; overflow: auto; padding: 0 18px; background: var(--background); }
+.conversation-run-context summary { display: flex; align-items: center; gap: 6px; padding: 9px 0; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 600; cursor: pointer; }
+.conversation-run-context summary:focus-visible { outline-offset: 2px; border-radius: var(--ui-radius-sm); }
+.conversation-run-context-body { padding: 0 0 12px; }
+.conversation-run-context-note { margin: 0; color: var(--foreground, var(--foreground)); font-size: var(--ui-text-small); line-height: 1.5; }
+.native-conversation-popover:not([data-presentation="expanded"]) .conversation-run-context { visibility: hidden; }
+
+.conversation-references { flex: none; max-height: min(200px, 25dvh); overflow: auto; padding: 4px 12px; font-size: var(--ui-text-small); }
+.conversation-reference-title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.conversation-reference-title span, .conversation-references small { color: var(--muted-foreground); }
+.conversation-reference-items { display: flex; gap: 12px; overflow-x: auto; }
+.conversation-reference-items article { flex: 0 0 min(280px, 80%); min-width: 0; padding: 8px 0; }
+.conversation-reference-items p { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 72px; overflow: auto; margin: 4px 0; }
+.conversation-reference-screenshot img { display: block; max-width: 100%; height: auto; margin-block: 4px; }
+.conversation-reference-screenshot [role="alert"] { overflow-wrap: anywhere; }
+.conversation-reference-sources { display: flex; flex-wrap: wrap; gap: 4px; }
+.conversation-reference-source { max-width: 100%; min-width: 0; height: auto; padding-block: 4px; white-space: normal; text-align: start; }
+.conversation-reference-source > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.conversation-reference-source-icon { display: inline-flex; flex: none; }
+
+.conversation-accessories { flex: none; min-height: 0; }
+.native-conversation-avatar { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .native-conversation-popover { transition: none; }
+}
+/* Same native input and data contracts; conventional opaque window presentation. */
+.native-conversation-popover[data-layout="window"] {
+  --native-frame-bleed-bottom: 0px;
+  --native-frame-bleed-inline: 0px;
+  max-height: none;
+  background: var(--background);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: none;
+}
+.native-conversation-popover[data-layout="window"] .native-conversation-frame {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.native-conversation-header { flex-wrap: wrap; }
+
+.native-conversation-header[hidden] { display: none; }
+.native-conversation-header[data-home-return] { display: none; }
+.native-conversation-popover:is([data-presentation="expanded"], [data-reveal-moving]) .native-conversation-header[data-home-return]:not([hidden]) {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--ui-gutter-compact) var(--ui-gutter-compact) 0;
+  translate: 0 var(--native-keyboard-top-compensate, 0px);
+  pointer-events: none;
+}
+:root[data-corner-status="top-bar"] .native-conversation-popover:is([data-presentation="expanded"], [data-reveal-moving]) .native-conversation-header[data-home-return]:not([hidden]) {
+  top: var(--worka-top-controls-offset);
+  padding-top: 0;
+  padding-right: var(--ui-corner-status-inline);
+}
+@media (min-width: 769px) {
+  .native-conversation-popover:is([data-presentation="expanded"], [data-reveal-moving]) .native-conversation-header[data-home-return]:not([hidden]) {
+    top: max(12px, env(safe-area-inset-top, 0px));
+    left: auto;
+    right: calc(max(16px, env(safe-area-inset-right, 0px)) - (100vw - 100%) / 2);
+    padding: 0;
+  }
+}
+.native-conversation-home-return, .native-conversation-scroll-bottom { width: var(--ui-touch); height: var(--ui-touch); flex: none; pointer-events: none; }
+.native-conversation-popover[data-presentation="expanded"] :is(.native-conversation-home-return, .native-conversation-scroll-bottom) { pointer-events: auto; }
+/* Only the visual carrier flies over the canvas; the editor remains in its native seat. */
+.native-conversation-identity-flight { position: absolute; left: 16px; bottom: calc(var(--native-composer-bottom, 0px) + 16px); z-index: 3; display: flex; align-items: center; gap: 7px; pointer-events: none; }
+/* Keep the measured seat on the centred composer's leading edge as the reveal
+   exchanges its animated translate for the final layout width. */
+.native-conversation-popover[data-reveal-motion] .native-conversation-identity-flight {
+  margin-left: calc((var(--native-identity-layout-width, var(--native-composer-layout-width)) - var(--native-composer-layout-width)) / 2);
+}
+.native-conversation-identity-flight > * { opacity: 0; }
+.native-conversation-identity-flight .native-conversation-avatar { width: 24px; height: 24px; box-shadow: var(--shadow-card); }
+/* A broad, rounded ribbon keeps its wave visible at the 24px identity size.
+   Its right-centre pivot stays on the avatar centre as the flight turns and stretches. */
+.native-conversation-identity-tail { position: absolute; left: -42px; top: -6px; width: 54px; height: 36px; opacity: 0; background: inherit; transform-origin: 100% 50%; clip-path:var(--worka-tail-shape); }
+.native-conversation-identity-flight .native-conversation-avatar > :not(.native-conversation-identity-tail) { position: relative; }
+[data-worka-identity-exit] .native-conversation-identity-tail { display: none; }
+
+/* The canvas is outside the native iframe. Material must sample it here, not
+   inside that document; neither this parent nor the frame may form a filter root. */
+:root[data-theme="dark"] .native-conversation-popover { --chat-base:var(--card); }
+:root .native-conversation-popover[data-note], :root[data-theme="dark"] .native-conversation-popover[data-note] { --chat-base:var(--background); }
+/* Feathered local glass hands off to the reading plane. The tint and its sibling
+   filters share the existing reveal clock; other conversations keep solid fill. */
+.native-conversation-dome,
+.native-conversation-dome-solid {
+  position: absolute; left: calc(50% - var(--native-inline-offset, 0px)); bottom: calc(-1 * var(--native-bottom-gap));
+  width: 100vw; height: var(--native-unoccluded-height, calc(var(--native-visible-height, 100dvh) + var(--native-keyboard-inset, 0px))); transform: translateX(-50%); translate: 0 var(--native-keyboard-inset, 0px);
+  contain: strict; pointer-events: none; background: var(--chat-base); opacity: 0;
+}
+.native-conversation-dome-solid { display: none; }
+.native-conversation-popover[data-reading-bridge="out"] .native-conversation-dome-solid { display: block; }
+/* Keep these siblings mounted so changing the preference never replaces a
+   moving track. Only visible Home reading surfaces enable backdrop sampling. */
+.native-conversation-sheet-glass,
+.native-conversation-sheet-blur {
+  display: none; position: absolute; left: calc(50% - var(--native-inline-offset, 0px)); bottom: calc(-1 * var(--native-bottom-gap));
+  width: 100vw; transform: translateX(-50%); translate: 0 var(--native-keyboard-inset, 0px); contain: strict; pointer-events: none; opacity: 0;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.native-conversation-sheet-glass {
+  height: var(--native-unoccluded-height, calc(var(--native-visible-height, 100dvh) + var(--native-keyboard-inset, 0px)));
+}
+.native-conversation-sheet-glass > canvas {
+  display: block; width: 100%; height: 100%; pointer-events: none;
+}
+.native-conversation-sheet-blur[data-strength="soft"] {
+  height: var(--native-unoccluded-height, calc(var(--native-visible-height, 100dvh) + var(--native-keyboard-inset, 0px)));
+  --ui-conversation-sheet-blur: var(--ui-conversation-sheet-blur-soft);
+}
+.native-conversation-sheet-blur[data-strength="medium"] {
+  height: calc(var(--native-unoccluded-height, calc(var(--native-visible-height, 100dvh) + var(--native-keyboard-inset, 0px))) * .7);
+  --ui-conversation-sheet-blur: var(--ui-conversation-sheet-blur-medium);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%); /* design-allow: alpha-only mask gradient */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%); /* design-allow: alpha-only mask gradient */
+}
+.native-conversation-sheet-blur[data-strength="strong"] {
+  height: calc(var(--native-unoccluded-height, calc(var(--native-visible-height, 100dvh) + var(--native-keyboard-inset, 0px))) * .38);
+  --ui-conversation-sheet-blur: var(--ui-conversation-sheet-blur-strong);
+  mask-image: linear-gradient(to bottom, transparent, #000 60%); /* design-allow: alpha-only mask gradient */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); /* design-allow: alpha-only mask gradient */
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @supports ((mask-image: linear-gradient(transparent, #000)) or (-webkit-mask-image: linear-gradient(transparent, #000))) {
+    .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]):where(:not([data-reading-bridge="solid"], [data-mascot-expanded-blur="false"], [data-split], [data-centered], [data-layout="window"], [data-annotating])) .native-conversation-dome {
+      background: linear-gradient(to top,
+        color-mix(in srgb, var(--ui-conversation-sheet-tint) 98%, transparent) 0%,
+        color-mix(in srgb, var(--ui-conversation-sheet-tint) 78%, transparent) 32%,
+        color-mix(in srgb, var(--ui-conversation-sheet-tint) 48%, transparent) 65%,
+        color-mix(in srgb, var(--ui-conversation-sheet-tint) 20%, transparent) 100%);
+    }
+    .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]):where(:is([data-presentation="expanded"], [data-reading-moving], [data-dragging], [data-sheet-height]):not([data-reading-bridge="solid"], [data-mascot-expanded-blur="false"], [data-split], [data-centered], [data-layout="window"], [data-annotating])) .native-conversation-sheet-blur {
+      display: block;
+      backdrop-filter: var(--ui-conversation-sheet-blur); -webkit-backdrop-filter: var(--ui-conversation-sheet-blur);
+    }
+    body:not(:has(.note-detail-layer:not([hidden]))) .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]):where(:is([data-presentation="expanded"], [data-reading-moving], [data-dragging], [data-sheet-height]):not([data-reading-bridge="solid"], [data-mascot-expanded-blur="false"], [data-split], [data-centered], [data-layout="window"], [data-annotating])) .native-conversation-sheet-glass[data-ready] {
+      display: block;
+    }
+    body:not(:has(.note-detail-layer:not([hidden]))) .native-conversation-sheet-glass[data-ready] ~ .native-conversation-sheet-blur {
+      display: none;
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+  }
+}
+@media (pointer: coarse) {
+  .native-conversation-sheet-blur[data-strength="medium"] {
+    height: var(--native-unoccluded-height, calc(var(--native-visible-height, 100dvh) + var(--native-keyboard-inset, 0px)));
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]):where(:is([data-presentation="expanded"], [data-reading-moving], [data-dragging], [data-sheet-height])) .native-conversation-sheet-blur:is([data-strength="soft"], [data-strength="strong"]) {
+    display: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]) .native-conversation-dome { background: var(--chat-base); }
+  .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]) :is(.native-conversation-sheet-glass, .native-conversation-sheet-blur),
+  .native-conversation-popover[data-reading-bridge="out"] .native-conversation-dome-solid {
+    display: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+}
+/* Captured DOM overlays cannot sample the desktop; their renderer owns blur. */
+.desktop-canvas > .desktop-overlay-surface .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]) .native-conversation-dome { background: var(--chat-base); }
+.desktop-canvas > .desktop-overlay-surface .native-conversation-popover:is([data-mascot], [data-reading-bridge="out"]) :is(.native-conversation-sheet-glass, .native-conversation-sheet-blur),
+.desktop-canvas > .desktop-overlay-surface .native-conversation-popover[data-reading-bridge="out"] .native-conversation-dome-solid {
+  display: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.native-conversation-peek-glass {
+  position: absolute; left: 50%; bottom: calc(-1 * var(--native-bottom-gap)); transform: translateX(-50%);
+  /* A soft fan rises from the composer to the viewport's midpoint. Explicit
+     radii reach zero alpha at the crown and sides, without a rectangular rim. */
+  width: min(1400px, 100vw); height: calc(var(--native-visible-height, 100dvh) / 2);
+  pointer-events: none; opacity: 0; overflow: hidden;
+  mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 40%, #000c 65%, transparent 100%); /* design-allow: alpha-only mask gradient */
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 40%, #000c 65%, transparent 100%); /* design-allow: alpha-only mask gradient */
+  background: var(--ui-conversation-glass);
+  backdrop-filter: var(--ui-conversation-blur); -webkit-backdrop-filter: var(--ui-conversation-blur);
+}
+.native-conversation-peek-glass > canvas {
+  position: absolute; left: 50%; bottom: calc(var(--native-bottom-gap) - var(--native-panel-bottom) - var(--native-keyboard-inset, 0px));
+  transform: translateX(-50%); width: 100vw; height: 100dvh; visibility: hidden; pointer-events: none;
+}
+body:not(:has(.note-detail-layer:not([hidden]))) .native-conversation-popover:not([data-mascot]) .native-conversation-peek-glass[data-ready] {
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+body:not(:has(.note-detail-layer:not([hidden]))) .native-conversation-popover:not([data-mascot]) .native-conversation-peek-glass[data-ready] > canvas { visibility: visible; }
+body:not(:has(.note-detail-layer:not([hidden]))) .native-conversation-popover:not([data-mascot]) .native-conversation-peek-glass[data-ready]::after {
+  content: ""; position: absolute; inset: 0; background: var(--ui-conversation-glass); pointer-events: none;
+}
+/* Mascot popup bubbles (unread stack and hover preview) share one tight radial frosted cushion, fading on the exact same 180ms clock as the bubble. */
+.native-conversation-popover[data-mascot] .native-conversation-peek-glass {
+  display: none;
+}
+.native-conversation-popover[data-mascot]:not([data-centered], [data-layout="window"], [data-annotating])::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--native-composer-height, 56px) - 8px);
+  transform: translateX(-50%);
+  width: calc(var(--native-mascot-blur-width, 120px) + 40px);
+  height: calc(var(--native-mascot-blur-height, 0px) + 24px);
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, var(--chat-base) 34%, transparent) 0%, color-mix(in srgb, var(--chat-base) 12%, transparent) 52%, transparent 100%);
+  backdrop-filter: var(--ui-conversation-sheet-blur-medium);
+  -webkit-backdrop-filter: var(--ui-conversation-sheet-blur-medium);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 22%, #0007 58%, transparent 100%); /* design-allow: alpha-only mask gradient */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 22%, #0007 58%, transparent 100%); /* design-allow: alpha-only mask gradient */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ui-duration) var(--ui-ease-out), visibility 0s linear var(--ui-duration);
+}
+.native-conversation-popover[data-mascot][data-mascot-bubble-open]:not([data-presentation="expanded"], [data-mascot-expanded-blur="false"], [data-centered], [data-layout="window"], [data-annotating])::before {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--ui-duration) var(--ui-ease-out), visibility 0s;
+}
+.native-conversation-popover:is([data-mascot], [data-presentation="expanded"]) .native-conversation-halo {
+  visibility: hidden;
+}
+.native-conversation-halo {
+  position: absolute; left: calc((100% - var(--native-rightbar-width, 0px)) / 2); bottom: calc(var(--native-composer-bottom, 0px) - 36px);
+  width: min(960px, 110vw); height: 300px; pointer-events: none; opacity: 0;
+  transform: translateX(-50%); transform-origin: 50% 100%;
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--note-accent, var(--primary)) 10%, transparent), transparent 72%);
+}
+.native-conversation-popover[data-centered] :is(.native-conversation-dome, .native-conversation-dome-solid, .native-conversation-sheet-glass, .native-conversation-peek-glass, .native-conversation-halo),
+.native-conversation-popover[data-layout="window"] :is(.native-conversation-dome, .native-conversation-dome-solid, .native-conversation-sheet-glass, .native-conversation-peek-glass, .native-conversation-halo) { opacity: 0; }
+/* The auxiliary cards use the same glass as other floating surfaces. Their
+   fill and transcript blur stay in the iframe; this plate samples the desktop.
+   A solid reading column needs no second filter. */
+.native-conversation-dock-material {
+  display: none; position: absolute;
+  left: calc((100% - var(--native-rightbar-width, 0px)) / 2 + var(--native-composer-shift, 0px));
+  transform: translateX(-50%); pointer-events: none; border-radius: var(--ui-radius-xl);
+  -webkit-backdrop-filter: var(--ui-material-blur); backdrop-filter: var(--ui-material-blur);
+}
+.native-conversation-popover:not([data-split], [data-centered], [data-layout="window"], [data-seat-flight], [data-reveal-moving], [data-annotating]):not([data-mascot]:not([data-presentation="expanded"])) .native-conversation-dock-material[data-live][data-measured] {
+  display: block;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .native-conversation-dock-material { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Each side draws its visible half plus the same 80px overhang used for clipping its outer shadow.
+   The inner rounded end stays beyond the centre clip, including when the seat is shifted. Widening slides the halves
+   apart: no clip-path or width animates, so fill, shadow and native controls stay together whichever thread runs
+   them. The halves' clips never move, so each backdrop filter has one moving edge, its own rounded box.
+   Each side is two layers: a plate (blur and shadow) and a face (fill and tint). Both plates paint before either
+   face, so the end plate's backdrop never contains the start side's fill, which would show as a seam. */
+.native-conversation-composer-material {
+  position:absolute; inset:auto 0 var(--native-composer-bottom,0px); height:var(--native-composer-height,56px);
+  right:var(--native-rightbar-width,0px);
+  pointer-events:none; container-type:inline-size;
+}
+/* The resident native card publishes its layout before paint. A loading
+   surface uses the host dimensions until the native card owns the view. */
+.native-conversation-composer-material[data-live] { height:var(--native-live-composer-height,var(--native-composer-height,56px)); }
+/* Home swaps only the composer material. The existing reading masks and page surface stay intact.
+   Keep the expanded material height through reveal motion too so multiline drafts shrink smoothly with inputOpacity instead of snapping to 56px on frame 1 of close. */
+.native-conversation-popover[data-mascot]:not([data-presentation="expanded"], [data-reveal-moving], [data-mascot-candidate]) .native-conversation-composer-material { height: 56px; }
+.native-conversation-popover[data-mascot] :is(.native-conversation-composer-plate, .native-conversation-composer-face) { transform-origin: 50% 100%; }
+/* Keep only the unclipped outer shadow in the host once settled in expanded overlay mode so the native card above the messages owns fill/blur without clipping its side glow at the iframe boundary. */
+.native-conversation-popover:not([data-mascot], [data-split], [data-centered], [data-layout="window"], [data-reveal-moving], [data-dragging])[data-presentation="expanded"] .native-conversation-composer-material[data-live] :is(.native-conversation-composer-face, .native-conversation-composer-tint) {
+  opacity: 0;
+}
+.native-conversation-popover:not([data-mascot], [data-split], [data-centered], [data-layout="window"], [data-reveal-moving], [data-dragging])[data-presentation="expanded"] .native-conversation-composer-material[data-live] .native-conversation-composer-plate {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+/* Mascot bodies draw on .native-mascot-surface; a glass body paints the shared frosted material on that same moving surface so tilt, hop and rounded-head radius stay unified. */
+.native-conversation-popover[data-mascot]:not([data-mascot-bridge]) .native-conversation-composer-material > :not(.native-mascot-surface) { opacity: 0; }
+.native-conversation-popover[data-mascot-bridge] .native-conversation-composer-material > .native-conversation-board-start { opacity: 0; }
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge]) .native-conversation-composer-plate { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.native-conversation-popover[data-mascot-bridge] .native-conversation-composer-plate::before,
+.native-conversation-popover[data-mascot-bridge] .native-conversation-composer-plate::after { opacity: 0; transition: none; }
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge]) .native-mascot-surface:not([data-mascot-body="cloud"]) {
+  border-radius: var(--ui-radius-composer);
+  background: color-mix(in srgb, var(--background) 1%, transparent);
+  backdrop-filter: var(--ui-composer-blur);
+  -webkit-backdrop-filter: var(--ui-composer-blur);
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge]) .native-mascot-surface::before,
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge]) .native-mascot-surface::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  border-radius: var(--ui-radius-composer);
+  color: var(--native-tint-accent, var(--note-accent, var(--primary)));
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-body="cloud"] .native-mascot-surface::before,
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-body="cloud"] .native-mascot-surface::after {
+  top: 10px;
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-body="cloud"] .native-mascot-surface::before {
+  background: color-mix(in srgb, var(--background) 1%, transparent);
+  backdrop-filter: var(--ui-composer-blur); -webkit-backdrop-filter: var(--ui-composer-blur);
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge]) .native-mascot-surface::before {
+  box-shadow: var(--ui-shadow-composer), var(--ui-shadow-composer-tint);
+  transition: box-shadow var(--ui-duration-slow) var(--ui-ease-out);
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-material="glass"]:not([data-mascot-body="cloud"]) .native-mascot-surface,
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-body="cloud"][data-mascot-material="glass"] .native-mascot-surface::before {
+  background: color-mix(in srgb, color-mix(in srgb, var(--native-tint-accent, var(--note-accent, var(--primary))) 12%, var(--background)) 36%, transparent);
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge]) .native-mascot-surface > .mascot-body-canvas {
+  transition: opacity var(--ui-duration-fast) var(--ui-ease-out);
+}
+.native-conversation-popover {
+  --native-mascot-solid-blur-opacity: .48;
+}
+:root:not([data-theme="dark"]) .native-conversation-popover {
+  --native-mascot-solid-blur-opacity: .84;
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-material="solid"][data-mascot-composer-blur="true"] .native-mascot-surface > .mascot-body-canvas {
+  opacity: var(--native-mascot-solid-blur-opacity);
+}
+/* The bridge's mascot mix drives canvas ink on the reveal's own frame, preserving the blurred solid body's resting factor. */
+.native-conversation-popover[data-mascot-bridge] .native-mascot-surface > :is(.mascot-body-canvas, .mascot-eyes-canvas, .mascot-sweat-canvas) {
+  opacity: var(--native-mascot-mix, 1);
+  transition: none;
+}
+.native-conversation-popover[data-mascot-bridge][data-mascot-material="solid"][data-mascot-composer-blur="true"] .native-conversation-surface > .mascot-body-canvas,
+.native-conversation-popover[data-mascot-bridge][data-mascot-material="solid"][data-mascot-composer-blur="true"] .native-mascot-surface > .mascot-body-canvas {
+  opacity: calc(var(--native-mascot-solid-blur-opacity) * var(--native-mascot-mix, 1));
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-composer-blur="false"] .native-mascot-surface,
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-composer-blur="false"] .native-mascot-surface::before {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-material="glass"][data-mascot-composer-blur="false"]:not([data-mascot-body="cloud"]) .native-mascot-surface,
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge])[data-mascot-body="cloud"][data-mascot-material="glass"][data-mascot-composer-blur="false"] .native-mascot-surface::before {
+  background: color-mix(in srgb, var(--native-tint-accent, var(--note-accent, var(--primary))) var(--ui-composer-tint-strength), var(--background));
+}
+.native-conversation-popover:is([data-mascot], [data-mascot-bridge]) .native-mascot-surface::after {
+  box-shadow: var(--ui-shadow-composer-focus), var(--ui-shadow-composer-tint-focus);
+  opacity: 0; transition: opacity var(--ui-duration-slow) var(--ui-ease-out);
+}
+.native-conversation-popover[data-presentation="expanded"]:not([data-split]) :is(.native-mascot-surface, .native-conversation-composer-plate)::before {
+  box-shadow: var(--ui-shadow-composer);
+}
+.native-conversation-popover[data-presentation="expanded"]:not([data-split]) :is(.native-mascot-surface, .native-conversation-composer-plate)::after {
+  box-shadow: var(--ui-shadow-composer-focus);
+}
+.native-conversation-popover[data-mascot][data-composer-focused]:not([data-presentation="preview"]) .native-mascot-surface::after {
+  opacity: 1;
+}
+/* When the in-frame surface paints the body and eyes above messages, keep only the unclipped outer shadow in the host so left/right shadow glow never clips at the iframe edge. */
+.native-conversation-popover[data-mascot] .native-mascot-surface[data-shadow-only] > canvas {
+  visibility: hidden;
+}
+.native-conversation-popover[data-mascot] .native-mascot-surface[data-shadow-only],
+.native-conversation-popover[data-mascot] .native-mascot-surface[data-shadow-only]::before {
+  background: transparent !important;
+}
+.native-conversation-popover[data-mascot]:not([data-reveal-moving]) .native-mascot-surface[data-shadow-only],
+.native-conversation-popover[data-mascot]:not([data-reveal-moving]) .native-mascot-surface[data-shadow-only]::before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.native-conversation-popover[data-mascot] .native-conversation-identity-flight { visibility: hidden; }
+.native-mascot-surface { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); transform-origin: 50% 100%; width: 64px; height: 56px; contain: style; pointer-events: none; }
+/* Keep the ornament beside the top-anchored 64×56 face, including while the composer stretches or grows taller. */
+.native-mascot-loading {
+  position: absolute; left: 58px; top: -10px; z-index: 2;
+  width: 20px; height: 20px; pointer-events: none;
+  color: var(--muted-foreground);
+  opacity: 0; transform: scale(.72); transform-origin: 25% 85%;
+  transition: opacity var(--ui-duration) var(--ui-ease-out), transform var(--ui-duration-slow) var(--ui-ease-out);
+}
+.native-mascot-surface[data-loading] > .native-mascot-loading { opacity: 1; transform: scale(1); }
+.native-mascot-loading-wheel {
+  display: block; position: relative; width: 100%; height: 100%;
+  animation: native-mascot-loading-spin calc(var(--ui-duration) * 6) steps(12, end) infinite;
+  animation-play-state: paused;
+}
+.native-mascot-surface[data-loading] .native-mascot-loading-wheel { animation-play-state: running; }
+.native-mascot-loading-wheel > span {
+  position: absolute; left: 9px; top: 0; width: 2px; height: 5px;
+  border-radius: var(--ui-radius-pill); background: currentColor; transform-origin: 1px 10px;
+}
+@keyframes native-mascot-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .native-mascot-loading { transition: none; }
+  .native-mascot-loading-wheel { animation: none; }
+}
+.native-conversation-popover[data-mascot] .native-conversation-loading-label { visibility: hidden; }
+.native-conversation-popover[data-mascot]:not([data-presentation="expanded"]) :is(.native-conversation-loading-action, .native-conversation-loading-hint) { visibility: hidden; }
+/* Two rounded windows intersect at the same left and right ends as the
+   plates. Their child cancels their combined offset to sample the desk in place. */
+.native-conversation-board-start, .native-conversation-board-end {
+  position:absolute; inset:0; overflow:hidden; border-radius:var(--ui-radius-composer);
+}
+.native-conversation-board-start {
+  --board-side: max(0px, calc((100% - var(--native-composer-max)) / 2));
+  translate:var(--board-side) 0;
+}
+.native-conversation-board-end { translate:calc(-2 * var(--board-side)) 0; }
+.native-conversation-board-glass { position:absolute; inset:0; visibility:hidden; translate:var(--board-side) 0; }
+.native-conversation-board-glass canvas {
+  position:absolute; left:calc(50% + var(--native-rightbar-width,0px) / 2 - 50vw - var(--native-inline-offset, 0px)); bottom:0;
+  translate:0 var(--native-panel-bottom);
+  margin-bottom:calc(0px - var(--native-composer-bottom, 0px) - var(--native-keyboard-inset, 0px));
+  width:100vw; height:100dvh; transition:translate 220ms ease;
+}
+.native-conversation-popover:is([data-split], [data-seat-flight], [data-seat-switching]) .native-conversation-board-glass canvas { transition:none; }
+/* A visible note stays behind the native plates throughout its open and close.
+   Home's glass mascot uses the real CSS backdrop-filter so desktop ranges,
+   cards and lively head tilts refract accurately without a downsampled board copy. */
+body:not(:has(.note-detail-layer:not([hidden]))) .native-conversation-popover:not([data-mascot], [data-presentation="expanded"], [data-split], [data-layout="window"]) .native-conversation-board-glass[data-ready] { visibility:visible; }
+body:not(:has(.note-detail-layer:not([hidden]))) .native-conversation-popover:not([data-mascot], [data-presentation="expanded"], [data-split], [data-layout="window"]) .native-conversation-composer-material:has(.native-conversation-board-glass[data-ready]) .native-conversation-composer-plate {
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .native-conversation-board-glass canvas { transition:none; }
+}
+.native-conversation-composer-half { position:absolute; top:-48px; bottom:-80px; overflow:hidden; }
+.native-conversation-composer-half[data-side="start"] { left:-80px; right:50%; }
+.native-conversation-composer-half[data-side="end"] { left:50%; right:-80px; }
+:is(.native-conversation-composer-plate, .native-conversation-composer-face) {
+  position:absolute; top:48px; bottom:80px; width:calc(50cqw + 80px); box-sizing:border-box;
+  border-radius:var(--ui-radius-composer);
+}
+.native-conversation-composer-plate { backdrop-filter: var(--ui-material-blur); -webkit-backdrop-filter: var(--ui-material-blur); }
+.native-conversation-composer-face { background: var(--ui-material-float); }
+/* At rest each end sits half the presentation's composer width from the centre; the reveal owns these translates while
+   it runs. */
+:is(.native-conversation-composer-plate, .native-conversation-composer-face)[data-side="start"] { left:80px; translate: calc((100cqw - min(var(--native-composer-max), 100cqw)) / 2) 0; }
+:is(.native-conversation-composer-plate, .native-conversation-composer-face)[data-side="end"] { right:80px; translate: calc((min(var(--native-composer-max), 100cqw) - 100cqw) / 2) 0; }
+/* Shadows are their own layers, so lifting, focusing and settling fades instead of switching. */
+.native-conversation-composer-plate::before, .native-conversation-composer-plate::after {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+  color:var(--native-tint-accent, var(--note-accent, var(--primary)));
+  transition: opacity var(--ui-duration-slow) var(--ui-ease-out);
+}
+.native-conversation-composer-plate::before { box-shadow:var(--ui-shadow-composer), var(--ui-shadow-composer-tint); }
+.native-conversation-composer-plate::after { box-shadow:var(--ui-shadow-composer-focus), var(--ui-shadow-composer-tint-focus); opacity:0; }
+.native-conversation-loading {
+  right: calc(var(--native-frame-bleed-inline, 0px) + var(--native-rightbar-width, 0px));
+  max-width: calc(100% - 2 * var(--native-frame-bleed-inline, 0px) - var(--native-rightbar-width, 0px));
+  width: var(--native-composer-layout-width, var(--native-composer-width));
+  margin-inline: auto;
+  translate: var(--native-composer-shift, 0px) 0;
+}
+.native-conversation-loading:not([data-fading]) { pointer-events: auto; cursor: pointer; }
+.native-conversation-popover[data-mascot][data-presentation="preview"] .native-conversation-loading { width: 64px; }
+.native-conversation-composer-tint {
+  position: absolute; inset: 0; border-radius: inherit; opacity: 0;
+  background: color-mix(in srgb, var(--native-tint-accent, var(--note-accent, var(--primary))) var(--ui-composer-tint-strength), transparent);
+}
+/* Focus never recolours the box: it lifts a little, nothing more. The caret and the label already say where you are.
+   Escape can collapse while retaining editor focus; a collapsed composer keeps its resting shadow. */
+.native-conversation-popover[data-composer-focused]:not([data-presentation="preview"]) .native-conversation-composer-plate::before { opacity:0; }
+.native-conversation-popover[data-composer-focused]:not([data-presentation="preview"]) .native-conversation-composer-plate::after { opacity:1; }
+/* The box is taller than what shows at rest: only the visible parts take pointer events, so the canvas above the
+   composer stays clickable. The wrap itself slides down by the hidden height, so its own box covers the space under the
+   composer (the empty desk's ways in, the strip above the home bar). Only its counter-moved content answers, and the
+   wrap's clip limits that to the part actually on screen. */
+.native-conversation-popover { pointer-events:none; }
+.native-conversation-popover[data-layout="window"], .native-conversation-frame-content, .conversation-accessories, .native-conversation-header { pointer-events:auto; }
+/* A fixed clipping plane travels upward. Its content counter-translates,
+   keeping native pixels and the composer in place with no per-frame layout. */
+.native-conversation-popover[data-presentation="peek"] { --native-reveal-height: var(--native-peek-height); }
+.native-conversation-popover[data-mascot][data-presentation="peek"]:not([data-mascot-messages-open]) { --native-reveal-height: 0px; }
+.native-conversation-popover[data-presentation="expanded"] { --native-reveal-height: var(--native-message-height); }
+.native-conversation-popover {
+  --native-stack-reveal-height: 0px;
+  --native-hidden-messages: max(0px, calc(var(--native-message-height) - max(var(--native-reveal-height), var(--native-stack-reveal-height))));
+  --native-hidden-content: max(0px, min(var(--native-hidden-messages), calc(var(--native-message-height) + var(--native-composer-seat-height) + var(--native-frame-bleed-bottom, 0px) - var(--native-overlay-height, 0px))));
+  --native-edge-fade: 36px;
+}
+.native-conversation-popover[data-mascot-stack] {
+  --native-stack-reveal-height: min(var(--native-message-height), var(--native-mascot-stack-height, 0px));
+}
+.native-conversation-popover .native-conversation-frame-wrap {
+  overflow: clip; transform: translate3d(0, var(--native-hidden-content), 0);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--native-edge-fade));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--native-edge-fade));
+}
+.native-conversation-frame-content { position: absolute; inset: 0; transform: translate3d(0, calc(-1 * var(--native-hidden-content)), 0); }
+/* At rest the frame shows only the composer's column; the rest of its width is
+   empty and must not take clicks meant for controls beside the composer. While the
+   reveal moves, the composer's ends still travel outside that column. */
+.native-conversation-popover[data-presentation="preview"]:not([data-composer-overlay], [data-rightbar], [data-reveal-moving]) .native-conversation-frame-content {
+  --native-frame-usable: calc(100% - 2 * var(--native-frame-bleed-inline, 0px));
+  --native-composer-inline: calc((100% - min(var(--native-composer-layout-width, var(--native-composer-max)), var(--native-frame-usable))) / 2);
+  clip-path: inset(0 max(0px, calc(var(--native-composer-inline) - var(--native-composer-shift, 0px))) var(--native-frame-bleed-bottom, 0px) max(0px, calc(var(--native-composer-inline) + var(--native-composer-shift, 0px))));
+}
+.native-conversation-popover[data-presentation="peek"]:not([data-mascot], [data-composer-overlay], [data-rightbar], [data-reveal-moving]) .native-conversation-frame-content {
+  --native-frame-usable: calc(100% - 2 * var(--native-frame-bleed-inline, 0px));
+  --native-composer-inline: calc((100% - min(max(720px, var(--native-composer-layout-width, var(--native-composer-max))), var(--native-frame-usable))) / 2);
+  clip-path: inset(0 max(0px, calc(var(--native-composer-inline) - var(--native-composer-shift, 0px))) var(--native-frame-bleed-bottom, 0px) max(0px, calc(var(--native-composer-inline) + var(--native-composer-shift, 0px))));
+}
+/* Resting and hovered Home keep the 360px editor layout internally, while only the
+   64px face or 360px peek bar occupies the bottom card band. Keep the canvas beside
+   that card clickable, while letting any unread stack or dock links above the card
+   use their wider band without clipping on landing. */
+.native-conversation-popover[data-mascot]:is([data-presentation="preview"], [data-presentation="peek"]):not([data-composer-overlay], [data-rightbar], [data-reveal-moving]) .native-conversation-frame-content {
+  --native-frame-usable: calc(100% - 2 * var(--native-frame-bleed-inline, 0px));
+  --native-stack-inline: calc((100% - min(max(var(--native-mascot-stack-width, 0px), min(max(var(--native-mascot-dock-width, 0px), var(--native-composer-max)), var(--native-frame-usable))), 100%)) / 2);
+  --native-face-inline: calc((100% - min(var(--native-composer-max), var(--native-frame-usable))) / 2);
+  --native-stack-start: min(var(--native-stack-inline), var(--native-face-inline));
+  --native-stack-end: max(calc(100% - var(--native-stack-inline)), min(calc(100% - var(--native-frame-bleed-inline, 0px)), calc(var(--native-face-inline) + max(var(--native-mascot-dock-width, 0px), var(--native-composer-max)))));
+  --native-face-bottom: calc(100% - var(--native-frame-bleed-bottom, 0px));
+  --native-stack-bottom: min(var(--native-face-bottom), calc(100% - var(--native-composer-height, 56px) + 14px - var(--native-composer-bottom, 0px) - var(--native-frame-bleed-bottom, 0px)));
+  clip-path: polygon(var(--native-stack-start) 0, var(--native-stack-end) 0,
+    var(--native-stack-end) var(--native-stack-bottom), calc(100% - var(--native-face-inline)) var(--native-stack-bottom),
+    calc(100% - var(--native-face-inline)) var(--native-face-bottom), var(--native-face-inline) var(--native-face-bottom),
+    var(--native-face-inline) var(--native-stack-bottom), var(--native-stack-start) var(--native-stack-bottom));
+}
+/* At rest the moving edge sits on the composer. Its message fade must not
+   dim the tag/editor/buttons or create an unnecessary masked paint layer. */
+.native-conversation-popover[data-presentation="preview"] .native-conversation-frame-wrap,
+.native-conversation-popover[data-split] .native-conversation-frame-wrap,
+.native-conversation-popover[data-layout="window"] .native-conversation-frame-wrap,
+.native-conversation-popover[data-composer-overlay] .native-conversation-frame-wrap,
+.native-conversation-popover[data-content-focused] .native-conversation-frame-wrap,
+/* The native history carries this fade on its own moving edge, so it can never dim the composer or switch on and off. */
+.native-conversation-popover[data-native-edge] .native-conversation-frame-wrap { mask-image: none; -webkit-mask-image: none; }
+/* Release parent mask, clip and identity transforms once expanded or showing a preview overlay at rest so iOS WKWebView allows child iframe CABackdropLayer sampling. */
+.native-conversation-popover:is([data-presentation="expanded"], [data-presentation="preview"][data-composer-overlay]):not([data-reveal-moving], [data-dragging], [data-sheet-height], [data-split]) .native-conversation-frame-wrap {
+  overflow: visible;
+  transform: none !important;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.native-conversation-popover:is([data-presentation="expanded"], [data-presentation="preview"][data-composer-overlay]):not([data-reveal-moving], [data-dragging], [data-sheet-height], [data-split]) .native-conversation-frame-content {
+  transform: none !important;
+}
+.native-conversation-popover[data-presentation="expanded"] :is(.native-conversation-dome, .native-conversation-sheet-glass, .native-conversation-sheet-blur) { opacity: 1; backface-visibility: hidden; }
+.native-conversation-popover:is(:not([data-presentation="peek"]), [data-centered], [data-layout="window"], [data-mascot]:not([data-mascot-messages-open])):not([data-reveal-moving], [data-dragging], [data-sheet-height]) .native-conversation-peek-glass,
+.native-conversation-popover:is([data-presentation="expanded"], [data-annotating]) .native-conversation-note-tools > .icon-button,
+.native-conversation-note-tools:not([data-docked]) > .icon-button,
+body:has(.native-conversation-popover:is([data-presentation="expanded"], [data-reading-moving]):not([hidden], [data-split], [data-centered], [data-layout="window"], [data-annotating]))::before,
+body:has(.native-conversation-popover:is([data-presentation="expanded"], [data-reading-moving]):not([hidden], [data-split], [data-centered], [data-layout="window"], [data-annotating])) .workbench-app::before,
+body:has(.native-conversation-popover:is([data-presentation="expanded"], [data-reading-moving]):not([hidden], [data-split], [data-centered], [data-layout="window"], [data-annotating])) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])) :is(.desktop-trigger, .shell-view-shortcuts), .profile-controls:not([data-open]) .profile-trigger, .camera-controls) {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body:has(.desktop-canvas[data-card-pictures]):has(.native-conversation-popover[data-presentation="peek"]:not([hidden], [data-split], [data-centered], [data-layout="window"], [data-annotating], [data-mascot]:not([data-mascot-messages-open]))) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])) :is(.desktop-trigger, .shell-view-shortcuts), .profile-controls:not([data-open]) .profile-trigger, .camera-controls) {
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.native-conversation-popover[data-presentation="peek"] .native-conversation-peek-glass { opacity: 1; }
+.native-conversation-popover[data-mascot][data-presentation="peek"]:not([data-mascot-messages-open]) .native-conversation-peek-glass { opacity: 0; }
+.native-conversation-popover[data-mascot][data-mascot-hover-blur="false"] .native-conversation-peek-glass { display: none; }
+.native-conversation-popover[data-reveal-motion] { transition: bottom 220ms ease, translate 220ms ease; }
+.native-conversation-popover:is([data-split], [data-seat-flight], [data-seat-switching]) { transition: none; }
+
+/* The composer carries the pending references as chips; the opened one gets this card above it. */
+.conversation-references.conversation-reference-card {
+  position: absolute; z-index: 2; left: 50%; translate: -50% 0; bottom: calc(var(--native-visible-preview-height, 48px) + 12px);
+  width: min(560px, calc(100vw - 32px)); max-height: min(320px, 40dvh); padding: 10px 14px 12px; overflow: auto;
+  border-radius: var(--ui-radius-lg); background: var(--chat-base);
+  backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: var(--shadow-popover);
+}
+.native-conversation-popover[data-rightbar] :is(.conversation-reference-card, .conversation-session-inputs) {
+  left: calc((100% - var(--native-rightbar-width)) / 2);
+  max-width: calc(100% - var(--native-rightbar-width));
+}
+.native-conversation-popover[data-rightbar] :is(.native-conversation-skeleton, .native-conversation-welcome) {
+  right: calc(var(--native-frame-bleed-inline, 0px) + var(--native-rightbar-width));
+}
+.conversation-reference-card .conversation-reference-title { align-items: center; justify-content: space-between; }
+.conversation-reference-card .conversation-reference-title span { margin-right: auto; }
+.conversation-reference-card .conversation-reference-items { display: block; overflow: visible; }
+.conversation-reference-card .conversation-reference-items article { max-width: none; flex: none; }
+.conversation-reference-card .conversation-reference-items p { max-height: 120px; }
+/* The flying label is the composer label's twin: same type, same width cap, so it never spills over the input. */
+.native-conversation-identity-flight > div:last-child { max-width: 121px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ui-text-small); font-weight: 650; color: var(--note-accent, var(--primary)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .native-conversation-dome, .native-conversation-popover,
+  .native-conversation-popover[data-motion="long"],
+  .native-conversation-popover[data-motion="long"] .native-conversation-dome { transition:none; }
+  .native-conversation-popover[data-has-messages] .native-conversation-frame-wrap { transition:none; }
+  .native-conversation-composer-plate::before, .native-conversation-composer-plate::after { transition:none; }
+}
+
+/* The floating layer owns its way out: one transparent sheet under the open conversation
+   catches outside presses. It sits above the canvas and the expanded note layer, below popup
+   panels; the chat column above it keeps its own clicks. */
+.native-conversation-backdrop { position: fixed; inset: 0; z-index: var(--z-conversation-dismiss); background: transparent; }
+/* Only on wide desktop monitors (>=1120px without a corner status rail) where the 1000px conversation leaves
+   genuinely uncovered outer margins do desktop shell controls stay clickable above the dismissal sheet. */
+@media (min-width: 1120px) {
+  :root:not([data-corner-status="top-right"]) body:has(.native-conversation-backdrop):not(:has(.note-detail-backdrop:not([hidden]), .native-conversation-popover[data-rightbar]:not([hidden]))) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])), .profile-controls:not([data-open]), .camera-controls) {
+    z-index: calc(var(--z-conversation-dismiss) + 1);
+  }
+}
+body:has(.native-conversation-popover[data-rightbar]:not([hidden])) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])), .profile-controls:not([data-open]), .camera-controls) {
+  pointer-events: none;
+}
+@media (max-width: 1119px) {
+  body:has(.native-conversation-backdrop, .native-conversation-popover:is([data-presentation="expanded"], [data-reading-moving], [data-sheet-height], [data-dragging]):not([hidden], [data-split], [data-centered], [data-layout="window"], [data-annotating])) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])), .profile-controls:not([data-open]), .camera-controls) {
+    pointer-events: none;
+  }
+}
+:root[data-corner-status="top-right"] body:has(.native-conversation-backdrop, .native-conversation-popover:is([data-presentation="expanded"], [data-reading-moving], [data-sheet-height], [data-dragging]):not([hidden], [data-split], [data-centered], [data-layout="window"], [data-annotating])) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])), .profile-controls:not([data-open]), .camera-controls) {
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  body:has(.profile-controls[data-open], :is(.desktop-popover, .profile-popover, .utility-panel, .comment-popover, dialog[open]) :is(input, textarea, [contenteditable="true"]):focus) .native-conversation-popover[data-presentation="preview"]:not([data-composer-focused]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* When a non-split message overlay covers an expanded note, keep the note's floating toolbar and return rails
+   strictly below the dismissal backdrop and non-interactive so taps in the side strip dismiss messages instead of clicking underneath buttons. */
+body:has(.native-conversation-backdrop, .native-conversation-popover:is([data-presentation="expanded"], [data-reading-moving], [data-sheet-height], [data-dragging]):not([hidden], [data-split], [data-centered], [data-layout="window"], [data-annotating])) .note-detail-layer:not([data-picture-moving]) > .note-detail-modal > :is(.widget-modal-toolbar, .note-detail-origin, .note-detail-mobile-back, .note-detail-edges) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none !important;
+}
+
+/* Empty desk: the question above the centred composer and a few ways in below it, each 20px away on the same centre line.
+   Both follow the visible area, so they move with the keyboard. The ways in fade away once the person starts typing. */
+.native-conversation-greeting, .native-conversation-welcome h2 {
+  margin: 0;
+  color: var(--foreground);
+  line-height: 1.3;
+  letter-spacing: -.03em;
+  text-align: center;
+  text-wrap: balance;
+}
+.native-conversation-greeting {
+  font-size: var(--ui-text-heading);
+  font-weight: var(--ui-weight-bold);
+  position: fixed;
+  z-index: var(--z-conversation);
+  left: calc(50% + (max(24px, env(safe-area-inset-left, 0px)) - max(24px, var(--ui-safe-right, env(safe-area-inset-right, 0px)))) / 2);
+  bottom: calc(var(--native-keyboard-inset, 0px) + var(--native-visible-height, 100dvh) / 2 + var(--native-composer-seat-height, 48px) / 2 + 20px);
+  translate: -50% 0;
+  width: min(680px, calc(100vw - max(24px, env(safe-area-inset-left, 0px)) - max(24px, var(--ui-safe-right, env(safe-area-inset-right, 0px)))));
+  pointer-events: none;
+  animation: starters-in var(--ui-duration-slow) var(--ui-ease-out) both;
+}
+.workbench-feedback.native-model-invitation {
+  z-index: var(--z-conversation);
+  left: 50%;
+  bottom: calc(var(--native-keyboard-inset, 0px) + var(--native-visible-height, 100dvh) / 2 + var(--native-composer-seat-height, 48px) / 2 + 20px);
+}
+/* Empty conversations use the existing message viewport, above the same editor. */
+.native-conversation-welcome {
+  position: absolute;
+  z-index: 1;
+  inset: 0 var(--native-frame-bleed-inline, 0px) calc(var(--native-composer-seat-height, 48px) + var(--native-frame-bleed-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gutter-compact);
+  padding: var(--ui-gutter-compact);
+  text-align: center;
+  pointer-events: none;
+}
+.native-conversation-popover[data-keyboard-translate] .native-conversation-welcome {
+  top: var(--native-keyboard-top-compensate, 0px);
+}
+.native-conversation-welcome > svg {
+  width: calc(var(--ui-tile-hero) * 1.5);
+  height: calc(var(--ui-tile-hero) * 1.5);
+  flex-shrink: 0;
+  margin-bottom: calc(var(--ui-gutter-compact) / 2);
+  color: var(--muted-foreground);
+}
+.native-conversation-welcome h2 {
+  max-width: 100%;
+  font-size: var(--ui-text-display);
+  font-weight: var(--ui-weight-display);
+  line-height: 1.15;
+}
+.native-conversation-welcome p {
+  max-width: 100%;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--ui-text-title);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.native-conversation-welcome[data-note] h2 {
+  font-size: var(--ui-text-heading);
+  font-weight: var(--ui-weight-bold);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.native-conversation-welcome[data-note] p {
+  font-size: var(--ui-text-body);
+}
+@media (max-width: 768px) {
+  .native-conversation-welcome > svg {
+    width: var(--ui-tile-hero);
+    height: var(--ui-tile-hero);
+  }
+}
+.native-conversation-starters {
+  position: fixed;
+  z-index: var(--z-conversation);
+  left: calc(50% + (max(24px, env(safe-area-inset-left, 0px)) - max(24px, var(--ui-safe-right, env(safe-area-inset-right, 0px)))) / 2);
+  top: calc(var(--native-visible-height, 100dvh) / 2 + var(--native-composer-seat-height, 48px) / 2 + 20px);
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: min(680px, calc(100vw - max(24px, env(safe-area-inset-left, 0px)) - max(24px, var(--ui-safe-right, env(safe-area-inset-right, 0px)))));
+  transition: opacity var(--ui-duration) ease, translate var(--ui-duration) ease;
+  animation: starters-in var(--ui-duration-slow) .1s var(--ui-ease-out) both;
+}
+.native-conversation-starters[data-hidden] { opacity: 0; translate: -50% -6px; pointer-events: none; }
+@keyframes starters-in { from { opacity: 0; translate: -50% 8px; } }
+.native-conversation-starters button { display: inline-flex; align-items: center; gap: 8px; height: var(--ui-control-lg); padding: 0 16px 0 6px; border-radius: var(--ui-radius-pill); color: var(--foreground); background: var(--background); box-shadow: var(--shadow-card); font-size: var(--ui-text-body); font-weight: 500; transition: color var(--ui-duration-fast) ease, box-shadow var(--ui-duration-fast) ease, transform var(--ui-duration-fast) ease; }
+/* A tap leaves :hover behind on touch screens; only a real pointer lifts the chip. */
+@media (hover: hover) { .native-conversation-starters button:hover { color: var(--foreground); box-shadow: var(--shadow-card-hover); transform: translateY(-1px); } }
+/* The strength's colour is a note palette, like the identity of a note: a tinted circle with the icon in the full colour. */
+.native-conversation-starter-badge { display: grid; place-items: center; flex: none; width: var(--ui-tile-sm); height: var(--ui-tile-sm); border-radius: 50%; color: var(--starter-accent, var(--primary)); background: color-mix(in srgb, var(--starter-accent, var(--primary)) 14%, var(--background)); }
+/* The way in that is not a request to send (the library) is quieter: no pill, only a label. */
+.native-conversation-starters button.is-quiet { padding: 0 12px 0 10px; color: var(--muted-foreground); background: transparent; box-shadow: none; font-weight: 400; }
+.native-conversation-starters button.is-quiet svg { flex: none; color: var(--muted-foreground); }
+@media (hover: hover) { .native-conversation-starters button.is-quiet:hover { color: var(--foreground); background: var(--hover); transform: none; } }
+@media (max-width: 680px) {
+  .native-conversation-starters button { height: var(--ui-touch); }
+}
+/* Short landscape/tabletop viewports (such as iPhone Duo outer landscape 678x466):
+   tighten vertical rhythm and scroll starters horizontally instead of overflowing. */
+@media (max-height: 540px) {
+  .native-conversation-greeting,
+  .workbench-feedback.native-model-invitation {
+    bottom: calc(var(--native-keyboard-inset, 0px) + var(--native-visible-height, 100dvh) / 2 + var(--native-composer-seat-height, 48px) / 2 + 12px);
+  }
+  .native-conversation-starters {
+    top: calc(var(--native-visible-height, 100dvh) / 2 + var(--native-composer-seat-height, 48px) / 2 + 12px);
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .native-conversation-starters::-webkit-scrollbar { display: none; }
+  .native-conversation-starters button { flex: none; }
+}
+@media (max-height: 400px) {
+  .native-conversation-greeting { opacity: 0; visibility: hidden; }
+}
+/* Touch press, as for other compact controls (primitives.css): a little give, a springy release. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .native-conversation-starters button { transition: color var(--ui-duration-fast) ease, box-shadow var(--ui-duration-fast) ease, scale var(--ui-duration-slow) var(--ui-ease-spring); }
+  .native-conversation-starters button:active { scale: .94; transition-duration: var(--ui-duration-fast); }
+}
+@media (prefers-reduced-motion: reduce) { .native-conversation-greeting, .native-conversation-starters { animation: none; transition: none; } }
+
+/* Ordinary collapse keeps the entire composer. Only annotation selection moves
+   the retained page below the viewport, including its material and shadow. */
+.native-conversation-popover[data-annotating] {
+  translate: -50% calc(var(--native-visible-height, 100dvh) + var(--native-keyboard-inset, 0px) + 48px);
+  clip-path: inset(0 -48px -48px);
+  pointer-events: none;
+}
+.native-conversation-popover[data-annotating] :is(.native-conversation-dome, .native-conversation-dome-solid) { visibility: hidden; }
+.native-conversation-popover[data-annotating] * { pointer-events: none; }
+/* A phone's expanded note docks its return button beside the composer (note-tools-seat). The composer moves aside first (the
+   reveal's reserved strip); the button then rises into the room it made, on the send button's row. Leaving, it goes at
+   once, before the composer takes the space back. */
+.native-conversation-note-tools { position: absolute; z-index: 3; right: 0; bottom: calc(var(--native-composer-bottom, 0px) + 6px); width: var(--ui-touch); height: var(--ui-touch); pointer-events: none; }
+.native-conversation-note-tools > .icon-button {
+  width: var(--ui-touch); height: var(--ui-touch); border-radius: 50%; color: var(--foreground); box-shadow: var(--shadow-md);
+  opacity: 0; scale: .4; pointer-events: none;
+  transition: opacity var(--ui-duration-fast) var(--ui-ease-out), scale var(--ui-duration-fast) var(--ui-ease-out);
+}
+.native-conversation-popover:not([data-presentation="expanded"], [data-annotating]) .native-conversation-note-tools[data-docked] > .icon-button {
+  opacity: 1; scale: 1; pointer-events: auto;
+  transition: opacity var(--ui-duration) var(--ui-ease-out) var(--ui-duration-fast), scale var(--ui-duration-slow) var(--ui-ease-spring) var(--ui-duration-fast);
+}
+.native-conversation-note-tools > .icon-button:is(:hover, [aria-expanded="true"]) { color: var(--foreground); }
+.native-conversation-popover[data-split] .native-conversation-note-tools { display: none; }
+@media (prefers-reduced-motion: reduce) { .native-conversation-note-tools > .icon-button, .native-conversation-popover .native-conversation-note-tools[data-docked] > .icon-button { transition: none; } }
+@media (max-width:768px) {
+  .native-conversation-popover:is([data-presentation="expanded"], [data-reveal-moving]) .native-conversation-header[data-home-return]:not([hidden]) { position: absolute; top: calc(env(safe-area-inset-top, 0px) + var(--worka-shell-controls-top)); left: 0; right: 0; z-index: 5; display: flex; justify-content: flex-end; padding: 0; pointer-events: none; }
+  .native-conversation-home-return, .native-conversation-scroll-bottom { width: var(--ui-touch); height: var(--ui-touch); flex: none; }
+  :root[data-corner-status="top-right"] .native-conversation-popover:is([data-presentation="expanded"], [data-reveal-moving]):not([data-split], [data-layout="window"]) .native-conversation-header[data-home-return]:not([hidden]) {
+    top: auto;
+    bottom: calc(var(--native-composer-bottom, 0px) + 6px);
+    left: auto;
+    right: calc(var(--ui-right-rail-inset) - var(--native-inline-end));
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: var(--ui-touch);
+    min-height: 0;
+    padding: 0;
+    translate: none;
+  }
+  .native-conversation-popover {
+    --native-top-gap: 0px;
+    --native-frame-bleed-inline: 10px;
+    /* The card floats the same distance from the sides as from the bottom edge: its round ends are concentric with the
+       display corner (tokens.css), while clearing any asymmetric side Dynamic Island or bar. */
+    --native-resting-bottom-gap: calc(var(--ui-chat-bottom) - var(--ui-composer-inset));
+    --native-inline-start: var(--ui-mobile-inline-start);
+    --native-inline-end: var(--ui-mobile-inline-end);
+    scroll-margin-top: var(--native-top-gap);
+    max-height: calc(var(--native-visible-height, 100dvh) - var(--native-panel-bottom));
+    max-width: calc(100vw - var(--native-side-space));
+  }
+  .native-conversation-popover[data-presentation="expanded"] { --native-mfade: var(--ui-touch); }
+  .native-conversation-popover[data-sheet] { --native-mfade: var(--ui-touch); }
+  .native-conversation-edge-swipe { inset: 0 calc(-1 * var(--ui-chat-inset)) var(--native-composer-seat-height); z-index: 4; }
+  .native-conversation-edge-swipe .mobile-edge-swipe-rail { width: calc(var(--ui-touch) / 2); }
+  .native-conversation-popover[data-sheet][data-presentation="preview"],
+  .native-conversation-popover[data-sheet][data-presentation="peek"] {
+    --native-reveal-height: 0px;
+  }
+  .native-conversation-popover[data-sheet-height] {
+    --native-reveal-height: min(var(--native-message-height), var(--native-sheet-height));
+  }
+  .native-conversation-popover[data-dragging],
+  .native-conversation-popover[data-dragging] .native-conversation-frame-wrap,
+  .native-conversation-popover[data-dragging] .native-conversation-dome { transition: none; }
+}
+
+.native-conversation-popover[data-dragging],
+.native-conversation-popover[data-keyboard-moving],
+.native-conversation-popover[data-keyboard-open] { transition: none; }
+.native-conversation-popover[data-keyboard-moving] { will-change: translate; }
+
+/* Keyboard/programmatic focus entering messages outranks an unfinished visual
+   reveal. Keep the focused control visible, including the normally faded edge. */
+.native-conversation-popover[data-content-focused][data-presentation="expanded"] { --native-reveal-height: var(--native-message-height); transition: none; }
+.native-conversation-popover[data-content-focused][data-presentation="expanded"] .native-conversation-frame { mask-image: none; -webkit-mask-image: none; }
+.native-conversation-composer-tint[data-tint-wave] { overflow: clip; background: transparent; }
+/* The ripple's rim is feathered: the new colour washes over the old one instead of meeting it at a hard line. */
+.native-conversation-tint-disc {
+  --native-tint-feather: 56px;
+  position: absolute; border-radius: 50%; background: var(--native-tint-accent, var(--note-accent, var(--primary))); opacity: var(--ui-composer-tint-strength);
+  mask-image: radial-gradient(closest-side, #000 calc(100% - var(--native-tint-feather)), transparent); /* design-allow: alpha-only mask gradient */
+  -webkit-mask-image: radial-gradient(closest-side, #000 calc(100% - var(--native-tint-feather)), transparent); /* design-allow: alpha-only mask gradient */
+}
+.native-conversation-tint-colour { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+
+/* The image preview lives in the host document: inside the centred native frame a
+   fixed backdrop could only cover the frame's box, never the window's sides. */
+.image-preview-backdrop { position: fixed; inset: 0; z-index: var(--z-image-preview); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: var(--ui-gutter); overscroll-behavior: contain; }
+.image-preview-backdrop[data-multiple] { padding-inline: calc(var(--ui-touch) + var(--ui-gutter-compact) * 2); padding-bottom: calc(var(--ui-control) + var(--ui-gutter-compact) * 2); }
+.image-preview-mask { position: absolute; inset: 0; background: var(--ui-scrim); backdrop-filter: var(--ui-scrim-filter); -webkit-backdrop-filter: var(--ui-scrim-filter); }
+.image-preview-image { position: relative; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--ui-radius-lg); background: var(--background); box-shadow: var(--shadow-popover); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.image-preview-actions { position: absolute; top: max(var(--ui-gutter-compact), env(safe-area-inset-top)); right: max(var(--ui-gutter-compact), env(safe-area-inset-right)); display: inline-flex; align-items: center; gap: 8px; }
+.image-preview-close, .image-preview-nav { display: grid; place-items: center; width: var(--ui-touch); height: var(--ui-touch); padding: 0; border: 0; border-radius: 50%; background: var(--ui-material-float); backdrop-filter: var(--ui-material-blur); -webkit-backdrop-filter: var(--ui-material-blur); color: var(--foreground); cursor: pointer; box-shadow: var(--shadow-card); transition: background-color var(--ui-duration-fast) ease, opacity var(--ui-duration-fast) ease, transform var(--ui-duration-fast) ease; }
+.image-preview-pin { display: inline-flex; align-items: center; gap: 6px; height: var(--ui-touch); padding: 0 14px; border: 0; border-radius: var(--ui-radius-pill); background: var(--ui-material-float); backdrop-filter: var(--ui-material-blur); -webkit-backdrop-filter: var(--ui-material-blur); color: var(--foreground); font: inherit; font-size: var(--ui-text-body); font-weight: 500; cursor: pointer; box-shadow: var(--shadow-card); transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease, opacity var(--ui-duration-fast) ease; }
+.image-preview-pin[data-pinned] { color: var(--primary); }
+.image-preview-pin:disabled { opacity: .6; cursor: wait; }
+.image-preview-nav { position: absolute; top: 50%; translate: 0 -50%; }
+.image-preview-prev { left: max(var(--ui-gutter-compact), env(safe-area-inset-left)); }
+.image-preview-next { right: max(var(--ui-gutter-compact), env(safe-area-inset-right)); }
+.image-preview-nav:disabled { opacity: .45; cursor: not-allowed; }
+@media (hover: hover) { :is(.image-preview-close, .image-preview-pin:not(:disabled), .image-preview-nav:not(:disabled)):hover { background: color-mix(in srgb, var(--foreground) 10%, var(--ui-material-float)); } }
+:is(.image-preview-close, .image-preview-pin, .image-preview-nav):focus-visible { outline: var(--ui-ring-focus); outline-offset: 2px; }
+.image-preview-counter { position: absolute; left: 50%; bottom: max(var(--ui-gutter-compact), env(safe-area-inset-bottom)); translate: -50% 0; display: inline-flex; align-items: center; height: var(--ui-control); padding: 0 12px; border-radius: var(--ui-radius-pill); background: var(--ui-material-float); backdrop-filter: var(--ui-material-blur); -webkit-backdrop-filter: var(--ui-material-blur); color: var(--foreground); box-shadow: var(--shadow-card); font-size: var(--ui-text-small); font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.desktop-pin-drop-hint { position: fixed; inset: var(--ui-gutter-compact); z-index: var(--z-banner); display: grid; place-items: center; border: 2px dashed var(--primary); border-radius: var(--ui-radius-xl); background: color-mix(in srgb, var(--primary) 8%, var(--ui-material-float)); backdrop-filter: var(--ui-material-blur); -webkit-backdrop-filter: var(--ui-material-blur); pointer-events: none; }
+.desktop-pin-drop-hint > span { padding: 10px 18px; border-radius: var(--ui-radius-pill); background: var(--background); color: var(--foreground); box-shadow: var(--shadow-popover); font-size: var(--ui-text-lead); font-weight: 600; }
+.pin-flight-layer { position: fixed; inset: 0; z-index: var(--z-toast); pointer-events: none; overflow: hidden; }
+.pin-flight-card { position: fixed; box-sizing: border-box; overflow: hidden; border-radius: var(--ui-radius-lg); background: var(--background); color: var(--foreground); box-shadow: var(--shadow-popover); will-change: transform, opacity; transform-origin: center center; }
+.pin-flight-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pin-flight-message { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px; box-sizing: border-box; }
+.pin-flight-meta { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: 600; }
+.pin-flight-meta > svg { flex: none; color: var(--primary); }
+.pin-flight-meta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pin-flight-snippet { margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; font-size: var(--ui-text-body); line-height: 1.5; color: var(--foreground); overflow-wrap: anywhere; }
+.pin-flight-landing-ring { position: fixed; box-sizing: border-box; border-radius: var(--ui-radius-lg); outline: 2px solid var(--primary); outline-offset: 3px; opacity: 0; will-change: transform, opacity; }
+@media (max-width: 680px) {
+  .image-preview-backdrop[data-multiple] { padding-inline: var(--ui-gutter-compact); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image-preview-close, .image-preview-pin, .image-preview-nav { transition: none; }
+}
+
+/* The tag's conversation menu opens upward from the tag, on the same float material as the toolbar popovers. */
+.conversation-switcher {
+  position: fixed; z-index: var(--z-panel); display: flex; flex-direction: column; gap: 2px; box-sizing: border-box;
+  max-height: min(420px, 60dvh); overflow: hidden; padding: 6px;
+  border-radius: var(--ui-radius-lg); color: var(--foreground);
+  background: var(--ui-material-float); -webkit-backdrop-filter: var(--ui-material-blur); backdrop-filter: var(--ui-material-blur);
+  box-shadow: var(--shadow-popover);
+  transform-origin: bottom left; animation: ui-pop var(--ui-duration) var(--ui-ease-spring);
+}
+.conversation-switcher-label { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 10px 4px; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: 600; flex-shrink: 0; }
+.conversation-switcher-history { min-width: 0; min-height: 0; width: 100%; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.conversation-switcher-history-rows { position: relative; width: 100%; }
+.conversation-switcher-history .conversation-switcher-item { position: absolute; left: 0; right: 0; height: 36px; min-height: 36px; }
+.conversation-switcher > button, .conversation-switcher > hr { flex-shrink: 0; }
+.conversation-switcher-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-switcher-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 36px; padding: 0 10px; border: 0;
+  border-radius: var(--ui-radius-md); color: var(--foreground); background: transparent; font: inherit; font-size: var(--ui-text-body); text-align: left; cursor: pointer;
+  transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease;
+}
+.conversation-switcher-item:is(:hover, :focus-visible) { color: var(--foreground); background: var(--hover); outline: none; }
+.conversation-switcher-item.is-current { color: var(--foreground); font-weight: 600; }
+.conversation-switcher-item.is-current > svg { flex: none; color: var(--primary); }
+.conversation-switcher-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-switcher-item time { flex: none; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 400; }
+.conversation-switcher-state.is-waiting { flex: none; color: var(--warning); font-size: var(--ui-text-small); font-weight: 600; }
+.conversation-switcher-state.is-running { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.conversation-switcher-item.is-create { color: var(--primary); font-weight: 600; }
+.conversation-switcher-item.is-create > svg { flex: none; }
+.conversation-switcher-item.is-all { color: var(--muted-foreground); }
+.conversation-switcher hr { width: calc(100% - 20px); height: 1px; margin: 4px 10px; border: 0; background: var(--border); }
+

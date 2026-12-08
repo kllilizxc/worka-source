@@ -1,0 +1,6 @@
+{
+  "module": "github.com/tiann/tunwg",
+  "version": "v0.0.0-20260908100717-7d13cc77ae8a",
+  "file": "tunwg/sni_routes.go",
+  "sha256": "e413b4eff6cf7462a79acbce1348f9832691ad923568cd3805f1dd709a99a0ca"
+}

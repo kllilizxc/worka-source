@@ -1,0 +1,23 @@
+{
+  "name": "@dsh-workbench/workbench-timer",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/plugin.js",
+  "exports": "./dist/plugin.js",
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun ../../scripts/build-component.ts workbench-timer"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    }
+  }
+}

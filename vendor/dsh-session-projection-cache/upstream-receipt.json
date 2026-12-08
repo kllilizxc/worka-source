@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "@deepseek-ai/dsh-session-projection-cache",
+    "version": "0.2.0-rc.2",
+    "license": "MIT"
+  },
+  "source": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+    "files": {
+      "index.ts": {
+        "path": "packages/session/session-projection-cache/src/index.ts",
+        "bytes": 20983,
+        "gitBlobSha1": "34726fc3b81388f2f8c78e604287307f37d8f18d",
+        "sha256": "1cfb6536124a3fd4f2a8d878f57c2c860178920a54b8c5832bd662db75f030e7"
+      },
+      "spec.ts": {
+        "path": "packages/session/session-projection-cache/src/spec.ts",
+        "bytes": 5549,
+        "gitBlobSha1": "c8bcda38b8f3058ea174d489ec85d1541a5535e4",
+        "sha256": "ac304ba59fbf133885143c09ad46b5af95628e52a9ac914064b4c917cfe0e630"
+      },
+      "atomic.ts": {
+        "path": "packages/storage/storage-json/src/atomic.ts",
+        "bytes": 1854,
+        "gitBlobSha1": "94691ffbc4b8cd940cb6ba3690d75819a2ff346e",
+        "sha256": "ccb2372d1b78fb7c5b00f688435519ea7a44a700e2a206c4df3fb58c1ac54d72"
+      }
+    },
+    "retrieval": "GitHub connector fetch_file at pinned official release commit; original files retained in upstream/"
+  },
+  "distribution": {
+    "packageVersion": "0.2.1-rc.5",
+    "registryMetadataUrl": "https://registry.npmjs.org/@deepseek-ai%2fdsh-session-projection-cache/0.2.1-rc.5",
+    "tarballUrl": "https://registry.npmjs.org/@deepseek-ai/dsh-session-projection-cache/-/dsh-session-projection-cache-0.2.1-rc.5.tgz",
+    "integrity": "sha512-/Mv5zzw3GC8VxgD2Qd37p9kqtME+OWCQsa+Nnk6sje6PRgxMd6c2ncVv7P5ieBNI2DGRKIGE8Vw6Onx/OqqggA==",
+    "shasum": "43018b4a0155a54c1f1a9dab42b084b59ccd8d7c",
+    "sha256": "a038aebdc8a302e76c9ad24c0df561aa9390e07b189d0bfcbe8e35c0849df3bc",
+    "bytes": 22358,
+    "files": {
+      "LICENSE": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be",
+      "lib/index.js": "faf307dce5db2fb7ff58b4c7d9e544fc7cad5de2f270a89326a8d7bb2bda9c80",
+      "locale/en.json": "80cf67ef9bc0ee7e41314ff72dcbf90e0ed6595a1cfb33f9387886ea19800b57",
+      "package.json": "60f9d60ed12a9ed330846ab97518ef9e0528f648adf47149c62ff64c0148a695",
+      "locale/zh.json": "ec17f39ff8a9a4eb67e57db5780a12154bfe3ec0c3c7cd7b15250b3fa203e786",
+      "README.md": "574b6f795ddaa1eddb9b08df390df3e80eec5e0439bd9d98583ade517b400545",
+      "README.zh.md": "1f2aa547d09bbb91b9f5d745fcf4f20758db2b2700ed52441e2150edbcb95ecc",
+      "lib/types/index.d.ts": "d6ef17521143d13df4e45a1d02fe00c8ad01e52225e30889e2d33683fb539f2b",
+      "lib/types/spec.d.ts": "dcc0fdc136f73dcb26f4be37967d46dec562c283697da45f569d630d99b3fabe",
+      "README.i18n.yaml": "acc0c7f2cfd4e9a8e828903ca9e792e138abb6d648e2f9d701adedb1f194c5b0"
+    },
+    "inventorySha256": "5cdec98ec225d4f381206c53c85cb5b3bf0cf08b785b626a6f2528d27cd9a608",
+    "verification": "Official npm tarball verified against registry SHA-512 and SHA-1; every unpacked regular-file SHA-256 and the complete inventory fingerprint matched the installed package. Source provenance is recorded separately; publisher provenance attestation and publishing build reproduction were not performed.",
+    "libIndexSha256": "faf307dce5db2fb7ff58b4c7d9e544fc7cad5de2f270a89326a8d7bb2bda9c80"
+  },
+  "verifiedOn": "2026-11-05",
+  "compatibilityNote": "Maintained source remains based on the separately recorded 0.2.0-rc.2 commit; the distribution inventory verifies the official 0.2.1-rc.5 dependency, not a source rebase. The official 0.2.1-rc.2 and 0.2.1-rc.5 distributions differ only in package.json."
+}

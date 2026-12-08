@@ -1,0 +1,14 @@
+{
+  "now": "2026-11-02T09:30:00+08:00",
+  "config": {
+    "place": {
+      "name": "示例城市",
+      "latitude": 30.27,
+      "longitude": 120.15,
+      "timezone": "Asia/Shanghai",
+      "source": "default"
+    },
+    "units": "metric"
+  },
+  "documents": []
+}

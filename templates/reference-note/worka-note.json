@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "知识库",
+  "compactSize": {
+    "width": 320,
+    "height": 222
+  },
+  "scenarios": "有一批项目文档、笔记或资料要反复查的人：把本地文件夹变成可以边读边问的资料库。",
+  "locales": {
+    "en": {
+      "name": "Knowledge",
+      "summary": "Turn a local folder of documents and notes into a library you can read and ask questions about."
+    }
+  },
+  "files": [
+    "README.md",
+    "actions.ts",
+    "memory-example.md",
+    "mermaid.tsx",
+    "model.ts",
+    "package.json",
+    "view.tsx",
+    "icon.svg",
+    "SKILL.md",
+    "state.ts",
+    "messages.ts",
+    "view-compact.tsx",
+    "view-expanded.tsx",
+    "preview.json"
+  ],
+  "icon": {
+    "type": "svg",
+    "path": "icon.svg",
+    "monochrome": true
+  },
+  "onboarding": {
+    "title": "添加本机知识库",
+    "description": "添加你自己的知识库目录或文档，阅读和任务都引用本机原文，不限定仓库名称。",
+    "steps": [
+      "在便笺里点“添加资料”，填写文件或文件夹的完整路径。",
+      "目录以 index.md 或 README.md 为入口；检查并添加后，AI 初始化直接复用路径，无需再次输入。",
+      "内置设计规范和记忆可继续使用，但不代表已添加你的项目知识库。"
+    ],
+    "locales": {
+      "en": {
+        "title": "Add a local knowledge base",
+        "description": "Add your own knowledge folder or document. Reading and tasks use the local original, regardless of repository name.",
+        "steps": [
+          "Select Add reference in the note and enter the absolute path to a local file or folder.",
+          "Folders use index.md or README.md. After checking and adding, AI setup reuses the saved path without asking again.",
+          "Built-in design and memory references remain available; they do not mean your project knowledge base has been added."
+        ]
+      }
+    }
+  }
+}

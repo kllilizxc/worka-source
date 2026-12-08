@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "桌面固定",
+  "scenarios": "把对话里的图片或重要消息直接固定到桌面随时查看、添加说明或跳转回原对话。Pin images or messages directly to the desktop for quick visual reference.",
+  "locales": {
+    "en": {
+      "name": "Pinned card",
+      "summary": "Pin images or messages directly to the desktop."
+    }
+  },
+  "files": [
+    "README.md",
+    "SKILL.md",
+    "package.json",
+    "worka-note.json",
+    "model.ts",
+    "actions.ts",
+    "messages.ts",
+    "markdown.tsx",
+    "view.tsx",
+    "compact.tsx",
+    "expanded.tsx",
+    "preview.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "src/client/AppFrame.module.css": "24a720b480ae02550584b809b66098b0cf6899cb9be31a13de8c66182f504b7f",
+  "src/client/AppFrame.tsx": "9354b627962e0a7e8f2f3fa01d3fb5463e8a28e37531d73d426d262bc755edda",
+  "src/client/DocumentTitle.tsx": "b2bef9a37e736e49ff4dab129fcd46b47aa6cf63c930ebf68d7e4ab2300bee53",
+  "src/client/columns.ts": "db5e8fda5eef38ee4760e97ec15b0271f7f20639af5d936bdc78a36dd5a75e88",
+  "src/client/index.ts": "0037280b87634768c9d1b46e6aaf50c7c980a03df8be66cf2788bc68aa7f5b76",
+  "src/client/service.ts": "2b70b115e7cc04eb29cb8d95cec706b4e3fd39af96418bdfe1cc03359b4c81c4",
+  "src/client/shortcut-locales.ts": "4b1d030f40d90d530be297e0509506513f98a7e482c04f0f237615cdc0099782",
+  "src/client/stores.ts": "b2b34de29bb7ff749323aeae94d7dc6758debe6f5cdd2dc3985da485a9d239a1",
+  "src/client/theme-presenter.ts": "25a905f9825c6518ae9a898ef49fa13592bc67ec92a0f566ba8ca234b70af5b6",
+  "src/css-modules.d.ts": "e28410d74a0d763364c04fa690c2ca2202ad3019c74f8f5205e8dc6cba69c02f",
+  "src/index.ts": "579c166c646d432c5af50832528acba79af0d2917bd67051f73ef3b80dd49637"
+}

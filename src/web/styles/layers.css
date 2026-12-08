@@ -1,0 +1,32 @@
+/* Global workbench layers. Shared note hosts use z=canvas and grid order;
+   their count/order must never compete with chrome. Keep Escape priorities in
+   escape-navigation.ts in the same visual order. Component-internal z-index
+   values (handles, spinners, connectors) remain local to their surface. */
+:root {
+  --z-canvas: 0;
+  --z-canvas-menu: 5;
+  --z-brand: 10;
+  --z-components: 20;
+  --z-comment-marker: 25;
+  --z-status-veil: 28;
+  --z-conversation-dismiss: 36;
+  --z-toolbar: 30;
+  --z-notification: 29;
+  --z-note-frontend: 31;
+  --z-note-detail: 32;
+  --z-comment-marker-expanded: 34;
+  --z-conversation: 40;
+  --z-split-handle: 41;
+  /* Phone: top controls stay above the note's veil and below the open conversation. */
+  --z-shell-controls: 33;
+  --z-panel: 42;
+  --z-banner: 45;
+  --z-connection: 55;
+  --z-search: 60;
+  --z-annotation: 65;
+  --z-confirmation: 80;
+  --z-toast: 85;
+  --z-desktop-menu: 35;
+  --z-install: 70;
+  --z-image-preview: 75;
+}

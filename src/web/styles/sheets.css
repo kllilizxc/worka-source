@@ -1,0 +1,39 @@
+/* Full-screen work surfaces on narrow screens. Small confirmation dialogs and
+   anchored menus keep their own layout. All larger panels share the viewport
+   geometry, including when a software keyboard changes the visual viewport. */
+@media (max-width: 680px) {
+  :is(.utility-panel, .note-relations-sheet, .connection-editor,
+      dialog:is(.updates-dialog, .desktop-settings, .phone-continuation-dialog, .remote-access-dialog:not(.remote-approval-dialog))) {
+    --panel-gutter: var(--ui-gutter-compact);
+    box-sizing: border-box;
+    inset: var(--worka-viewport-top, 0px) 0 auto;
+    margin: 0;
+    width: 100% !important;
+    height: var(--worka-viewport-height, 100dvh) !important;
+    max-width: none;
+    max-height: none !important;
+    min-height: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    transform-origin: bottom center;
+  }
+  :is(.utility-panel, .note-relations-sheet, .connection-editor,
+      dialog:is(.updates-dialog, .desktop-settings, .phone-continuation-dialog, .remote-access-dialog:not(.remote-approval-dialog))[open]) {
+    animation: ui-rise var(--ui-duration-slow) var(--ui-ease-out);
+  }
+  :is(.utility-panel, .note-relations-sheet, .connection-editor,
+      dialog:is(.updates-dialog, .desktop-settings, .phone-continuation-dialog, .remote-access-dialog:not(.remote-approval-dialog))) .panel-header {
+    flex-shrink: 0;
+  }
+  .note-relations-sheet, .note-relations-sheet > .note-relations { display: flex; flex-direction: column; min-height: 0; }
+  .note-relations-sheet > .note-relations, .note-relations-sheet .note-relations-scroll { flex: 1; min-height: 0; max-height: none; }
+}
+@media (max-width: 680px) and (prefers-reduced-motion: reduce) {
+  :is(.utility-panel, .note-relations-sheet, .connection-editor,
+      dialog:is(.updates-dialog, .desktop-settings, .phone-continuation-dialog, .remote-access-dialog:not(.remote-approval-dialog))[open]) { animation: none !important; }
+}

@@ -1,0 +1,63 @@
+/* Shared conversation surface: the host supplies placement and reveal policy. */
+/* The native link and canvas button must not depend on different host resets. */
+.conversation-bubble, .conversation-bubble *, .conversation-bubble *::before, .conversation-bubble *::after { box-sizing: border-box; }
+.conversation-bubble { position: relative; z-index: 0; width: max-content; display: flex; align-items: center; border: 0; border-radius: var(--ui-radius-pill); color: var(--primary); pointer-events: none;
+  font-family: var(--worka-font-family, var(--font-family, inherit)); font-size: var(--ui-text-small); line-height: normal; letter-spacing: -.01em;
+  --bubble-size: calc(44px * var(--bubble-density, 1)); --bubble-center: calc(var(--bubble-size) / 2);
+  --bubble-hidden: 1; --bubble-label-visibility: hidden; --bubble-shift: calc((var(--bubble-size) - 100%) * var(--bubble-hidden));
+  --bubble-fill: var(--bubble-paper, var(--background)); --ui-shadow-bubble: var(--shadow-card); --bubble-ease: .35s cubic-bezier(.32,.72,0,1); }
+/* A bubble that appears (first message, double-click) arrives as its round avatar springing in from small, the pill already there. */
+@keyframes conversation-bubble-in { from { scale: .3; opacity: 0; } }
+.conversation-bubble[data-pop] .conversation-bubble-symbol { animation: conversation-bubble-in .7s linear(0, 0.06, 0.203, 0.381, 0.562, 0.725, 0.857, 0.957, 1.024, 1.063, 1.081, 1.083, 1.075, 1.062, 1.046, 1.032, 1.019, 1.009, 1.001, 0.997, 0.994, 0.993, 0.993, 0.994, 0.995, 0.997, 1) backwards; }
+.conversation-bubble-open { pointer-events: auto; display: flex; flex: none; align-items: center; gap: 0; min-height: calc(var(--ui-touch) * var(--bubble-density, 1)); padding: calc(5px * var(--bubble-density, 1)); border: 0; border-radius: inherit; color: inherit; background: transparent; cursor: pointer; user-select: none; -webkit-user-select: none; text-decoration: none; font: inherit; }
+.conversation-bubble[data-dragging] .conversation-bubble-open { cursor: grabbing; }
+.conversation-bubble-open:focus-visible { outline: none; }
+.conversation-bubble:has(.conversation-bubble-open:focus-visible) .conversation-bubble-paper { outline: var(--ui-ring-focus); outline-offset: 3px; }
+.conversation-bubble-symbol { --worka-identity-face: color-mix(in srgb, var(--c, var(--primary)) 13%, var(--bubble-paper, var(--background))); position: relative; display: grid; flex: none; place-items: center; width: calc(34px * var(--bubble-density, 1)); height: calc(34px * var(--bubble-density, 1)); border-radius: 50%; color: var(--c, var(--primary)); background: var(--worka-identity-face); transition: transform .35s cubic-bezier(.32,.72,0,1); }
+.conversation-bubble[data-gradient] .conversation-bubble-symbol {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--bubble-gradient-from) 13%, var(--bubble-paper, var(--background))),
+    color-mix(in srgb, var(--bubble-gradient-to) 13%, var(--bubble-paper, var(--background))));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .conversation-bubble-open:active .conversation-bubble-symbol { transform: scale(.92); }
+}
+/* The title determines the resting width only when its text changes. The right
+   end of the paper slides behind a fixed cut through the centre of the icon. */
+.conversation-bubble-paper { position: absolute; inset: 0; border-radius: inherit; background: var(--bubble-fill); box-shadow: var(--ui-shadow-bubble); pointer-events: none; transition: box-shadow .15s ease; }
+.conversation-bubble > .conversation-bubble-paper { z-index: -1; width: var(--bubble-size); clip-path: inset(-48px 50% -48px -48px); }
+.conversation-bubble-wing { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(-48px -48px -48px var(--bubble-center)); pointer-events: none; }
+.conversation-bubble-wing .conversation-bubble-paper { transform: translateX(var(--bubble-shift)); transition: transform var(--bubble-ease), box-shadow .15s ease; }
+.conversation-bubble-symbol, .conversation-bubble-copy { z-index: 1; }
+.conversation-bubble-copy { position: relative; display: block; max-width: 170px; margin: 0 calc(15px * var(--bubble-density, 1)) 0 calc(4px * var(--bubble-density, 1)); overflow: hidden; text-align: left; color: var(--foreground);
+  opacity: calc(1 - var(--bubble-hidden)); visibility: var(--bubble-label-visibility);
+  transition: opacity .2s ease, visibility 0s calc(.35s * var(--bubble-hidden)); }
+.conversation-bubble-copy-aperture { display: block; overflow: hidden; transform: translate3d(calc(-100% * var(--bubble-hidden)), 0, 0); transition: transform var(--bubble-ease); will-change: transform; }
+.conversation-bubble-copy-inner { display: block; transform: translate3d(calc(100% * var(--bubble-hidden)), 0, 0); transition: transform var(--bubble-ease); will-change: transform; }
+.conversation-bubble-open::after { content: ''; position: absolute; inset: 0 0 0 var(--bubble-center); border-radius: 0 var(--ui-radius-pill) var(--ui-radius-pill) 0;
+  transform-origin: 0 50%; transform: scaleX(calc(1 - var(--bubble-hidden))); transition: transform var(--bubble-ease); }
+.conversation-bubble:is(:hover, :focus-within, [data-dragging]) { --bubble-hidden: 0; --bubble-label-visibility: inherit; }
+.conversation-bubble:hover { --ui-shadow-bubble: var(--shadow-card-hover); }
+.conversation-bubble-copy strong { display: block; max-width: 170px; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-bubble[data-selected] .conversation-bubble-copy strong { font-weight: 650; }
+.conversation-bubble-remove { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; color: var(--muted-foreground); background: var(--background); box-shadow: var(--shadow-sm); opacity: 0; pointer-events: none; cursor: pointer; }
+.conversation-bubble:is(:hover, :focus-within) .conversation-bubble-remove { opacity: 1; pointer-events: auto; }
+/* Attention uses corner dots; live work keeps the shared breathing outline. */
+.conversation-signal { position: absolute; top: 1px; right: 1px; width: calc(12px * var(--bubble-density, 1)); height: calc(12px * var(--bubble-density, 1)); border: calc(2px * var(--bubble-density, 1)) solid var(--bubble-paper, var(--background)); border-radius: 50%; background: var(--signal-color, currentColor); transition: opacity .2s ease; }
+.conversation-signal[data-conversation-state] { color: var(--signal-color, currentColor); border: 0; border-color: var(--bubble-paper, var(--background)); background: transparent; }
+/* Nothing to report: only the selected conversation shows its dot, in its own colour. */
+.conversation-bubble.idle .conversation-signal { opacity: 0; --signal-color: var(--c, var(--primary)); }
+.conversation-bubble.idle[data-selected] .conversation-signal { opacity: 1; }
+.conversation-bubble.unread { --signal-color: var(--success); }
+.conversation-bubble.needs-input { --signal-color: var(--warning); }
+.conversation-bubble.failed { --signal-color: var(--destructive); }
+.conversation-bubble.running { --signal-color: var(--c, var(--primary)); }
+.conversation-bubble.running .conversation-bubble-paper::before { content: ''; color: var(--signal-color); }
+.conversation-bubble.running .conversation-signal { opacity: 0; }
+.conversation-bubble[data-dragging] { --ui-shadow-bubble: var(--shadow-popover); }
+@media (prefers-reduced-motion: reduce) {
+  .conversation-bubble[data-pop] .conversation-bubble-symbol { animation: none; }
+  .conversation-bubble-symbol, .conversation-bubble-copy, .conversation-bubble-copy-aperture, .conversation-bubble-copy-inner, .conversation-bubble-open::after, .conversation-bubble .conversation-bubble-paper { transition: none; }
+}
+html[data-worka-canvas-motion] .conversation-bubble :is(.conversation-bubble-symbol, .conversation-bubble-copy, .conversation-bubble-copy-aperture, .conversation-bubble-copy-inner, .conversation-bubble-paper),
+html[data-worka-canvas-motion] .conversation-bubble .conversation-bubble-open::after { transition: none; }

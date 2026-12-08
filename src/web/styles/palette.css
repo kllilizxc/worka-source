@@ -1,0 +1,45 @@
+/* ⌘K: one place to find a note, a conversation or a desktop, or to do something. The dialog itself is the field. */
+.command-palette {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 140px));
+}
+.command-palette-input { display: flex; align-items: center; gap: 12px; padding: 16px var(--ui-gutter) 10px; color: var(--muted-foreground); }
+.command-palette-input input { flex: 1; min-width: 0; height: var(--ui-control); padding: 0; border: 0; outline: 0; color: var(--foreground); background: transparent; font-size: var(--ui-text-title); }
+.command-palette-input input::placeholder { color: var(--muted-foreground); }
+.command-palette-list { flex: 1; min-height: 0; overflow: auto; padding: 0 8px 8px; scroll-padding: 8px; }
+.command-palette-list > section + section { margin-top: 6px; }
+.command-palette-list h4 { margin: 8px 12px 4px; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: 600; }
+.command-palette-item { display: flex; align-items: center; gap: 12px; min-height: var(--ui-touch); padding: 6px 12px; border-radius: var(--ui-radius-md); cursor: pointer; }
+.command-palette-item[aria-selected="true"] { background: var(--accent); }
+.command-palette-icon { display: grid; place-items: center; flex: 0 0 auto; }
+.command-palette-icon .theme-swatch { width: 14px; height: 14px; margin: 1px; }
+.command-palette-copy { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.command-palette-copy strong { overflow: hidden; color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.command-palette-copy small { overflow: hidden; color: var(--muted-foreground); font-size: var(--ui-text-small); text-overflow: ellipsis; white-space: nowrap; }
+.command-palette-item[aria-selected="true"] .command-palette-copy strong { color: var(--primary); }
+.command-palette-enter { display: grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px; color: var(--primary); }
+.command-palette .search-empty-state { padding: 36px 16px 40px; }
+.command-palette-footer { display: flex; align-items: center; gap: 14px; padding: 10px var(--ui-gutter) 12px; color: var(--muted-foreground); background: var(--card); font-size: var(--ui-text-caption); }
+.command-palette-footer span { display: inline-flex; align-items: center; gap: 4px; }
+.search-close { display: none; }
+@media (max-width: 680px) {
+  .command-palette-backdrop { padding-top: calc(var(--worka-toolbar-clearance, 66px) + env(safe-area-inset-top)); }
+}
+/* No keyboard on a phone or touch tablet: the key hints give way to a close button. */
+@media (max-width: 680px), (pointer: coarse) {
+  .command-palette-footer, .command-palette-enter, .command-palette-input .search-kbd, .command-palette-item .ui-kbd { display: none; }
+  .command-palette-input .search-close { display: grid; flex: none; margin-right: -10px; }
+  .command-palette-input input { font-size: var(--ui-text-title); }
+}
+
+/* ? : the keyboard cheat sheet. A dialog with the shared surface header, like the updates dialog. */
+.shortcuts-sheet { --panel-gutter: var(--ui-gutter); display: flex; flex-direction: column; width: min(620px, calc(100vw - 32px)); max-height: min(640px, calc(100dvh - 48px)); padding: 0; overflow: hidden; }
+.shortcuts-groups { min-height: 0; padding: 0 var(--panel-gutter) 20px; overflow: auto; columns: 2 250px; column-gap: 28px; }
+.shortcuts-groups section { break-inside: avoid; margin-bottom: 16px; }
+.shortcuts-groups h4 { margin: 0 0 6px; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 600; }
+.shortcuts-groups dl { margin: 0; }
+.shortcuts-groups dl > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--ui-control); }
+.shortcuts-groups dt { color: var(--foreground); font-size: var(--ui-text-body); }
+.shortcuts-groups dd { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 0; }
+.shortcuts-combo { display: inline-flex; align-items: center; gap: 3px; }
+.shortcuts-combo i { margin-right: 3px; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-style: normal; }

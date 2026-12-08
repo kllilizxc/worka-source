@@ -1,0 +1,341 @@
+/* The native editor remains mounted. Only Home receives these rules. */
+[data-worka-mascot] {
+  /* Resolve the reading surface before the composer applies its mascot body colour. */
+  --worka-home-link-paper: var(--worka-paper, var(--dsw-alias-bg-base));
+}
+[data-worka-mascot] [data-composer-card][data-composer-card] {
+  min-height: 56px;
+  padding: 0 10px 0 0;
+  background: transparent;
+  color: var(--worka-ink);
+}
+[data-worka-mascot] [data-composer-body] { column-gap: 8px; }
+/* The 64×56 face stays anchored under the top ears/stem as multiline drafts,
+ * recommendations, attachments or reference chips grow the body downward;
+ * trailing actions remain bottom-aligned on the last row. */
+[data-worka-mascot] [data-composer-card] [data-input-scroll] { margin: 6px 0; }
+[data-worka-mascot] [data-composer-card] :is([data-composer-attachments] > [data-slot] > *, [data-worka-reference-chips]) { grid-column: 2 / -1; }
+[data-worka-mascot] [data-worka-identity-tag] {
+  display: block;
+  grid-row: 1 / 4;
+  align-self: start;
+  width: 64px;
+  height: 56px;
+  min-width: 64px;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--worka-ink);
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  cursor: pointer;
+}
+[data-worka-mascot] [data-worka-identity-tag]::before { inset: 0; }
+[data-worka-mascot] [data-worka-identity-tag]:focus-visible { outline: var(--ui-ring-focus); outline-offset: -4px; }
+[data-worka-mascot] [data-worka-identity-tag] > span { display: block; width: 64px; height: 56px; }
+[data-worka-mascot] [data-composer-actions] { padding-bottom: 6px; }
+/* The host's one reveal clock owns visible ink and the outgoing layout. Native
+ * view changes still withdraw interaction immediately; the real editor keeps
+ * its focus, draft and composition while the material is travelling. */
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion="expanded"]) [data-composer-card] [data-input-scroll],
+[data-worka-mascot]:not([data-worka-embedded="expanded"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion="expanded"]) [data-composer-card] :is([data-composer-actions], [data-composer-options-panel], [data-composer-attachments], [data-worka-reference-chips]) { pointer-events: none; }
+[data-worka-mascot-motion] [data-composer-card] :is([data-input-scroll], [data-composer-actions], [data-composer-options-panel], [data-composer-attachments] > [data-slot] > *, [data-worka-reference-chips]) { opacity: 0; }
+[data-conversation-region="composer"][data-worka-mascot-motion] [data-composer-card] [data-input-scroll] { overflow-x: hidden; }
+[data-worka-mascot-motion] [data-composer-card] :is([data-composer-input], textarea) { caret-color: transparent; }
+/* A visible recommendation uses the native candidate's full-text layout.
+ * Only ordinary hints/drafts and the closed face keep the single-row seat.
+ * While the host animates width on one fixed layout, translated leading text
+ * and trailing actions travel past the card box; only static fallback clips. */
+[data-worka-mascot] [data-worka-mascot-view="preview"] [data-composer-card],
+[data-worka-mascot] [data-worka-mascot-motion]:not([data-worka-mascot-view="expanded"]) [data-composer-card]:not([data-has-candidate]) { height: 56px; max-height: 56px; overflow: visible; }
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-composer-card],
+[data-worka-mascot]:not([data-worka-embedded="expanded"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-composer-card]:not([data-has-candidate]) { height: 56px; max-height: 56px; overflow: hidden; }
+[data-worka-mascot] [data-worka-mascot-view="preview"] [data-composer-card] [data-input-scroll],
+[data-worka-mascot] [data-worka-mascot-motion]:not([data-worka-mascot-view="expanded"]) [data-composer-card]:not([data-has-candidate]) [data-input-scroll],
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-composer-card] [data-input-scroll],
+[data-worka-mascot]:not([data-worka-embedded="expanded"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-composer-card]:not([data-has-candidate]) [data-input-scroll] { max-height: 44px; overflow: hidden; align-self: center; }
+[data-worka-mascot] [data-worka-mascot-motion]:not([data-worka-mascot-view="expanded"]) :is([data-composer-options-panel], [data-composer-attachments], [data-worka-reference-chips]),
+[data-worka-mascot]:not([data-worka-embedded="expanded"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion]) :is([data-composer-actions], [data-composer-options-panel], [data-composer-attachments], [data-worka-reference-chips]) { display: none !important; }
+/* Actions keep their animation seat. Short-view text can use the hidden
+ * trailing columns; the expanded layout restores its separate input column. */
+[data-worka-mascot] [data-worka-mascot-motion]:not([data-worka-mascot-view="expanded"]) [data-composer-card] [data-composer-body] [data-input-scroll],
+[data-worka-mascot]:not([data-worka-embedded="expanded"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-composer-card] [data-composer-body] [data-input-scroll] { grid-column: 2 / -1; }
+/* Ordinary hints stay short; an actual recommendation keeps native wrapping. */
+[data-worka-mascot] [data-composer-card][data-has-candidate] [data-composer-placeholder][data-composer-candidate] { padding-inline-end: 8px; }
+[data-worka-mascot] [data-worka-mascot-motion]:not([data-worka-mascot-view="expanded"]) [data-composer-card] [data-composer-placeholder]:not([data-composer-candidate]),
+[data-worka-mascot]:not([data-worka-embedded="expanded"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-composer-card] [data-composer-placeholder]:not([data-composer-candidate]) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The dock keeps one vertical seat through every presentation. Retain the
+ * shared rail's side padding so the first and last running rings are not clipped. */
+[data-worka-mascot] [data-worka-home-links] {
+  --worka-home-link-bleed: 12px;
+  --bubble-density: .65;
+  --worka-home-link-size: calc(44px * var(--bubble-density));
+  --worka-home-link-seat: var(--worka-home-link-size);
+  width: fit-content;
+  min-width: 64px;
+  gap: 0;
+  justify-content: safe center;
+  margin: 0;
+  /* Reserve the lift and halo above the resting seat, not between it and the face. */
+  padding: 16px var(--worka-home-link-bleed) 10px;
+  interpolate-size: allow-keywords;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--ui-duration) var(--ui-ease-out), visibility 0s;
+}
+/* The unread pile owns this space until its cards return to the message flow.
+ * Keep the dock's layout seat and forms, so hiding a link cannot move the pile. */
+html[data-worka-mascot-pile] [data-worka-mascot] [data-worka-home-links] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ui-duration) var(--ui-ease-out), visibility 0s linear var(--ui-duration);
+}
+/* One density for every Home presentation; the shared bubble owns its
+ * paper, title reveal, identity, shadows and state outline. */
+[data-worka-mascot] [data-worka-home-links] > [data-worka-home-link] {
+  width: max-content;
+  box-sizing: border-box;
+  min-width: var(--worka-home-link-seat);
+  padding-inline: calc((var(--worka-home-link-seat) - var(--worka-home-link-size)) / 2);
+  transition: width .35s cubic-bezier(.32, .72, 0, 1), margin-inline-start .35s cubic-bezier(.32, .72, 0, 1);
+}
+/* The mascot's live thoughts share the existing paper outline. One curve
+ * drives both position and glow; neither changes layout or identity colour.
+ * Other conversation surfaces retain their original running indicator. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timing-function: linear(0, 1 50%, 0)) {
+    [data-worka-mascot] [data-worka-home-links] > [data-worka-thought-relay][data-status="running"] {
+      animation: home-thought-lift var(--worka-thought-cycle) var(--worka-thought-ease) var(--worka-thought-delay) infinite;
+    }
+    [data-worka-mascot] [data-worka-home-links] > [data-worka-thought-relay][data-status="running"] .conversation-bubble-paper::before {
+      opacity: 0;
+      animation: home-thought-glow var(--worka-thought-cycle) var(--worka-thought-ease) var(--worka-thought-delay) infinite;
+    }
+    @keyframes home-thought-lift {
+      from { translate: 0 0; }
+      to { translate: 0 -6px; }
+    }
+    @keyframes home-thought-glow {
+      from { opacity: 0; box-shadow: 0 0 0 0 transparent, inset 0 0 0 transparent; } /* design-allow: reuse the existing identity-colour running outline */
+      to { opacity: 1; box-shadow: 0 0 6px 2px color-mix(in srgb, currentColor 34%, transparent), inset 0 0 4px color-mix(in srgb, currentColor 17%, transparent); } /* design-allow: expanding identity-colour running glow */
+    }
+    html:is([data-worka-mascot-pile], [data-worka-canvas-motion], [data-worka-seat-flight]) [data-worka-mascot] [data-worka-home-links] > [data-worka-thought-relay],
+    html:is([data-worka-mascot-pile], [data-worka-canvas-motion], [data-worka-seat-flight]) [data-worka-mascot] [data-worka-home-links] > [data-worka-thought-relay] .conversation-bubble-paper::before {
+      animation: none;
+    }
+  }
+}
+/* Keep all note glyph types (SVG, emoji and image) at the same density. */
+[data-worka-mascot] [data-worka-home-links] .conversation-bubble-symbol > :not(.conversation-signal) {
+  scale: var(--bubble-density);
+}
+/* Keep a full vertical touch target while matching desktop's half-stacked resting circles. */
+@media (pointer: coarse) {
+  [data-worka-mascot] [data-worka-home-links] {
+    padding-block: calc((var(--ui-touch) - var(--worka-home-link-size)) / 2 + 10px) calc((var(--ui-touch) - var(--worka-home-link-size)) / 2 + 4px);
+  }
+  [data-worka-mascot] [data-worka-home-links] .conversation-bubble-open::before {
+    content: '';
+    position: absolute;
+    left: var(--bubble-center);
+    bottom: calc((var(--worka-home-link-size) - var(--ui-touch)) / 2);
+    width: var(--ui-touch);
+    height: var(--ui-touch);
+    translate: -50% 0;
+    pointer-events: auto;
+  }
+  [data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion])) [data-worka-home-links] .conversation-bubble-open::before,
+  [data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-links] .conversation-bubble-open::before {
+    width: var(--worka-home-link-seat);
+  }
+  [data-worka-mascot] [data-worka-home-links] .conversation-bubble-open::after {
+    top: auto;
+    bottom: calc((var(--worka-home-link-size) - var(--ui-touch)) / 2);
+    height: var(--ui-touch);
+  }
+}
+/* Each surface injects a style element; count only the real layout seats. */
+[data-worka-mascot] [data-worka-home-links] > [data-worka-home-link] ~ [data-worka-home-link] { margin-inline-start: 12px; }
+[data-worka-mascot] [data-worka-home-links] > [data-worka-home-link]:is(:hover, :focus-within) { z-index: 1; }
+[data-worka-mascot] [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  width: max-content;
+  overflow: visible;
+  transform: translateX(calc(0px - 0%));
+  transition: transform .35s cubic-bezier(.32, .72, 0, 1), opacity var(--ui-duration) var(--ui-ease-out);
+}
+html[data-worka-seat-flight] [data-worka-mascot] [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  opacity: 0;
+  transition: none;
+}
+[data-worka-mascot] :is([data-worka-mascot-links-motion="peek"], [data-worka-mascot-motion="peek"]:not([data-worka-mascot-links-motion])) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])),
+[data-worka-mascot][data-worka-embedded="peek"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  width: var(--worka-host-composer-peek-width, 100%);
+  max-width: var(--worka-host-composer-peek-width, 100%);
+}
+[data-worka-mascot] :is([data-worka-mascot-links-motion="open"], [data-worka-mascot-motion="expanded"]:not([data-worka-mascot-links-motion])) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])),
+[data-worka-mascot][data-worka-embedded="expanded"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  width: var(--worka-host-composer-open-width, 100%);
+  max-width: var(--worka-host-composer-open-width, 100%);
+}
+[data-worka-mascot][data-worka-mobile] :is([data-worka-mascot-links-motion="open"], [data-worka-mascot-motion="expanded"]:not([data-worka-mascot-links-motion])) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])),
+[data-worka-mascot][data-worka-mobile][data-worka-embedded="expanded"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  width: calc(var(--worka-host-composer-open-width, 100%) + 2 * var(--worka-frame-bleed-inline, 0px));
+  max-width: none;
+  margin-inline: calc(-1 * var(--worka-frame-bleed-inline, 0px));
+}
+html[data-worka-corner-rail] [data-worka-mascot][data-worka-mobile] :is([data-worka-mascot-links-motion="open"], [data-worka-mascot-motion="expanded"]:not([data-worka-mascot-links-motion])) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])),
+html[data-worka-corner-rail] [data-worka-mascot][data-worka-mobile][data-worka-embedded="expanded"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  width: calc(var(--worka-host-composer-open-width, 100%) + var(--worka-frame-bleed-inline, 0px));
+  margin-inline: calc(-1 * var(--worka-frame-bleed-inline, 0px)) 0;
+}
+[data-worka-mascot] :is([data-worka-mascot-links-motion="peek"], [data-worka-mascot-links-motion="open"], [data-worka-mascot-motion="peek"]:not([data-worka-mascot-links-motion]), [data-worka-mascot-motion="expanded"]:not([data-worka-mascot-links-motion])) [data-worka-home-links],
+[data-worka-mascot]:is([data-worka-embedded="peek"], [data-worka-embedded="expanded"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-links] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: flex-start;
+}
+[data-worka-mascot][data-worka-mobile] :is([data-worka-mascot-links-motion="open"], [data-worka-mascot-motion="expanded"]:not([data-worka-mascot-links-motion])) [data-worka-home-links],
+[data-worka-mascot][data-worka-mobile][data-worka-embedded="expanded"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-links] {
+  --worka-home-link-bleed: var(--worka-frame-bleed-inline, 10px);
+}
+/* Hover (peek) reveals only note titles; session titles wait for expanded focus. */
+[data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-links-motion="peek"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion]), [data-worka-mascot-motion="peek"]:not([data-worka-mascot-links-motion])) [data-worka-home-links] :is([data-bubble-detail], .conversation-bubble[data-peek-empty] .conversation-bubble-copy),
+[data-worka-mascot]:is([data-worka-embedded="preview"], [data-worka-embedded="peek"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion], [data-worka-mascot-links-motion]) [data-worka-home-links] :is([data-bubble-detail], .conversation-bubble[data-peek-empty] .conversation-bubble-copy) {
+  display: none;
+}
+[data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-links-motion="peek"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion]), [data-worka-mascot-motion="peek"]:not([data-worka-mascot-links-motion])) [data-worka-home-links] .conversation-bubble[data-peek-empty],
+[data-worka-mascot]:is([data-worka-embedded="preview"], [data-worka-embedded="peek"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion], [data-worka-mascot-links-motion]) [data-worka-home-links] .conversation-bubble[data-peek-empty] {
+  --bubble-hidden: 1;
+  --bubble-label-visibility: hidden;
+}
+[data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-links-motion="peek"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion]), [data-worka-mascot-motion="peek"]:not([data-worka-mascot-links-motion])) [data-worka-home-links] .conversation-bubble[data-peek-empty] .conversation-bubble-open::after,
+[data-worka-mascot]:is([data-worka-embedded="preview"], [data-worka-embedded="peek"]) [data-conversation-region="composer"]:not([data-worka-mascot-motion], [data-worka-mascot-links-motion]) [data-worka-home-links] .conversation-bubble[data-peek-empty] .conversation-bubble-open::after {
+  pointer-events: none;
+}
+/* When ConversationRevealMotion owns Home, link positions, capsule paper and label
+ * wipes share its spring clock without layout transitions or mid-flight snap-backs. */
+[data-worka-mascot] :is([data-worka-mascot-links-motion="peek"], [data-worka-mascot-links-motion="open"]) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  transform: none;
+  transition: opacity var(--ui-duration) var(--ui-ease-out);
+}
+[data-worka-mascot] [data-worka-mascot-links-motion] [data-worka-home-links] > [data-worka-home-link],
+[data-worka-mascot] [data-worka-mascot-links-motion] [data-worka-home-links] :is(.conversation-bubble-copy, .conversation-bubble-copy-aperture, .conversation-bubble-copy-inner, [data-bubble-detail], .conversation-bubble-open::after) {
+  transition: none;
+}
+[data-worka-mascot] [data-worka-mascot-links-motion] [data-worka-home-links] .conversation-bubble-wing .conversation-bubble-paper {
+  transition: box-shadow .15s ease;
+}
+[data-worka-mascot] [data-worka-mascot-links-motion="preview"] [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) {
+  transition: opacity var(--ui-duration) var(--ui-ease-out);
+}
+[data-worka-mascot] [data-worka-mascot-motion="preview"]:is([data-worka-mascot-links-motion="peek"], [data-worka-mascot-links-motion="open"]) [data-worka-home-links] .conversation-bubble-open::after {
+  pointer-events: none;
+}
+/* Centre the compact link seats on the 64px face, independent of hidden title width. */
+[data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion])) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])),
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-interactions]:not(:has([data-worka-home-interaction])) { transform: translateX(calc(32px - 50%)); }
+/* Host forms use a compact seat within the same centred dock as native forms. */
+[data-worka-mascot] [data-worka-mascot-motion="preview"] [data-worka-home-host-seat],
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-host-seat] {
+  box-sizing: border-box;
+  max-width: 424px;
+  margin-inline: auto;
+  padding: 6px 12px 10px;
+}
+[data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion])) [data-worka-home-links] > [data-worka-home-link] ~ [data-worka-home-link],
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-links] > [data-worka-home-link] ~ [data-worka-home-link] { margin-inline-start: calc(var(--worka-home-link-seat) / -2 - var(--worka-home-link-bleed)); }
+[data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion])) [data-worka-home-links] > [data-worka-home-link],
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-links] > [data-worka-home-link] {
+  width: calc(var(--worka-home-link-seat) + 2 * var(--worka-home-link-bleed));
+  max-width: none;
+  padding: var(--worka-home-link-bleed) calc((var(--worka-home-link-seat) - var(--worka-home-link-size)) / 2 + var(--worka-home-link-bleed));
+  margin: calc(-1 * var(--worka-home-link-bleed));
+  /* Hidden titles must not enlarge the rail's scroll range. Real padding bleed
+   * plus negative margins preserve the running ring and glow on WebKit too. */
+  overflow: clip;
+}
+[data-worka-mascot] :is([data-worka-mascot-links-motion="preview"], [data-worka-mascot-motion="preview"]:not([data-worka-mascot-links-motion])) [data-worka-home-links] .conversation-bubble,
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-worka-home-links] .conversation-bubble {
+  --bubble-hidden: 1;
+  --bubble-label-visibility: hidden;
+}
+/* Standalone/cross-origin fallback has no host animation owner. */
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-input-scroll] { opacity: 0; }
+[data-worka-mascot][data-worka-embedded="preview"] [data-conversation-region="composer"]:not([data-worka-mascot-motion]) [data-composer-body] { column-gap: 0; }
+@media (prefers-reduced-motion: reduce) {
+  [data-worka-mascot] [data-worka-home-interactions]:not(:has([data-worka-home-interaction])),
+  [data-worka-mascot] [data-worka-home-links],
+  [data-worka-mascot] [data-worka-home-links] > [data-worka-home-link],
+  [data-worka-mascot] [data-input-scroll] { transition: none; }
+}
+html:is([data-worka-canvas-motion], [data-worka-reveal-moving]) [data-worka-mascot] :is([data-worka-home-interactions], [data-worka-home-links], [data-worka-home-link]) { transition: none; }
+/* A mascot body styles its own send button: fill and icon colour always, and for a
+ * few designs the icon itself (a validated path drawn as a mask in the icon colour).
+ * The host's conversation tint targets the button directly, so this is one step more specific. */
+[data-worka-mascot] [data-conversation-region="composer"] [data-composer-primary]:not([data-worka-review]) {
+  --worka-accent: var(--worka-mascot-send);
+  --dsw-alias-button-info-fill: var(--worka-mascot-send);
+  --worka-foreground: var(--worka-mascot-send-ink);
+}
+[data-worka-mascot]:not([data-worka-status="working"]) [data-worka-send-icon] [data-composer-primary]:not([data-worka-review]) { position: relative; }
+[data-worka-mascot]:not([data-worka-status="working"]) [data-worka-send-icon] [data-composer-primary]:not([data-worka-review]) > svg { opacity: 0; }
+[data-worka-mascot]:not([data-worka-status="working"]) [data-worka-send-icon] [data-composer-primary]:not([data-worka-review])::after {
+  content: ""; position: absolute; inset: 0; width: 18px; height: 18px; margin: auto; pointer-events: none;
+  background: currentColor;
+  -webkit-mask: var(--worka-mascot-send-icon) center / contain no-repeat;
+  mask: var(--worka-mascot-send-icon) center / contain no-repeat;
+}
+/* While in-frame ownership is active (open, settled expanded, and closing above messages),
+ * Home paints the mascot surface directly inside [data-composer-card] above the message stream. */
+html[data-worka-mascot-in-frame] [data-worka-mascot] [data-composer-card],
+[data-worka-mascot][data-worka-embedded="expanded"] [data-composer-card] {
+  position: relative;
+  z-index: 9;
+  overflow: visible;
+}
+html[data-worka-mascot-in-frame] [data-worka-mascot] [data-composer-card] > [data-composer-body],
+html[data-worka-mascot-in-frame] [data-worka-mascot] [data-composer-card] [data-composer-attachments] > [data-slot] > *,
+[data-worka-mascot][data-worka-embedded="expanded"] [data-composer-card] > [data-composer-body],
+[data-worka-mascot][data-worka-embedded="expanded"] [data-composer-card] [data-composer-attachments] > [data-slot] > * {
+  position: relative;
+  z-index: 2;
+}
+.native-mascot-surface[data-in-frame] {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.native-mascot-surface[data-in-frame][data-settled] {
+  left: 0;
+  transform: none;
+}
+/* The bottom range already provides the progressive backdrop blur over messages; keep the
+   in-frame composer surface opaque and free of competing backdrop-filter or body transparency. */
+.native-mascot-surface[data-in-frame]:not([data-mascot-body="cloud"]),
+.native-mascot-surface[data-in-frame][data-mascot-body="cloud"]::before {
+  border-radius: var(--ui-radius-composer);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.native-mascot-surface[data-in-frame][data-mascot-body="cloud"]::before {
+  content: "";
+  position: absolute;
+  inset: 10px 0 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.native-mascot-surface[data-in-frame][data-mascot-material="glass"]:not([data-mascot-body="cloud"]),
+.native-mascot-surface[data-in-frame][data-mascot-body="cloud"][data-mascot-material="glass"]::before {
+  background: color-mix(in srgb, var(--note-accent, var(--primary)) var(--ui-composer-tint-strength), var(--background));
+}
+
+

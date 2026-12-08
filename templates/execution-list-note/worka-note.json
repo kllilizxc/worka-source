@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "执行台",
+  "scenarios": "登记任务、浏览列表并打开对应对话。任务执行与成果保留在原生对话中。",
+  "locales": {
+    "en": {
+      "name": "Execution desk",
+      "summary": "Keep a task list and open each task’s existing conversation."
+    }
+  },
+  "files": [
+    "README.md",
+    "SKILL.md",
+    "model.ts",
+    "actions.ts",
+    "titles.ts",
+    "view.tsx",
+    "messages.ts",
+    "package.json",
+    "icon.svg",
+    "record-links.tsx",
+    "history.tsx",
+    "preview.json"
+  ],
+  "icon": {
+    "type": "svg",
+    "path": "icon.svg",
+    "monochrome": true
+  },
+  "onboarding": {
+    "title": "记录任务",
+    "description": "执行台保存任务名称和对应对话。",
+    "steps": [
+      "在便笺对话中登记任务，或从待办明确交办。",
+      "已有对话可以直接关联；点击任务的“打开对话”查看执行与成果。",
+      "登记任务只保存列表；连线按已授权的要求处理交办和反馈。"
+    ],
+    "locales": {
+      "en": {
+        "title": "Record tasks",
+        "description": "Keep task titles and links to their conversations.",
+        "steps": [
+          "Register a task in this note’s chat, or explicitly assign a Todo item.",
+          "Link an existing conversation and open it to review the work and results.",
+          "Registration only saves the list. Connections coordinate authorized assignments and feedback."
+        ]
+      }
+    }
+  },
+  "sharing": {
+    "statePaths": [
+      "tasks.*.id",
+      "tasks.*.title"
+    ],
+    "state": []
+  }
+}

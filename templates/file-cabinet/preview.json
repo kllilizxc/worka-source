@@ -1,0 +1,37 @@
+{
+  "documents": [
+    {
+      "collection": "files",
+      "id": "note-file:29b3ce851ac3359e289a892e29dc2651acc33751351e12d0dc2a325611ca6a5d",
+      "value": {
+        "name": "徒步路线.txt",
+        "mime": "text/plain",
+        "size": 948,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "addedAt": 1763967600000
+      }
+    },
+    {
+      "collection": "files",
+      "id": "note-file:d94537eb66ca726b1425bfbab05a3f17270d5ea49743b17b5d98db36109f1ae2",
+      "value": {
+        "name": "报销材料示例.pdf",
+        "mime": "application/pdf",
+        "size": 271840,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "addedAt": 1763881200000
+      }
+    },
+    {
+      "collection": "files",
+      "id": "note-file:208d1218022dad408ea0a70d2cef95bbca9b3223f624cf3dfa673bedae6aab92",
+      "value": {
+        "name": "海边.jpg",
+        "mime": "image/jpeg",
+        "size": 918704,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "addedAt": 1763794800000
+      }
+    }
+  ]
+}

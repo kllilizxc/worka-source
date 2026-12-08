@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": "dist/types"
+  },
+  "include": [
+    "providers/**/*.ts",
+    "src/web/css.d.ts",
+    "src/host.ts",
+    "src/desktop-extension-publication.ts",
+    "sdk/runtime/src/**/*.ts",
+    "src/runtime/finite-background.ts"
+  ],
+  "exclude": []
+}

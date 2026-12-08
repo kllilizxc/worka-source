@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "templates/*/view.tsx",
+    "templates/feature-progress/feature-create.tsx",
+    "tests/react/official-note-view-assets.d.ts",
+    "skills/workbench/references/component-examples.tsx"
+  ],
+  "exclude": []
+}

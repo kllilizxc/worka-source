@@ -1,0 +1,26 @@
+import {defineMessages} from '@dsh-workbench/runtime/view';
+export const sdkMessages = defineMessages('zh-CN', {
+  detachedDrafts: '未显示的编辑', detachedDraftItem: '保留的编辑', detachedDraftHelp: '编辑内容仍在此便笺中。重新显示原条目可继续编辑，或展开后选择并复制内容。', detachedDraftValue: '保留的编辑内容', selectDraft: '全选内容', discardDraft: '放弃此编辑', confirmDiscardDraft: '确认放弃', keepDraft: '保留编辑', draftRecoveryCleanup: '恢复副本清理', discardCleanupWarning: '恢复副本清理未确认；重启便笺后仍可能看到旧副本。请重试清理。', discardDraftWarning: '将清除本地编辑与关闭保护。已受理的保存仍可能完成，放弃不能撤销它。若恢复副本清理失败，重启便笺后仍可能看到旧副本。',
+  previewLoading: '正在加载预览…', previewWaiting: '正在等待其他页面加载完成，随后自动打开…', previewOpen: '打开预览', previewClose: '关闭预览', previewRetry: '重试预览',
+  draftRecoveryWarning: '自动恢复暂不可用。请先确认修改已保存，再关闭或切换编辑内容。',
+  discardDialog: '放弃修改并关闭',
+  discardDialogHelp: '将放弃未保存的内容和附件。已提交的保存不会撤销。',
+  viewFailed: '这个视图暂时无法显示', viewFailedHelp: '可重试当前视图，或切换便笺视图。', retryView: '重试视图', repairView: '让 Agent 修复',
+  pageNotFound: '页面不存在，请返回便笺首页。', returnNoteHome: '返回便笺首页',
+  processing: '正在处理…', loadingNote: '正在加载便笺', loading: '正在加载', saving: '正在保存，请稍候再关闭。', dirty: '有未保存的修改，请先保存或放弃修改。',
+  unavailable: '暂时无法检查使用条件', setup: '完成首次设置', needsSetup: '使用前需完成本机设置。', needsPlugin: '需要先启用连接插件。', needsConfig: '还缺少本机配置，完成后即可开始使用。', setupGuide: '查看设置指引', retry: '重试', unnamed: '未命名便笺',
+  relatedRecords: '关联记录', relatedRecord: '记录 {p0}', relatedOpenFailed: '无法打开关联记录：',
+  loadFailed: '读取失败', displayCapacity: '显示容量暂不可用，可稍后重试读取。', resultTooLarge: '结果超过显示大小限制，需要缩小查询范围或分页。', empty: '暂无内容',
+}, { en: {
+  detachedDrafts: 'Unshown edits', detachedDraftItem: 'Retained edit', detachedDraftHelp: 'These edits remain in this note. Show the original item to continue, or expand and select the content to copy it.', detachedDraftValue: 'Retained edit content', selectDraft: 'Select all content', discardDraft: 'Discard this edit', confirmDiscardDraft: 'Confirm discard', keepDraft: 'Keep edit', draftRecoveryCleanup: 'Recovery cleanup', discardCleanupWarning: 'Recovery cleanup is unconfirmed. An old recovery copy may return after this note restarts. Retry cleanup.', discardDraftWarning: 'This clears local edits and close protection. An accepted save may still complete; discarding cannot undo it. If recovery cleanup fails, an old recovery copy may return after this note restarts.',
+  previewLoading: 'Loading preview…', previewWaiting: 'Waiting for other pages to finish loading; this preview will open automatically…', previewOpen: 'Open preview', previewClose: 'Close preview', previewRetry: 'Retry preview',
+  draftRecoveryWarning: 'Automatic recovery is unavailable. Make sure your changes are saved before closing or switching editors.',
+  discardDialog: 'Discard changes and close',
+  discardDialogHelp: 'Unsaved content and attachments will be discarded. A save already submitted cannot be undone.',
+  viewFailed: 'This view is unavailable', viewFailedHelp: 'Retry this view or switch note views.', retryView: 'Retry view', repairView: 'Ask Agent to repair',
+  pageNotFound: 'Page not found. Return to the note home page.', returnNoteHome: 'Back to note home',
+  processing: 'Processing…', loadingNote: 'Loading note', loading: 'Loading', saving: 'Saving. Please wait before closing.', dirty: 'There are unsaved changes. Save or discard them first.',
+  unavailable: 'Could not check prerequisites', setup: 'Complete initial setup', needsSetup: 'Complete local setup before use.', needsPlugin: 'Enable the connection plugin first.', needsConfig: 'Local configuration is missing. Complete it to begin.', setupGuide: 'View setup guide', retry: 'Retry', unnamed: 'Untitled note',
+  relatedRecords: 'Related records', relatedRecord: 'Record {p0}', relatedOpenFailed: 'Could not open the related record:',
+  loadFailed: 'Could not load data', displayCapacity: 'Display capacity is unavailable. You can retry the read later.', resultTooLarge: 'The result exceeds the display size limit. Narrow the query or use pagination.', empty: 'Nothing here yet',
+} });

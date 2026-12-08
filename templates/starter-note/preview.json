@@ -1,0 +1,29 @@
+{
+  "now": "2026-11-02T09:30:00+08:00",
+  "documents": [
+    {
+      "collection": "items",
+      "id": "1",
+      "value": {
+        "title": "读书 20 分钟",
+        "done": true
+      }
+    },
+    {
+      "collection": "items",
+      "id": "2",
+      "value": {
+        "title": "步行 30 分钟",
+        "done": true
+      }
+    },
+    {
+      "collection": "items",
+      "id": "3",
+      "value": {
+        "title": "整理今日笔记",
+        "done": false
+      }
+    }
+  ]
+}

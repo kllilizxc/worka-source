@@ -1,0 +1,203 @@
+:root {
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  /* The floating controls and mobile feed share their top anchor. */
+  --worka-shell-controls-top: 12px;
+  --worka-top-controls-offset: calc(var(--worka-shell-controls-top) + env(safe-area-inset-top, 0px));
+  --worka-profile-controls-top: calc(var(--worka-shell-controls-top) + max(env(safe-area-inset-top, 0px), var(--ui-corner-status-clearance, 0px)));
+  /* Both bottom corners share an anchor and a vertical centre, including touch. */
+  --worka-canvas-dock-bottom: max(var(--ui-gutter-compact), env(safe-area-inset-bottom, 0px));
+  --worka-canvas-dock-height: calc(var(--ui-control) + 6px);
+}
+:root[data-corner-status="top-bar"] {
+  --worka-top-controls-offset: max(var(--worka-shell-controls-top), calc((env(safe-area-inset-top, 0px) - var(--ui-touch)) / 2));
+  --worka-profile-controls-top: var(--worka-top-controls-offset);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--card); }
+
+/* Immersive status bar. Where the canvas runs under the clock and camera (the native app, a home-screen page; the safe
+   area is the strip they occupy), a veil blurs and fades whatever scrolls beneath, so the strip belongs to the page and
+   no card ever collides with the clock. Ordinary browser tabs keep the browser's own status bar treatment. */
+body::before,
+.workbench-app::before {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-status-veil);
+  height: calc(env(safe-area-inset-top, 0px) * 1.25);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--card) 90%, transparent), transparent); /* design-allow: alpha-only veil fade */
+  -webkit-backdrop-filter: var(--ui-veil-blur);
+  backdrop-filter: var(--ui-veil-blur);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); /* design-allow: alpha-only mask gradient */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent); /* design-allow: alpha-only mask gradient */
+  pointer-events: none;
+}
+@media (display-mode: standalone) {
+  body::before { content: ""; }
+}
+:root[data-worka-shell="ios"] body::before {
+  content: "";
+}
+/* On narrow feeds `.note-frontend-viewport` is an overflow scroller; paint the status-bar veil inside
+   `.workbench-app` so it shares the exact stacking context of `.world` (0) and `.shell-desktop-entry` / `.profile-controls` (33). */
+@media (max-width: 768px) {
+  body::before { content: none !important; }
+}
+@media (max-width: 768px) and (display-mode: standalone) {
+  .workbench-app::before { content: ""; }
+}
+@media (max-width: 768px) {
+  :root[data-worka-shell="ios"] .workbench-app::before { content: ""; }
+}
+
+body { color: var(--foreground); background: var(--card); font-size: var(--ui-text-body); letter-spacing: -0.01em; }
+
+button, input, textarea, select { font: inherit; }
+
+button:not([data-slot="checkbox"], [data-slot="radio-group-item"]) { border: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+/* One keyboard focus ring for every host control; components may refine it but never remove it. */
+:where(button, a, [role="button"], [role="menuitem"], [role="menuitemradio"], [role="tab"], summary):focus-visible { outline: var(--ui-ring-focus); outline-offset: 2px; }
+/* Short copy in empty states and hints wraps into even lines instead of leaving one orphaned character. */
+:where(.panel-empty p, .panel-empty strong, .search-empty-state, .note-guidance p, .updates-empty p) { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+
+.workbench-app { min-height: 100%; background: var(--card); }
+.note-frontend-viewport { display: contents; }
+
+/* Startup shares the desktop background without a modal surface. */
+.loading-shell { height: 100%; display: grid; place-items: center; align-content: center; background: var(--card); user-select: none; }
+.loading-center { display: flex; flex-direction: column; align-items: center; gap: 28px; max-width: 100%; padding: 24px; }
+.loading-brand { display: flex; align-items: center; gap: 10px; }
+.loading-mark { display: flex; color: var(--foreground); }
+.loading-mark svg { width: 42px; height: 42px; }
+.loading-brand h1 { margin: 0; font-size: 32px; /* design-allow: brand wordmark */ line-height: 1; font-weight: 650; color: var(--foreground); letter-spacing: -0.045em; }
+.loading-content { text-align: center; }
+.loading-status { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.loading-status p { margin: 0; font-size: var(--ui-text-small); line-height: 1.6; color: var(--muted-foreground); }
+.loading-track { display: block; width: 160px; height: 2px; overflow: hidden; border-radius: var(--ui-radius-pill); background: color-mix(in srgb, var(--muted-foreground) 14%, transparent); }
+.loading-track span { display: block; width: 50%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, transparent, var(--primary), transparent); animation: loading-sweep 1.8s ease-in-out infinite; }
+.loading-track.is-determinate { width: 220px; height: 4px; }
+.loading-track.is-determinate span { width: 100%; animation: none; background: var(--primary); transform: scaleX(0); transform-origin: left center; transition: transform var(--ui-duration) var(--ui-ease); }
+.loading-progress-meta { margin: 0; font-size: var(--ui-text-caption); font-weight: 500; line-height: 1.5; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+@keyframes loading-sweep { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+.loading-error-zone { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+/* Calm, not alarming: the person needs to know what to do, not see red. */
+.loading-error-zone .error-copy { display: flex; align-items: center; gap: 7px; max-width: 360px; margin: 0; overflow-wrap: anywhere; color: var(--foreground); font-size: var(--ui-text-body); line-height: 1.6; }
+.loading-error-zone .error-copy svg { flex: none; color: var(--warning); }
+@media (prefers-reduced-motion: reduce) { .loading-track:not(.is-determinate) span { animation: none; transform: translateX(50%); } .loading-track.is-determinate span { transition: none; } }
+
+/* Ambient brand imprint on the canvas. */
+.desktop-brand {
+  position: fixed;
+  left: max(var(--ui-gutter), env(safe-area-inset-left, 0px));
+  bottom: var(--worka-canvas-dock-bottom);
+  height: var(--worka-canvas-dock-height);
+  z-index: var(--z-brand);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  pointer-events: none;
+  opacity: .42;
+  transition: opacity .2s ease;
+}
+.desktop-brand:hover { opacity: .7; }
+.desktop-brand-mark { width: 22px; height: 22px; display: grid; place-items: center; color: var(--foreground); }
+.desktop-brand-mark svg rect:last-of-type { fill: var(--primary); }
+.desktop-brand-info { display: flex; align-items: center; gap: 6px; letter-spacing: -0.02em; line-height: 1; }
+.desktop-brand-title { color: var(--foreground); font-size: var(--ui-text-lead); font-weight: 650; letter-spacing: -0.025em; }
+.desktop-brand-sep { color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 400; }
+.desktop-brand-sub { max-width: 160px; overflow: hidden; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Modal layers: the scrim comes from primitives.css. */
+.search-modal-backdrop,
+.confirm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-search);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: max(80px, 12vh);
+  animation: ui-fade var(--ui-duration) ease-out;
+}
+.confirm-modal-backdrop { z-index: var(--z-confirmation); align-items: center; padding-top: 0; }
+
+/* Confirmation: a 400px floating dialog with the surface-header structure. */
+.confirm-dialog {
+  width: min(400px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  padding: var(--ui-gutter);
+  border: 0;
+  border-radius: var(--ui-radius-xl);
+  color: var(--foreground);
+  animation: ui-pop var(--ui-duration) var(--ui-ease-out);
+}
+.confirm-dialog-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.confirm-dialog-icon { --ui-tile-size: var(--ui-tile-md); color: var(--warning); background: var(--warning-muted); }
+.confirm-dialog-title { min-width: 0; }
+.confirm-dialog-title h3 { margin: 0; color: var(--foreground); font-size: var(--ui-text-title); font-weight: 650; line-height: 1.35; letter-spacing: -0.02em; }
+.confirm-dialog-title p { margin: 4px 0 0; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.6; overflow-wrap: anywhere; }
+.confirm-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+/* Native-dialog confirmation shares the confirmation surface. */
+.task-archive-dialog { inset: 0; width: min(520px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); max-height: calc(100dvh - 32px); margin: auto; font-family: var(--font-family); }
+.task-archive-dialog h3 { margin: 0 0 12px; font-size: var(--ui-text-title); font-weight: 650; }
+.task-archive-dialog p { margin-block: 10px; color: var(--foreground); font-size: var(--ui-text-body); line-height: 1.6; overflow-wrap: anywhere; }
+.task-archive-dialog ul { padding: 0; list-style: none; }
+.task-archive-dialog li { display: grid; gap: 4px; margin-block: 14px; font-size: var(--ui-text-body); line-height: 1.5; overflow-wrap: anywhere; }
+
+/* Shared Radix dialogs join the same scrim and dialog surface. */
+[data-slot="dialog-overlay"] { background: var(--ui-scrim); -webkit-backdrop-filter: var(--ui-scrim-filter); backdrop-filter: var(--ui-scrim-filter); }
+[data-slot="dialog-content"] { border-radius: var(--ui-radius-xl); color: var(--foreground); background: var(--ui-material-float); -webkit-backdrop-filter: var(--ui-material-blur); backdrop-filter: var(--ui-material-blur); box-shadow: var(--shadow-popover); }
+[data-slot="dialog-title"] { font-size: var(--ui-text-title); font-weight: 650; letter-spacing: -0.02em; }
+[data-slot="dialog-description"] { color: var(--foreground); font-size: var(--ui-text-body); line-height: 1.6; }
+[data-slot="dialog-description"] .error-copy { margin: 0; color: var(--destructive); font-size: var(--ui-text-small); }
+
+/* Search: the dialog is the field. */
+.search-dialog {
+  width: min(580px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-height: calc(100dvh - 120px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--ui-radius-xl);
+  animation: ui-pop var(--ui-duration) var(--ui-ease-out);
+}
+.search-empty-state { display: grid; place-items: center; align-content: center; gap: 6px; padding: 36px 20px; color: var(--muted-foreground); text-align: center; }
+.search-empty-state p { margin: 0; color: var(--foreground); font-size: var(--ui-text-body); font-weight: 500; }
+.search-empty-state span { color: var(--muted-foreground); font-size: var(--ui-text-small); }
+
+.note-setup { display: grid; gap: 0; align-content: start; }
+.note-setup > .management-heading { margin-bottom: 20px; }
+.note-setup-facts { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--ui-radius-md); background: var(--card); }
+.note-setup-facts p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; line-height: 1.5; }
+.note-setup-facts p i { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--muted-foreground); }
+.note-setup-facts small { padding-left: 16px; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.6; overflow-wrap: anywhere; }
+.note-setup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 28px; }
+.note-setup > .form-error { margin: -16px 0 24px; }
+.note-setup-links ul { display: grid; gap: 2px; margin: 0 -12px; padding: 0; list-style: none; }
+.note-setup-links li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 12px; color: var(--foreground); font-size: var(--ui-text-body); }
+.note-setup-links li > svg { flex: 0 0 auto; color: var(--muted-foreground); }
+.note-setup-links li > span:not(.ui-badge) { min-width: 0; overflow-wrap: anywhere; }
+.note-setup-facts.is-ready p i { background: var(--success); }
+.note-setup-facts.is-pending { background: var(--warning-muted); }
+.note-setup-facts.is-pending p i { background: var(--warning); }
+
+
+/* A summary line, then rows that span the popover like the desktop list. */
+.desktop-setup-list { display: grid; gap: 6px; padding: 2px 0 4px; }
+.desktop-setup-list > p { margin: 0 8px; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.55; }
+.desktop-setup-list > p[role="alert"] { color: var(--destructive); }
+.desktop-setup-items { display: grid; gap: 2px; }
+[data-slot="button"].desktop-setup-row { --button-bg: transparent; --button-bg-hover: var(--hover); --button-bg-pressed: var(--pressed); width: 100%; min-height: var(--ui-touch); height: auto; padding: 8px; border-radius: var(--ui-radius-md); display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; white-space: normal; }
+.desktop-setup-row > span:first-child { min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.desktop-setup-row strong { color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; }
+.desktop-setup-row small { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 400; }
+.desktop-setup-row small i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted-foreground); }
+.desktop-setup-row small.is-config i, .desktop-setup-row small.is-plugin i { background: var(--warning); }
+.desktop-setup-row small.is-ready i { background: var(--success); }
+.desktop-setup-row > svg { flex: none; color: var(--muted-foreground); }

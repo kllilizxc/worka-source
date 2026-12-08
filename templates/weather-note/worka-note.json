@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "name": "天气",
+  "compactSize": {
+    "width": 340,
+    "height": 303
+  },
+  "scenarios": "通勤、出差或安排户外活动前，想顺手看一眼天气的人。",
+  "locales": {
+    "en": {
+      "name": "Weather",
+      "summary": "See the weather for your city, with hourly and multi-day forecasts."
+    }
+  },
+  "files": [
+    "README.md",
+    "actions.ts",
+    "model.ts",
+    "forecast.ts",
+    "package.json",
+    "view.tsx",
+    "icon.svg",
+    "SKILL.md",
+    "messages.ts",
+    "view-shared.tsx",
+    "view-compact.tsx",
+    "view-expanded.tsx",
+    "preview.json"
+  ],
+  "icon": {
+    "type": "svg",
+    "path": "icon.svg",
+    "monochrome": false
+  },
+  "onboarding": {
+    "title": "选择你的城市",
+    "description": "选好城市就能看到当地天气。",
+    "steps": [
+      "打开便笺，搜索你的城市，从结果里选一个。",
+      "未设置城市时，初始化可以调用 locateByNetwork 按网络出口位置选择；这是估计位置，告知用户并可随时更换。不要覆盖已选城市。"
+    ],
+    "locales": {
+      "en": {
+        "title": "Choose your city",
+        "description": "Select a city to view its local weather.",
+        "steps": [
+          "Open the note, search for a city, and select the correct location.",
+          "When no city is set, setup may call locateByNetwork to choose an estimated network location. Tell the user it is an estimate and can be changed; do not replace an existing selection."
+        ]
+      }
+    }
+  }
+}

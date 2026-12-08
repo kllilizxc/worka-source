@@ -1,0 +1,15 @@
+{
+  "commit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+  "files": {
+    "src/client/app.tsx": "cd3328d22018734edfa72ade57f7806edfb5254c0b9a08b323373624a2e48d64",
+    "src/client/bind.ts": "bc1ced1819b2496f139299b789bc13cb3295a47397ea2e0d65b5bb4000e8d389",
+    "src/client/bindings.tsx": "c67c5f09eba2eaf84ff377d69f68b9c0896cfe467910e35d32ba889205b7c468",
+    "src/client/errors.ts": "594e7de016772aa6ffa3b00a83387b891d660cfb6cbbe719e82ec28871b8edac",
+    "src/client/index.ts": "bc0e0e4beaefa5d1b20cd94b64d65a38e9500b6d0a830de300b1c24e5394bb3c",
+    "src/client/registry.ts": "6b8b6b969d8bcf0314ea20438a223f3a90e1bd516571faecae5c3c01008ecf21",
+    "src/client/scoped-slots.tsx": "661382e8f8219d0aa69bec96e867f805ede41e0b7b4650169eed98f45c64fc0c",
+    "src/client/use-sync-external-store.d.ts": "8364207cdc510ac5af81e6cd832e89f2fe3167f450b859bc34dd552e9ba8fc3e",
+    "src/index.ts": "650c95e1bff0cfdd2c00e4eaa29e5cb1d9103845500c3d244c04603a3b6bd2f6",
+    "src/invariant.ts": "cfef05d8366f98dfdcdf424203d9f34b8df18f14e86c5cc13f53cea40cdf137a"
+  }
+}

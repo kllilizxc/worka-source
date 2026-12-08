@@ -1,0 +1,8 @@
+/* The live tag, loading placeholder and seat animation share the same text layout. */
+[data-worka-identity-tag] > span[title],
+.native-conversation-loading-label > strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

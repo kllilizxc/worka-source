@@ -1,0 +1,20 @@
+/* One running signal for shared conversation bubbles and native session links. */
+.conversation-bubble.running .conversation-bubble-paper::before,
+[data-worka-running-ring] {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: .3;
+  animation: conversation-ring-breathe 1.5s ease-in-out infinite;
+}
+@keyframes conversation-ring-breathe {
+  0%, 100% { opacity: .45; box-shadow: 0 0 4px 1px currentColor; } /* design-allow: the existing conversation status glow follows the object's own colour */
+  50% { opacity: .2; box-shadow: 0 0 2px 0 currentColor; } /* design-allow: the same restrained status glow at the low point of its breath */
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-worka-running-ring] { animation: none; }
+  .conversation-bubble.running .conversation-bubble-paper::before { animation: none; opacity: .38; }
+}
+html[data-worka-canvas-motion] .conversation-bubble.running .conversation-bubble-paper::before { animation: none; }

@@ -1,0 +1,290 @@
+/* The shared Web shell owns these two independent controls without a header
+   wrapper. The mobile feed leaves space below their shared top anchor. */
+.shell-desktop-entry,
+.profile-controls {
+  position: fixed;
+  z-index: var(--z-toolbar);
+}
+.shell-desktop-entry {
+  top: var(--worka-top-controls-offset);
+  left: calc(max(var(--ui-gutter-compact), env(safe-area-inset-left, 0px)) + var(--worka-window-controls-width, 0px));
+  max-width: calc(100vw - var(--ui-touch) - 3 * var(--ui-gutter-compact) - env(safe-area-inset-left, 0px) - max(env(safe-area-inset-right, 0px), var(--ui-corner-status-inline, 0px)) - var(--worka-window-controls-width, 0px));
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shell-view-shortcuts { display: none; align-items: center; gap: 2px; padding: 0 3px; border-radius: var(--ui-radius-pill); }
+.shell-view-shortcuts .profile-menu-action { width: auto; gap: 6px; border-radius: var(--ui-radius-pill); }
+.profile-controls {
+  top: var(--worka-profile-controls-top);
+  right: max(var(--ui-right-rail-inset, max(var(--ui-gutter-compact), env(safe-area-inset-right, 0px))), var(--ui-corner-status-inline, 0px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:root[data-corner-status="top-right"] .profile-controls {
+  flex-direction: column;
+  align-items: center;
+}
+:root[data-corner-status="top-right"] .profile-trigger {
+  order: -1;
+}
+.shell-sync-indicator {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ui-control);
+  height: var(--ui-control);
+  border-radius: var(--ui-radius-pill);
+  color: var(--muted-foreground);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  scale: .88;
+  transition: opacity var(--ui-duration) var(--ui-ease-out), scale var(--ui-duration) var(--ui-ease-out), visibility 0s linear var(--ui-duration);
+}
+.shell-sync-indicator[data-active] {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  pointer-events: auto;
+  transition: opacity var(--ui-duration) var(--ui-ease-out), scale var(--ui-duration) var(--ui-ease-out), visibility 0s;
+}
+.shell-sync-indicator[data-active] > svg {
+  animation: shell-sync-spin .9s linear infinite;
+}
+@keyframes shell-sync-spin { to { transform: rotate(360deg); } }
+@media (pointer: coarse) {
+  .shell-sync-indicator { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-sync-indicator { transition: none; }
+  .shell-sync-indicator[data-active] > svg { animation: none; }
+}
+.profile-controls[data-open] { z-index: var(--z-connection); }
+.shell-desktop-entry:has(.desktop-trigger[aria-expanded="true"]) { z-index: var(--z-connection); }
+.shell-desktop-entry .desktop-switcher-v2 .desktop-trigger,
+.profile-trigger {
+  min-width: var(--ui-touch);
+  min-height: var(--ui-touch);
+  height: var(--ui-touch);
+  border-radius: var(--ui-radius-pill);
+  box-shadow: var(--shadow-md);
+}
+@media (pointer: coarse) {
+  .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger:focus-visible,
+  .profile-trigger:focus-visible { outline: none; }
+}
+/* Use the shared float material on the buttons themselves, never a popup's
+   ancestor: backdrop-filter there would trap fixed descendant popovers. */
+.shell-desktop-entry .desktop-switcher-v2 .desktop-trigger { max-width: min(220px, calc(100vw - var(--ui-touch) - 3 * var(--ui-gutter-compact) - env(safe-area-inset-left, 0px) - max(env(safe-area-inset-right, 0px), var(--ui-corner-status-inline, 0px)) - var(--worka-note-tools-width, 0px) - var(--worka-window-controls-width, 0px))); padding-inline: 12px; }
+.profile-trigger { position: relative; width: var(--ui-touch); color: var(--foreground); }
+.profile-trigger:hover,
+.profile-trigger[aria-expanded="true"] { color: var(--foreground); }
+.profile-unread { position: absolute; top: -4px; right: -4px; pointer-events: none; }
+.profile-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(328px, calc(100vw - 2 * var(--ui-gutter-compact) - env(safe-area-inset-left, 0px) - max(var(--ui-right-rail-inset, env(safe-area-inset-right, 0px)), var(--ui-corner-status-inline, 0px))));
+  max-height: calc(var(--worka-viewport-height, 100dvh) - var(--worka-profile-controls-top) - var(--ui-touch) - 20px - env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--ui-radius-lg);
+  transform-origin: top right;
+  animation: ui-pop var(--ui-duration) var(--ui-ease-out);
+}
+:root[data-corner-status="top-right"] .profile-popover {
+  top: calc(var(--ui-touch) + 8px);
+}
+.profile-popover[hidden] { display: none; }
+.profile-navigation { display: grid; gap: 2px; }
+.profile-menu-action {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--ui-touch);
+  padding: 8px 10px;
+  border-radius: var(--ui-radius-md);
+  color: var(--foreground);
+  background: transparent;
+  font-size: var(--ui-text-body);
+  text-align: left;
+  text-decoration: none;
+  transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease;
+}
+.profile-menu-action > svg { flex: none; color: var(--muted-foreground); }
+.profile-menu-action > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.profile-menu-action:hover { color: var(--foreground); background: var(--hover); }
+.profile-menu-action[aria-pressed="true"] { color: var(--primary); background: var(--accent); font-weight: 600; }
+.profile-menu-action[aria-pressed="true"] > svg,
+.profile-menu-action.inbox-unread > svg { color: var(--primary); }
+.profile-identity { gap: 12px; padding-block: 6px; }
+.profile-menu-action.profile-identity > .ui-tile { flex: none; }
+.profile-identity-copy { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.profile-identity-copy > strong { color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; overflow-wrap: anywhere; }
+.profile-identity-copy > small { display: flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.profile-identity-copy > small > i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted-foreground); }
+.profile-identity-copy > small[data-status="online"] > i { background: var(--success); }
+.profile-identity-copy > small[data-status="connecting"] > i { background: var(--primary); }
+.profile-identity-copy > small[data-status="auth-required"] > i { background: var(--warning); }
+.profile-identity > svg:last-child { color: var(--muted-foreground); }
+.profile-menu-action .ui-badge { margin-left: auto; }
+/* Control center: a search field, one tile per setting showing its current state,
+   then a single block of quick preferences. Blocks are told apart by surface, not lines. */
+.profile-dismiss { position: fixed; inset: 0; z-index: -1; pointer-events: auto; }
+.profile-popover:focus { outline: none; }
+.profile-search { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 8px 0 12px; border-radius: var(--ui-radius-pill); color: var(--muted-foreground); background: var(--hover); font-size: var(--ui-text-body); text-align: left; transition: color var(--ui-duration-fast) ease, background-color var(--ui-duration-fast) ease; }
+.profile-search > svg { flex: none; }
+.profile-search > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-search .ui-kbd { background: var(--background); box-shadow: var(--shadow-card); }
+@media (max-width: 768px), (pointer: coarse) {
+  .profile-search { min-height: var(--ui-touch); }
+  .profile-search .ui-kbd { display: none; }
+}
+.profile-search:hover { color: var(--foreground); }
+.profile-search:active { background: var(--pressed); }
+.profile-settings-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-block: 6px; }
+.profile-tile { position: relative; display: grid; align-content: start; gap: 10px; min-width: 0; padding: 12px; border-radius: var(--ui-radius-md); color: var(--foreground); background: var(--hover); text-align: left; transition: background-color var(--ui-duration-fast) ease; }
+.profile-tile:hover { background: var(--pressed); }
+.profile-tile:active { background: color-mix(in srgb, var(--pressed) 100%, var(--hover)); }
+.profile-tile:focus-visible { outline: var(--ui-ring-focus); outline-offset: 2px; }
+/* A neutral tile lifts off the tile surface instead of sinking into it. */
+.profile-tile > .ui-tile[data-tone="neutral"] { background: var(--background); box-shadow: var(--shadow-card); }
+.profile-tile-copy { display: grid; gap: 2px; min-width: 0; }
+.profile-tile-copy > :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-tile-copy > strong { font-size: var(--ui-text-body); font-weight: var(--ui-weight-semibold); }
+.profile-tile-copy > small { color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.profile-tile > .ui-badge { position: absolute; top: 12px; right: 12px; }
+.profile-popover p[role="alert"] { margin: 0; padding: 4px 10px; color: var(--destructive); font-size: var(--ui-text-small); }
+.profile-preferences { display: grid; margin-top: 6px; padding: 4px; border-radius: var(--ui-radius-md); background: var(--hover); }
+.profile-preference-row { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 4px 4px 4px 10px; color: var(--foreground); font-size: var(--ui-text-body); }
+.profile-preference-row > svg { flex: none; color: var(--muted-foreground); }
+.profile-preference-row > :is(label, span) { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; font-size: var(--ui-text-body); font-weight: var(--ui-weight-regular); overflow-wrap: anywhere; }
+.profile-preference-row > [data-slot="switch"] { margin-right: 6px; }
+@media (max-width: 768px) { .profile-preference-row.profile-chat-icons-row { display: none; } }
+.desktop-model-popover[data-profile-menu-layer] { z-index: calc(var(--z-connection) + 1); }
+.profile-segments { position: relative; display: flex; flex: none; gap: 2px; padding: 2px; border-radius: var(--ui-radius-pill); background: var(--hover); }
+.profile-segments > button { display: grid; place-items: center; min-width: 40px; height: 28px; padding: 0 6px; border-radius: var(--ui-radius-pill); color: var(--muted-foreground); background: transparent; font-size: var(--ui-text-small); font-weight: var(--ui-weight-medium); transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease; }
+.profile-segments > button:hover { color: var(--foreground); }
+.profile-segments > button[aria-checked="true"] { color: var(--foreground); background: var(--background); box-shadow: var(--shadow-card); font-weight: var(--ui-weight-semibold); }
+.profile-segments > button:focus-visible { outline: var(--ui-ring-focus); outline-offset: 2px; }
+@media (pointer: coarse) { .profile-segments > button { min-width: 44px; height: 36px; } }
+.profile-settings-actions:empty { display: none; }
+@media (max-width: 680px) {
+  /* Bottom clearance avoids the resting chat dock, or hugs the visual viewport when an input inside the popover opens the soft keyboard. */
+  .profile-popover,
+  .shell-desktop-entry .desktop-popover {
+    --popover-bottom-clearance: max(calc(env(safe-area-inset-bottom, 0px) + var(--ui-gutter-compact)), calc(var(--worka-chat-dock, 0px) + 12px));
+    max-height: calc(var(--worka-viewport-height, 100dvh) - max(calc(var(--worka-top-controls-offset) + var(--ui-touch) + 8px), calc(env(safe-area-inset-top, 0px) + 8px)) - var(--popover-bottom-clearance));
+  }
+  .profile-popover {
+    max-height: calc(var(--worka-viewport-height, 100dvh) - var(--worka-profile-controls-top) - var(--ui-touch) - 8px - var(--popover-bottom-clearance));
+  }
+  .profile-popover:focus-within,
+  .shell-desktop-entry .desktop-popover:focus-within {
+    --popover-bottom-clearance: var(--ui-gutter-compact);
+  }
+  /* The switcher spans the screen between the gutters, not a 320px card off one edge. */
+  .shell-desktop-entry .desktop-popover {
+    position: fixed;
+    left: var(--ui-mobile-inline-start);
+    right: var(--ui-mobile-inline-end);
+    top: max(calc(var(--worka-top-controls-offset) + var(--ui-touch) + 8px), calc(env(safe-area-inset-top, 0px) + 8px));
+    width: auto;
+  }
+}
+@media (max-width: 680px), (pointer: coarse) {
+  .shell-desktop-entry .desktop-popover button:not([role="checkbox"], [role="switch"]) { min-height: var(--ui-touch); }
+  .shell-desktop-entry .desktop-popover .icon-button { min-width: var(--ui-touch); }
+}
+@media (min-width: 769px) {
+  .shell-view-shortcuts { display: flex; min-width: 0; }
+  .profile-navigation { display: none; }
+  :root[data-corner-status="top-right"] {
+    --worka-profile-controls-top: calc(var(--worka-shell-controls-top) + env(safe-area-inset-top, 0px));
+  }
+  :root[data-corner-status="top-right"] .shell-desktop-entry {
+    max-width: calc(100vw - 2 * var(--ui-touch) - 4 * var(--ui-gutter-compact) - env(safe-area-inset-left, 0px) - var(--ui-safe-right) - var(--worka-window-controls-width, 0px));
+  }
+  :root[data-corner-status="top-right"] .profile-controls {
+    right: calc(var(--ui-safe-right) + var(--ui-gutter-compact));
+    flex-direction: row;
+  }
+  :root[data-corner-status="top-right"] .profile-trigger {
+    order: 0;
+  }
+  :root[data-corner-status="top-right"] .profile-popover {
+    top: calc(100% + 8px);
+    width: min(328px, calc(100vw - 2 * var(--ui-gutter-compact) - env(safe-area-inset-left, 0px) - var(--ui-safe-right)));
+  }
+}
+@media (min-width: 769px) and (max-width: 980px) {
+  .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger { max-width: 176px; }
+  .shell-view-shortcuts .profile-menu-action { padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .profile-popover { animation: none; } }
+
+/* Navigation uses inset rows inside one quiet island. Interaction never changes
+   a control's size or replaces its translucent surface with an opaque pill. */
+.shell-view-shortcuts { padding: 4px; gap: 4px; }
+/* Pill rows inside the pill island, inset evenly, so hover follows its round ends. */
+.shell-view-shortcuts .profile-menu-action { min-height: calc(var(--ui-touch) - 8px); padding: 8px 12px; border-radius: var(--ui-radius-pill); }
+.shell-view-shortcuts .profile-menu-action > span:first-of-type { white-space: nowrap; overflow-wrap: normal; }
+.shell-view-shortcuts .profile-menu-action > svg { width: 16px; height: 16px; }
+.profile-menu-action:active { background: var(--pressed); }
+.profile-menu-action[aria-pressed="true"]:hover { background: var(--accent); }
+.shell-desktop-entry .desktop-trigger > svg:last-child { color: var(--muted-foreground); transition: transform var(--ui-duration) var(--ui-ease-out); }
+.shell-desktop-entry .desktop-trigger[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+@media (hover: hover) {
+  .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger:hover,
+  .profile-trigger:hover { background: linear-gradient(var(--hover), var(--hover)), var(--ui-material-float); }
+}
+.shell-desktop-entry .desktop-switcher-v2 .desktop-trigger[aria-expanded="true"],
+.profile-trigger[aria-expanded="true"] { color: var(--primary); background: linear-gradient(var(--hover), var(--hover)), var(--ui-material-float); }
+.shell-desktop-entry .desktop-switcher-v2 .desktop-trigger:active,
+.profile-trigger:active { background: linear-gradient(var(--pressed), var(--pressed)), var(--ui-material-float); }
+@media (prefers-reduced-motion: reduce) { .shell-desktop-entry .desktop-trigger > svg:last-child { transition: none; } }
+/* No keyboard on a phone: the shortcut hint is noise there (the command palette drops its hints the same way). */
+@media (max-width: 680px), (pointer: coarse) { .profile-menu-action .ui-kbd { display: none; } }
+
+/* Phone: top controls stay above the expanded note's scrim and below the conversation, aligned to the shared side inset. */
+@media (max-width: 768px) {
+  .shell-desktop-entry {
+    left: calc(var(--ui-mobile-inline-start) + var(--worka-window-controls-width, 0px));
+    max-width: calc(100vw - var(--ui-mobile-inline-start) - max(calc(var(--ui-touch) + var(--ui-gutter-compact) + max(var(--ui-mobile-inline-end), var(--ui-corner-status-inline, 0px))), env(safe-area-inset-right, 0px)) - var(--worka-window-controls-width, 0px));
+  }
+  :root[data-corner-status="top-right"] .shell-desktop-entry {
+    max-width: calc(100vw - var(--ui-mobile-inline-start) - var(--ui-mobile-inline-end) - var(--worka-window-controls-width, 0px));
+  }
+  .profile-controls { right: max(var(--ui-mobile-inline-end), var(--ui-corner-status-inline, 0px)); }
+  :root[data-corner-status="top-right"] .profile-controls { right: var(--ui-right-rail-inset); }
+  .profile-popover { width: min(328px, calc(100vw - var(--ui-mobile-inline-start) - max(var(--ui-mobile-inline-end), var(--ui-corner-status-inline, 0px)))); }
+  :root[data-corner-status="top-right"] .profile-popover { width: min(328px, calc(100vw - var(--ui-mobile-inline-start) - var(--ui-right-rail-inset))); }
+  .shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])),
+  .profile-controls:not([data-open]) { z-index: var(--z-shell-controls); transition: opacity var(--ui-duration) ease; }
+}
+/* An expanded note's origin return pill takes the desktop switcher's top-left slot so it does not ghost behind glass. */
+:root:has(.note-detail-modal.is-fullscreen[open] .note-detail-origin) .shell-desktop-entry { visibility: hidden; }
+/* In 769–1119px split mode (such as iPhone Duo's 951x669 inner display) the note
+   and conversation columns start at 16px, over the 12..56px floating top controls. */
+@media (min-width: 769px) and (max-width: 1119px) {
+  :root:has(.note-detail-modal.is-fullscreen[open]) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])), .profile-controls:not([data-open])) { visibility: hidden; }
+}
+/* An expanded note's own tools take the personal entry's place in the top row; the entry would show through their glass. */
+@media (max-width: 680px) {
+  :root:has(.note-detail-modal.is-fullscreen[open]) .profile-controls { visibility: hidden; }
+  :root[data-corner-status="top-right"]:has(.note-detail-modal.is-fullscreen[open]) :is(.shell-desktop-entry, .profile-controls) { opacity: 0; visibility: hidden; transition: opacity var(--ui-duration) ease, visibility 0s linear var(--ui-duration); }
+}
+/* A phone note starts at the safe top inset; its floating controls own that space, even before the composer is ready. */
+@media (max-width: 480px) {
+  :root:has(.note-detail-modal.is-fullscreen[open]) :is(.shell-desktop-entry, .profile-controls) { opacity: 0; visibility: hidden; transition: opacity var(--ui-duration) ease, visibility 0s linear var(--ui-duration); }
+}
+@media (prefers-reduced-motion: reduce) { .shell-desktop-entry, .profile-controls { transition: none !important; } }

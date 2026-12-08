@@ -1,0 +1,226 @@
+.conversation-session-inputs {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--native-visible-preview-height, 48px) + 10px);
+  width: min(420px, calc(100vw - 24px));
+}
+
+.session-inputs,
+.session-inputs * {
+  box-sizing: border-box;
+}
+
+.session-inputs {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: min(420px, calc(var(--native-visible-height, 100dvh) - var(--native-visible-preview-height, 48px) - 48px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 28%, transparent) transparent;
+  padding: 10px 12px;
+  color: var(--foreground);
+  background: var(--card);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--shadow-popover);
+}
+
+.session-input {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+
+.session-input + .session-input {
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.session-input-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.session-input-top label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--ui-text-small);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-input-dismiss {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-inline-end: -2px;
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.session-input-dismiss:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--foreground);
+}
+
+.session-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.session-input-bar.is-accepted {
+  justify-content: space-between;
+}
+
+.session-input-pill {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--ui-control);
+  padding: 0 10px;
+  border-radius: var(--ui-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
+.session-input-pill:focus-within {
+  border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+}
+
+.session-input-control {
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 auto;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: var(--ui-text-small);
+  outline: none;
+}
+
+.session-input-control::placeholder {
+  color: var(--muted-foreground);
+  opacity: .75;
+}
+
+.session-input-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: var(--ui-control);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: inherit;
+  font-size: var(--ui-text-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.session-input-accepted {
+  font-size: var(--ui-text-small);
+  color: var(--muted-foreground);
+}
+
+.session-input-error {
+  margin: 0;
+  font-size: var(--ui-text-caption);
+  line-height: 1.4;
+  color: var(--destructive);
+  overflow-wrap: anywhere;
+}
+
+.session-inputs button:disabled,
+.session-inputs input:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.session-inputs button:focus-visible {
+  outline: var(--ui-ring-focus);
+  outline-offset: 1px;
+}
+
+/* Host React forms portaled into a native Home / Mascot seat (iframe has no Tailwind or primitives.css). */
+[data-worka-home-host-seat] {
+  --foreground: var(--worka-ink);
+  --card: var(--worka-mascot-bubble-fill, var(--worka-home-link-paper, var(--worka-paper)));
+  --background: var(--worka-paper);
+  --muted: color-mix(in srgb, var(--worka-ink) 8%, transparent);
+  --muted-foreground: var(--worka-muted);
+  --primary: var(--worka-accent);
+  --primary-foreground: var(--worka-foreground);
+  --accent: color-mix(in srgb, var(--worka-accent) 14%, transparent);
+  --hover: var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, var(--worka-ink) 7%, transparent));
+  --pressed: color-mix(in srgb, var(--worka-ink) 11%, transparent);
+  --border: var(--dsw-alias-border-l3, color-mix(in srgb, var(--worka-ink) 15%, transparent));
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+[data-worka-home-host-seat] .session-inputs {
+  max-height: none;
+  overflow: visible;
+  padding: 10px 12px;
+  border-radius: var(--ui-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-popover);
+}
+
+[data-worka-home-host-seat] .folio-detail-section {
+  display: grid;
+  gap: calc(var(--ui-gutter-compact) / 2);
+  min-width: 0;
+}
+
+[data-worka-home-host-seat] .folio-detail-section > p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse), (max-width: 680px) {
+  .session-input-pill,
+  .session-input-submit {
+    min-height: var(--ui-touch);
+  }
+  .session-input-control {
+    font-size: var(--ui-text-title);
+  }
+  .session-input-dismiss {
+    width: 36px;
+    height: 36px;
+  }
+}

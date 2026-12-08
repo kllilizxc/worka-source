@@ -1,0 +1,50 @@
+.super-agent-illustration {
+  position: relative; width: 100%; height: 370px; min-width: 0; overflow: visible; pointer-events: none;
+  --welcome-art-cool: color-mix(in srgb, var(--chart-1) 14%, var(--background));
+  --welcome-art-violet: color-mix(in srgb, var(--chart-5) 14%, var(--background));
+  --welcome-art-cream: color-mix(in srgb, var(--chart-4) 16%, var(--background));
+  --welcome-art-warm: color-mix(in srgb, var(--chart-4) 45%, var(--background));
+  --welcome-art-floor: color-mix(in srgb, var(--foreground) 7%, var(--background));
+}
+.super-agent-illustration-stage { position: absolute; width: 360px; height: 350px; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--welcome-art-scale, 1)); transform-origin: center; }
+.super-agent-illustration-wash {
+  position: absolute; left: 37px; top: 48px; width: 282px; height: 254px; background: var(--welcome-art-cool); transform: rotate(-11deg);
+  border-radius: 44% 56% 62% 38% / 44% 47% 53% 56%; /* design-allow: the approved illustration uses an organic scenery shape, not a UI surface. */
+}
+.super-agent-illustration-wash-small {
+  position: absolute; right: 20px; top: 103px; width: 134px; height: 146px; background: var(--welcome-art-violet); transform: rotate(16deg);
+  border-radius: 54% 46% 37% 63% / 53% 44% 56% 47%; /* design-allow: organic illustration scenery. */
+}
+.super-agent-illustration-plinth { position: absolute; left: 26px; top: 270px; width: 308px; height: 48px; border-radius: 50%; background: var(--welcome-art-floor); transform: rotate(-5deg); }
+.super-agent-illustration-plinth::before { content: ''; position: absolute; left: 25px; right: 25px; top: -5px; height: 27px; border-radius: 50%; background: color-mix(in srgb, var(--background) 55%, var(--welcome-art-floor)); }
+.super-agent-illustration-member { position: absolute; width: 64px; height: 56px; transform-origin: center; }
+.super-agent-illustration-face { width: 64px; height: 56px; }
+.super-agent-illustration[data-scene="model"] .super-agent-illustration-member[data-position="lead"] { left: 146px; top: 177px; z-index: 4; transform: rotate(-7deg) scale(2.25); }
+.super-agent-illustration[data-scene="model"] .super-agent-illustration-member[data-position="left"] { left: 64px; top: 103px; z-index: 2; transform: rotate(-12deg) scale(1.5); }
+.super-agent-illustration[data-scene="model"] .super-agent-illustration-member[data-position="right"] { left: 251px; top: 142px; z-index: 3; transform: rotate(12deg) scale(1.5); }
+.super-agent-illustration-bubble { position: absolute; width: 110px; height: 50px; border-radius: var(--ui-radius-bubble); background: var(--background); box-shadow: var(--shadow-md); }
+.super-agent-illustration-bubble::after { content: ''; position: absolute; left: 22px; bottom: -6px; width: 17px; height: 17px; border-radius: var(--ui-radius-xs); background: var(--background); transform: rotate(35deg); }
+.super-agent-illustration-bubble[data-position="left"] { left: 45px; top: 36px; transform: rotate(-9deg); }
+.super-agent-illustration-bubble[data-position="right"] { right: 27px; top: 72px; width: 69px; height: 38px; border-radius: var(--ui-radius-lg); transform: rotate(11deg); }
+.super-agent-illustration-spark { position: absolute; color: var(--muted-foreground); }
+.super-agent-illustration-spark[data-position="top"] { right: 66px; top: 24px; transform: rotate(12deg); }
+.super-agent-illustration-spark[data-position="bottom"] { left: 24px; bottom: 87px; transform: rotate(-15deg); }
+.super-agent-illustration-spark svg { width: 22px; height: 22px; }
+.super-agent-illustration-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--welcome-art-warm); }
+.super-agent-illustration-dot[data-position="top"] { left: 15px; top: 113px; }
+.super-agent-illustration-dot[data-position="bottom"] { right: 16px; bottom: 91px; width: 7px; height: 7px; }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-wash { background: var(--welcome-art-cream); transform: rotate(10deg); }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-wash-small { left: 18px; right: auto; top: 126px; width: 158px; height: 145px; background: var(--welcome-art-cool); transform: rotate(-15deg); }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-member[data-position="lead"] { left: 165px; top: 185px; z-index: 4; transform: rotate(8deg) scale(2.25); }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-member[data-position="left"] { left: 67px; top: 208px; z-index: 3; transform: rotate(-12deg) scale(1.25); }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-bubble[data-position="left"] { left: 26px; top: 85px; width: 111px; height: 54px; transform: rotate(-13deg); }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-bubble[data-position="right"] { right: 25px; top: 44px; width: 118px; height: 58px; transform: rotate(8deg); }
+.super-agent-illustration-bolt { position: absolute; left: 161px; top: 112px; z-index: 5; display: grid; place-items: center; width: 61px; height: 61px; border-radius: var(--ui-radius-xl); color: var(--foreground); background: var(--welcome-art-warm); transform: rotate(-13deg); box-shadow: var(--shadow-md); }
+.super-agent-illustration-bolt svg { width: 33px; height: 33px; fill: currentColor; stroke-width: 1.6; }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-spark[data-position="top"] { left: 157px; right: auto; top: 20px; }
+.super-agent-illustration[data-scene="decision"] .super-agent-illustration-spark[data-position="bottom"] { left: auto; right: 13px; bottom: 133px; }
+.super-agent-illustration[data-active="true"] .super-agent-illustration-face { animation: super-agent-illustration-arrive calc(var(--ui-duration-slow) * 2) var(--ui-ease-out) both; }
+.super-agent-illustration-member:nth-of-type(2) .super-agent-illustration-face { animation-delay: var(--ui-duration-fast); }
+@keyframes super-agent-illustration-arrive { 0% { transform: translateY(6px); } 45% { transform: translateY(-8px); } 100% { transform: translateY(0); } }
+@media (max-width: 800px) { .super-agent-illustration { height: 210px; } }
+@media (prefers-reduced-motion: reduce) { .super-agent-illustration[data-active="true"] .super-agent-illustration-face { animation: none; } }

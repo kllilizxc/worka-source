@@ -1,0 +1,25 @@
+/* The canvas fills the native container; Web env(safe-area-inset-*) protects
+   controls. Only open dialogs reserve room, never the main canvas. */
+:root[data-worka-shell="ios"] { --worka-toolbar-clearance: 0px; }
+:root[data-worka-shell="ios"] .canvas-board { padding-top: 0; }
+:root[data-worka-shell="ios"] .world { min-height: 100%; }
+@media (max-width: 768px) {
+  :root[data-worka-shell="ios"] .world {
+    padding-top: max(calc(var(--worka-top-controls-offset) + var(--ui-touch) + var(--ui-gutter)), calc(env(safe-area-inset-top, 0px) + 12px));
+  }
+  :root[data-worka-shell="ios"]:has(.comment-review-bar, .comment-banner, .comment-capture-hint) .world {
+    padding-top: calc(max(calc(var(--worka-top-controls-offset) + var(--ui-touch)), env(safe-area-inset-top, 0px)) + var(--ui-touch) + var(--ui-gutter) + 8px);
+  }
+}
+:root[data-worka-shell="ios"] .command-palette {
+  width: min(580px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-height: min(560px, calc(var(--worka-viewport-height, 100dvh) - var(--ui-touch) - 32px));
+}
+@media (min-width: 681px) {
+  :root[data-worka-shell="ios"] .utility-panel {
+    max-height: calc(var(--worka-viewport-height, 100dvh) - max(72px, calc(var(--worka-shell-controls-top) + env(safe-area-inset-top, 0px) + var(--ui-touch) + 8px)) - max(16px, env(safe-area-inset-bottom, 0px), calc(var(--worka-chat-dock, 76px) + 16px))) !important;
+  }
+}
+@media (max-width: 680px) {
+  :root[data-worka-shell="ios"] .command-palette-backdrop { padding-top: max(16px, calc(env(safe-area-inset-top, 0px) + 8px)); }
+}

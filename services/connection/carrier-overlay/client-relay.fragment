@@ -1,0 +1,41 @@
+func establishRelay() (string, error) {
+	server := internal.ApiDomain()
+	if internal.TestOnlyRunLocalhost() {
+		server = "127.0.0.1"
+	}
+	tlsConn, err := tls.Dial("tcp", fmt.Sprintf("%s:443", server), &tls.Config{
+		ServerName:         internal.ApiDomain(),
+		InsecureSkipVerify: internal.TestOnlyRunLocalhost(),
+	})
+	if err != nil {
+		return "", err
+	}
+	conn, err := internal.UpgradeRelayClient(tlsConn, internal.ApiDomain())
+	if err != nil {
+		return "", err
+	}
+	handedOff := false
+	defer func() {
+		if !handedOff {
+			conn.Close()
+		}
+	}()
+	slog.Warn("HTTPS relay carrier negotiated", "event", "relay_carrier", "framing", internal.RelayFramingV1)
+	udpConn, err := net.ListenUDP("udp", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
+	if err != nil {
+		return "", err
+	}
+	dev, err := internal.GetWgDeviceInfo()
+	if err != nil {
+		udpConn.Close()
+		return "", err
+	}
+	go func() {
+		err := internal.RelayWithFraming(conn, udpConn, &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: dev.ListenPort})
+		if err != nil && !errors.Is(err, io.EOF) {
+			slog.Error("client relay error", "err", err)
+		}
+	}()
+	handedOff = true
+	return udpConn.LocalAddr().String(), nil
+}

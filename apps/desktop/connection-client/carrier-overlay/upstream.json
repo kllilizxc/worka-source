@@ -1,0 +1,10 @@
+{
+  "module": "github.com/tiann/tunwg",
+  "version": "v0.0.0-20260908100717-7d13cc77ae8a",
+  "sum": "h1:8+FB1YHVHUljbJV95NDZWrPds/tEylxTg2o3c/sn74g=",
+  "files": {
+    "internal/relay.go": "dbed3e585b69019c2f14bc294fd3140546db436fe21ceb8218fcdeb630a727fd",
+    "listener.go": "c8e1efbb30a52ed7629244901e2ef299773dba30df4ef4306b822f025ddb5452",
+    "tunwg/tunwgs.go": "0844a7b3dceb535e02ddec1514f112e15952101482f5f7dbff0ce1ee3e0b0fa6"
+  }
+}

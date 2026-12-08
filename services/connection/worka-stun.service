@@ -1,0 +1,21 @@
+[Unit]
+Description=Worka WebRTC public address discovery
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/opt/worka-stun/worka-stun --listen=:3478
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=64M
+TasksMax=16
+
+[Install]
+WantedBy=multi-user.target

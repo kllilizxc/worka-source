@@ -1,0 +1,46 @@
+{
+  "package": "@deepseek-ai/dsh-session-projection",
+  "version": "0.2.0-rc.2",
+  "commit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+  "source": "https://github.com/deepseek-ai/deepseek-harness/tree/639ed015397290b3745d163aafe02ffee4aa3f84/packages/session/session-projection",
+  "files": {
+    "src/index.ts": {
+      "sha256": "2186b62bfd59c0b5ea1413287f34e3a5be79b2162c5e0e2eb2143d7e42fea39f",
+      "gitBlobSha1": "6d28631ddc09c814f505f4146f76ee03ce454311"
+    },
+    "src/types.ts": {
+      "sha256": "6ad9530ea5cfc8ff3e73b34413e5757da8091248b0a874c304f5c5a83500f555",
+      "gitBlobSha1": "8373e4677b1e0485016311a257bb6c246e0ee662"
+    }
+  },
+  "distribution": {
+    "packageVersion": "0.2.1-rc.5",
+    "registryMetadataUrl": "https://registry.npmjs.org/@deepseek-ai%2fdsh-session-projection/0.2.1-rc.5",
+    "tarballUrl": "https://registry.npmjs.org/@deepseek-ai/dsh-session-projection/-/dsh-session-projection-0.2.1-rc.5.tgz",
+    "integrity": "sha512-YGrTGZXqPVPc1lF3jeCITgrgTovr5JZyKC6vHeKpb6Wlyoyu60Yfeerd36wuGNLcs9ydJsUKP6pV5B/zpNv74g==",
+    "shasum": "bf35fb5eaf10cc0f433f48e4d18be12a096db913",
+    "sha256": "518e4422893f10f9f86d4b5b765b6c5353d453427fcfdbd15c43c0062b51bb3f",
+    "bytes": 23877,
+    "files": {
+      "LICENSE": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be",
+      "lib/index.js": "7dc2b212819baf4fc292751054d30b97afcbdee0a4733230abf92c6722e6550c",
+      "lib/types/index.js": "a050850716003503a8263dacbcc7ba3a9e04a89a0fcdd4e8d67b65b07048d3f5",
+      "lib/types/types.js": "d6b9f7a57fe4dacd7b1a6403a34e6cd1ccd088c2e024e02cbf577166faca6ffb",
+      "locale/en.json": "b2291152e4c6893bfdaeb54684da9051279a02991147442753f39ca06410a408",
+      "package.json": "74392ffc986007a579dfd30d84107d537c119a7b7f88372bf12d1020705f4017",
+      "locale/zh.json": "04926d4f04844f0c8876ae866ba30b73e11b7bdec36077505aa50eb49d86645f",
+      "README.md": "077040b56e3398a0441d7117a25684f41ce9a0b732aa342c769d931bc8cf1b40",
+      "README.zh.md": "4a9efecabf7e4d36458ca05b35dbc81afd0a596721a8ab4509e8f3f460248908",
+      "lib/types/index.d.ts": "f29f3512b31036e12c5adf45f5ea7ef7dac319cf3a110f12ea2ac56de494fe16",
+      "lib/types/types.d.ts": "e543ffb1370a873b063415456f53eb680f653b6bf086d4a4a4cc83fa7a3be96b",
+      "README.i18n.yaml": "8dfd8d0fc415d1a5f160bb6b456aa85b051b7670e5bacf8029bf1e5873f650e6"
+    },
+    "inventorySha256": "1dedae0af0889430e82d66bc2bbb107ca2cf9bce1958b8bda95786b87a5f48e0",
+    "verification": "Official npm tarball verified against registry SHA-512 and SHA-1; every unpacked regular-file SHA-256 and the complete inventory fingerprint matched the installed package. Source provenance is recorded separately; publisher provenance attestation and publishing build reproduction were not performed.",
+    "libIndexSha256": "7dc2b212819baf4fc292751054d30b97afcbdee0a4733230abf92c6722e6550c",
+    "manifestPath": "upstream/npm-package.json",
+    "manifestSha256": "74392ffc986007a579dfd30d84107d537c119a7b7f88372bf12d1020705f4017"
+  },
+  "verifiedOn": "2026-11-05",
+  "compatibilityNote": "Maintained source remains based on the separately recorded 0.2.0-rc.2 commit; the distribution inventory verifies the official 0.2.1-rc.5 dependency, not a source rebase. The official 0.2.1-rc.2 and 0.2.1-rc.5 distributions differ only in package.json."
+}

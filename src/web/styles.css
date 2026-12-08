@@ -1,0 +1,4 @@
+/* Shared Tailwind utilities. Host CSS stays outside the lowering pipeline. */
+@import "tailwindcss";
+@import "@realiz3r/worka-ui/styles.css";
+@source "../../sdk/ui/src";

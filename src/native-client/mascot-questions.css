@@ -1,0 +1,141 @@
+/* The original native QuestionComposer keeps every control and its answer owner.
+ * Only its Home presentation and long-copy layout change here. */
+[data-worka-mascot] [data-worka-question-seat] {
+  position: relative;
+  min-height: 56px;
+  height: 56px;
+  overflow: visible;
+}
+[data-worka-mascot-question] {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  pointer-events: auto;
+  color: var(--worka-mascot-bubble-text, var(--worka-ink, var(--dsw-alias-label-primary)));
+}
+[data-worka-mascot-question][data-worka-question-takeover] {
+  position: absolute;
+  z-index: 8;
+  bottom: calc(100% + calc(var(--ui-gutter-compact) / 2));
+  left: var(--worka-question-left, 0px);
+  width: var(--worka-question-width, 100%);
+  max-width: none;
+}
+[data-worka-mascot-question] > section {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-height: min(60dvh, 520px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: var(--ui-radius-xl);
+  background: var(--worka-mascot-bubble-fill, var(--worka-home-link-paper, var(--worka-paper, var(--dsw-alias-bg-base))));
+  box-shadow: var(--shadow-popover);
+  color: inherit;
+}
+[data-worka-mascot-question] > section > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: calc(var(--ui-gutter-compact) * 3 / 4);
+  padding: var(--ui-gutter-compact);
+}
+[data-worka-mascot-question] > section > header > div {
+  min-width: 0;
+}
+[data-worka-mascot-question] > section > header > div:last-child {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+[data-worka-mascot-question] :is(h2, [data-question-scroll], [role="status"]) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* One native card scrolls the question and options together. Its native footer
+ * remains in view, including for a question longer than the available height. */
+[data-worka-mascot-question] [data-question-scroll] {
+  overflow: visible;
+  flex: none;
+  min-height: auto;
+}
+[data-worka-mascot-question] [data-question-scroll] > :is([role="radiogroup"], [role="group"]) {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ui-gutter-compact) / 4);
+  min-width: 0;
+  padding: 0 calc(var(--ui-gutter-compact) / 2) calc(var(--ui-gutter-compact) / 2);
+  margin: 0;
+}
+[data-worka-mascot-question] button:is([role="radio"], [role="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ui-touch);
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  align-items: flex-start;
+}
+[data-worka-mascot-question] button:is([role="radio"], [role="checkbox"]) > span:last-child {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-worka-mascot-question] button:is([role="radio"], [role="checkbox"]) > span:last-child > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: calc(var(--ui-gutter-compact) / 4);
+}
+[data-worka-mascot-question] button:is([role="radio"], [role="checkbox"]) > span:last-child > span > span {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+[data-worka-mascot-question] textarea {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[data-worka-mascot-question] > section > footer {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: calc(var(--ui-gutter-compact) / 2);
+  margin: 0;
+  padding: calc(var(--ui-gutter-compact) / 2);
+  background: var(--worka-mascot-bubble-fill, var(--worka-home-link-paper, var(--worka-paper, var(--dsw-alias-bg-base))));
+}
+[data-worka-mascot-question] > section > footer > :last-child {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: calc(var(--ui-gutter-compact) / 2);
+}
+[data-worka-mascot-question] > section > footer > [role="status"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  text-align: start;
+}
+[data-worka-mascot-question] > section > footer > [role="status"]:empty { display: none; }
+[data-worka-mascot-question] :is(header, footer) button {
+  min-width: var(--ui-touch);
+  min-height: var(--ui-touch);
+}
+[data-worka-mascot-question] button:focus-visible {
+  outline: var(--ui-ring-focus);
+  outline-offset: -2px;
+}
+@media (max-width: 680px) {
+  [data-worka-mascot-question] > section > header { grid-template-columns: minmax(0, 1fr); }
+  [data-worka-mascot-question] > section > footer { grid-template-columns: minmax(0, 1fr); }
+  [data-worka-mascot-question] > section > footer > :last-child { grid-column: 1; grid-row: 2; }
+  [data-worka-mascot-question] > section > footer > [role="status"] { grid-row: 3; }
+}

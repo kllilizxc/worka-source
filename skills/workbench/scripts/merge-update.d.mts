@@ -1,0 +1,1 @@
+export function mergeUpdate(base: Record<string, string>, local: Record<string, string>, incoming: Record<string, string>, options?: { includeSourceReceipt?: boolean }): { files: { path: string; content: string }[]; deleteFiles: string[]; conflicts: string[] };

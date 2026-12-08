@@ -1,0 +1,6 @@
+{
+  "name": "dsh-weather-note",
+  "private": true,
+  "type": "module",
+  "dependencies": {}
+}

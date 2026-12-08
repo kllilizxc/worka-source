@@ -1,0 +1,17 @@
+{
+  "source": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "d1b9c0406783051f53587719372489aa0a9d76ac",
+    "packageVersion": "0.2.1-rc.2",
+    "directory": "packages/client/ui-reference"
+  },
+  "copiedFiles": {
+    "src/client/FileReference.tsx": "e117a67a10a370a4829c01abc3511961a6c917858a4c31d1be16aa42a61c6e6b",
+    "src/client/user-text-rules.ts": "8afe7a527f38b0d27af101fe10c8ba24d0b245983f284206a251ed64fb490933",
+    "src/client/locales.ts": "b438b5657173a97434f8fe91df7266013d1ac045155a96f90acd56b58e7b082b"
+  },
+  "adaptedFiles": [
+    "src/client/index.ts"
+  ],
+  "note": "Additive compatibility changes; the original upstream-sha256.json continues to identify the earlier maintained baseline."
+}

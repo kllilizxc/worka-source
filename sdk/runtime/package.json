@@ -1,0 +1,36 @@
+{
+  "name": "@realiz3r/worka-runtime",
+  "version": "0.4.0",
+  "type": "module",
+  "exports": {
+    "./preview": {
+      "types": "./src/preview-spec.ts",
+      "import": "./src/preview-project.mjs"
+    },
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./internal": {
+      "types": "./src/internal.ts",
+      "import": "./src/internal.ts"
+    },
+    "./extension-contracts": {
+      "types": "./src/extension-contracts.ts",
+      "import": "./src/extension-contracts.ts"
+    },
+    "./connection": {
+      "types": "./src/connection.ts",
+      "import": "./src/connection.ts"
+    },
+    "./view": {
+      "types": "./src/view.ts",
+      "import": "./src/view.ts"
+    }
+  },
+  "license": "MIT",
+  "private": true,
+  "peerDependencies": {
+    "zod": "4.6.1"
+  }
+}

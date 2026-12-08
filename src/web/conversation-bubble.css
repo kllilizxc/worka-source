@@ -1,0 +1,13 @@
+/* Canvas placement and zoom policy; all visual styling belongs to the shared surface. */
+.canvas-conversations { display: contents; }
+.canvas-conversation-bubble { position: absolute; z-index: 5; transform: translate(-22px, -50%); }
+.canvas-conversation-bubble .conversation-bubble-open { touch-action: none; }
+@media (min-width: 769px) {
+  [data-conversation-display="expanded"] .canvas-conversation-bubble,
+  .canvas-conversation-bubble:is([data-selected], .needs-input) { --bubble-hidden: 0; --bubble-label-visibility: inherit; }
+}
+/* Close legacy seats retain their coordinates. Reveal one full label on intent. */
+@media (min-width: 769px) {
+  .canvas-conversation-bubble[data-crowded]:not(:hover, :focus-within, [data-dragging]) { --bubble-hidden: 1; --bubble-label-visibility: hidden; }
+  .canvas-conversation-bubble[data-crowded]:is(:hover, :focus-within, [data-dragging]) { z-index: 6; }
+}

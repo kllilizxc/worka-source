@@ -1,0 +1,16 @@
+.mascot-bubble-preview {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(100%, 336px);
+  padding: 12px 16px;
+  border-radius: var(--ui-radius-bubble);
+  background: var(--mascot-preview-fill);
+  color: var(--mascot-preview-text);
+  box-shadow: var(--shadow-card);
+  font-size: var(--ui-text-body);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.mascot-bubble-preview-skin { position: absolute; inset: 0; z-index: -1; pointer-events: none; }

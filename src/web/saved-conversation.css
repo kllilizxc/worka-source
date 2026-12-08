@@ -1,0 +1,12 @@
+.native-conversation-popover.saved-conversation { --native-top-gap: 70px; --native-frame-bleed-bottom: 0px; --native-frame-bleed-inline: 0px; pointer-events: auto; background: var(--background); border-radius: var(--ui-radius-lg); box-shadow: var(--shadow-float); padding: var(--ui-gutter-compact); gap: calc(var(--ui-gutter-compact) / 2); }
+.saved-conversation-messages { min-height: 0; flex: 1; overflow: auto; }
+.saved-conversation-message { padding: var(--ui-gutter-compact); overflow-wrap: anywhere; }
+.saved-conversation-message[data-role="user"] { background: var(--ui-user-message-fill, var(--hover)); color: var(--ui-user-message-text, var(--foreground)); border-radius: var(--ui-radius-md); }
+.saved-conversation-message[data-role="user"] .saved-conversation-author { color: var(--ui-user-message-text, var(--muted-foreground)); }
+.saved-conversation-author { font-size: var(--ui-text-caption); color: var(--muted-foreground); }
+.saved-conversation-status { color: var(--muted-foreground); font-size: var(--ui-text-caption); margin: 0; }
+.saved-conversation-composer { display: grid; gap: calc(var(--ui-gutter-compact) / 2); }
+.saved-conversation-composer label { font-size: var(--ui-text-caption); color: var(--muted-foreground); }
+.saved-conversation-composer textarea { min-height: var(--ui-touch); max-height: calc(var(--ui-touch) * 4); resize: vertical; width: 100%; box-sizing: border-box; }
+.saved-conversation-actions { display: flex; justify-content: flex-end; flex: none; }
+.saved-conversation-image { max-width: 100%; height: auto; border-radius: var(--ui-radius-sm); }

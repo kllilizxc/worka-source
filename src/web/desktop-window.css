@@ -1,0 +1,44 @@
+/* Native traffic lights are centred on the existing 44px control row. Keep
+   their 84px leading space in both placement and the desktop-name width budget. */
+:root[data-worka-titlebar="macos"] { --worka-window-controls-width: 84px; }
+/* Native full screen hides the traffic lights: use the same 20px left gutter
+   as the canvas brand, and restore the 84px clearance when windowed again. */
+:root[data-worka-titlebar="macos"][data-worka-fullscreen] { --worka-window-controls-width: 0px; }
+:root[data-worka-titlebar="macos"][data-worka-fullscreen] .shell-desktop-entry { left: max(var(--ui-gutter), env(safe-area-inset-left, 0px)); }
+/* Wide Web layouts use the same left anchor. Keep narrow-screen spacing. */
+@media (min-width: 769px) {
+  :root:not([data-worka-titlebar]) .shell-desktop-entry { left: max(var(--ui-gutter), env(safe-area-inset-left, 0px)); }
+}
+:root:is([data-worka-titlebar="macos"], [data-worka-titlebar="windows"]) .desktop-window-drag-region {
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(var(--worka-shell-controls-top) * 2 + var(--ui-touch));
+  z-index: var(--z-status-veil);
+  background: transparent;
+  /* Native drag/no-drag rectangles handle window movement. This overlay must
+     not intercept DOM input, including controls inside the canvas surface. */
+  pointer-events: none;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+/* Electron drag regions consume pointer events. Controls and surfaces that can
+   open over the titlebar must retain their normal input, scrolling and clicks. */
+:root:is([data-worka-titlebar="macos"], [data-worka-titlebar="windows"]) :is(button, a, input, textarea, select, [role="button"], [role="dialog"], dialog, iframe, .shell-desktop-entry, .profile-controls, .utility-panel) {
+  -webkit-app-region: no-drag;
+}
+/* The native controls need an extra 84px. Move direct shortcuts into the same
+   existing personal menu before the two ends of the toolbar can collide. */
+@media (max-width: 900px) {
+  :root[data-worka-titlebar="macos"] .shell-view-shortcuts { display: none; }
+  :root[data-worka-titlebar="macos"] .profile-navigation { display: grid; }
+}
+
+/* The transparent caption strip sits above the unchanged Worka toolbar row. */
+:root[data-worka-titlebar="windows"] {
+  --worka-shell-controls-top: var(--ui-touch);
+  --worka-toolbar-clearance: calc(var(--worka-shell-controls-top) + var(--ui-touch) + 8px);
+}
+:root[data-worka-titlebar="windows"] .desktop-window-drag-region {
+  height: calc(var(--ui-touch) - 4px);
+}
+:root[data-worka-titlebar="windows"] .shell-desktop-entry { top: calc(var(--ui-touch) - var(--ui-control) + env(safe-area-inset-top, 0px)); }

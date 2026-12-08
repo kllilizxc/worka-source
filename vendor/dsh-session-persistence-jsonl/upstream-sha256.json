@@ -1,0 +1,17 @@
+{
+  "src/catalog-migration.ts": "414ffd8d3ed6b80bb239f54916ec64e6b5f3d06ebc5a0d950922391271d612fa",
+  "src/format.ts": "87d536ead041fb953f866e0191a79b4dbbbc510aee1461706f9cdc2e4c46a038",
+  "src/generation.ts": "43a400aaa47be789173ef4d5dd3226bce374cbfac300c2bff199b5a7d108efd6",
+  "src/index.ts": "6c56c465034c7673dd167f2ad7270ad8ce9ae7536457a291dc6a7abb81328436",
+  "src/lease.ts": "377f24b1446382d703d5f1346f44e15a25368a0e7967e5bd41db700a919d7ad8",
+  "src/migration-verifier.ts": "56ff3d030443e5317474eb22fee81cc80ac9166a8c382aee1bc4da7a1aae7ad7",
+  "src/storage.ts": "41d6e4af01d3f613eb9d4e89e3d8ddded5070b4e73c7b3f858a61cbbd3b43b33",
+  "src/testing/generation.ts": "247585cd39569c8e157c8f13495403650563c545a9d35e2be2807e803800b7f3",
+  "src/win32.ts": "410402b1b28047db87bea4c7c60794d0f1f7338c7b736e06fa43e476f479f579",
+  "src/worker.ts": "1b5c14f911db5a4061cc1427aef47a58f608b74a1266da72379977dc38cd9805",
+  "src/zstd-private-decoder.ts": "8bc5fef50df97985cb3c1184dad8f30c099452b9f80546ac71e8c19fd4614d63",
+  "src/zstd-public-decoder.ts": "d5ac67fb55c01da8fcf4f73f3500f4b9463cfea0ce1d9e7f02c973ddfb5035a5",
+  "src/zstd.ts": "b100f7c208acbf34e61351236b82be4c93a47c7d25926b8e9478a6156f2f0ff5",
+  "LICENSE": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be",
+  "upstream/package.json": "15c3a0fba3baae883c71baaf7b86b6ed6fc3748d7379c339489c8cd38bd9a64e"
+}

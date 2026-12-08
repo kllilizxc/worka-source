@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "事项清单",
+  "scenarios": "可直接使用的简单清单、日志、记录和跟踪表；每项为短文本和完成状态。Simple list, log, checklist or tracker of short text entries.",
+  "locales": {
+    "en": {
+      "name": "Starter list",
+      "summary": "An editable example with a shared list and two mutations."
+    }
+  },
+  "files": [
+    "README.md",
+    "SKILL.md",
+    "package.json",
+    "model.ts",
+    "actions.ts",
+    "view.tsx",
+    "preview.json",
+    "compact.tsx",
+    "expanded.tsx",
+    "messages.ts",
+    "semantics.ts"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "name": "Worka 迭代周报",
+  "scenarios": "在现有桌面按周翻阅 Worka 自己的改动，了解本周用起来有什么变化，查看公开提交。",
+  "locales": { "en": { "name": "Worka Weekly", "summary": "A dated account of changes to Worka with links to the public commits." } },
+  "compactSize": { "width": 334, "height": 140 },
+  "files": ["SKILL.md", "actions.ts", "calendar.ts", "issues.json", "model.ts", "package.json", "preview.json", "view.tsx", "compact.tsx", "expanded.tsx", "timeline.tsx", "timeline.css", "messages.ts"]
+}

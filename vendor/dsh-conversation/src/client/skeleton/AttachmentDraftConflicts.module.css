@@ -1,0 +1,8 @@
+.conflicts { padding: 8px 12px; color: var(--dsw-alias-label-primary); font-size: 12px; max-height: 180px; overflow: auto; }
+.conflicts summary { cursor: pointer; padding: 6px 0; }
+.conflicts p { margin: 6px 0; line-height: 1.5; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 0; }
+.row > span { flex: 1 1 150px; min-width: 0; overflow-wrap: anywhere; }
+.row button { min-height: 32px; padding: 6px 10px; border: 0; border-radius: 8px; color: inherit; background: var(--dsw-alias-interactive-bg-hover); cursor: pointer; }
+.row button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.row button:disabled { opacity: .5; cursor: default; }

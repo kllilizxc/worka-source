@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"worka-todo-session-start","title":"Todo session start","icon":{"type":"emoji","value":"◷"},"backend":{"packageName":"@realiz3r/worka-todo-session-start","build":true},"capabilities":["todo-session-start"]}

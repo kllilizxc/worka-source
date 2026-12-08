@@ -1,0 +1,219 @@
+.mobile-note-reorder-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Host feedback uses a dedicated layout namespace. */
+.workbench-feedback {
+  position: fixed;
+  left: 50%;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-toast);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.workbench-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  width: max-content;
+  max-width: min(480px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--ui-radius-lg);
+  color: var(--foreground);
+  font-size: var(--ui-text-small);
+  font-weight: 500;
+  line-height: 1.5;
+  animation: ui-toast var(--ui-duration) ease-out;
+}
+.workbench-toast > svg { flex-shrink: 0; color: var(--success); }
+.workbench-toast > span { min-width: 0; overflow-wrap: anywhere; }
+.workbench-toast[data-tone="warning"] > svg { color: var(--warning); }
+.workbench-toast[data-tone="info"] > svg { color: var(--primary); }
+.workbench-toast-action, .workbench-toast-close { flex-shrink: 0; min-width: 0; height: var(--ui-control-sm); padding: 4px 8px; font-size: var(--ui-text-small); }
+.workbench-toast-action { color: var(--primary); }
+.workbench-toast-close { width: var(--ui-control-sm); padding: 4px; color: var(--muted-foreground); }
+@media (prefers-reduced-motion: reduce) { .workbench-toast { animation: none; } }
+
+@media (max-width: 768px) {
+  .desktop-brand-mark { width: 20px; height: 20px; }
+  .desktop-brand-title { font-size: var(--ui-text-body); }
+  .desktop-brand-sep, .desktop-brand-sub { display: none; }
+  /* Once the composer docks at the bottom or mobile note cards fill the feed, hide the canvas imprint. */
+  .workbench-app:has(.note-card, .native-conversation-popover:not([hidden], [data-centered])) .desktop-brand { display: none; }
+
+  /* Mobile feed: the free canvas becomes one vertical column. */
+  /* Both the flow anchors and stable iframe shells share native scrolling. */
+  .note-frontend-viewport {
+    display: block;
+    position: relative;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .note-frontend-viewport::-webkit-scrollbar { display: none; }
+  .note-frontend-viewport:has(.note-frontend-host[data-mode="expanded"]:not([hidden])) { overflow-y: hidden; }
+  .canvas-board {
+    position: relative;
+    inset: auto;
+    min-height: 100%;
+    padding-top: env(safe-area-inset-top, 0px);
+    overflow: visible;
+    touch-action: pan-y !important;
+    cursor: default !important;
+    /* Expanded-note motion must not move or scale the feed's flow anchors. */
+    transform: none !important;
+    background: var(--card);
+  }
+  .canvas-board:active { cursor: default; }
+  .canvas-grid { position: fixed; display: block; }
+  .world {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto;
+    min-height: calc(100dvh - env(safe-area-inset-top, 0px));
+    max-width: none;
+    margin: 0 auto;
+    /* Share the exact side inset with the docked conversation composer below. */
+    padding:
+      calc(var(--worka-shell-controls-top) + var(--ui-touch) + var(--ui-gutter))
+      var(--ui-mobile-inline-end)
+      max(calc(116px + env(safe-area-inset-bottom, 0px)), calc(var(--worka-notification-dock, var(--worka-chat-dock, 0px)) + var(--ui-gutter-compact)))
+      var(--ui-mobile-inline-start);
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    box-sizing: border-box;
+  }
+  .note-card, .note-card-anchor:not(.desktop-world > .note-card-anchor) {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+  .note-card-anchor { flex: none; }
+  .note-card, .note-card-anchor { order: var(--mobile-note-order, 0); }
+  :root:has(.comment-review-bar, .comment-banner, .comment-capture-hint) .world { padding-top: calc(var(--worka-shell-controls-top) + var(--ui-touch) * 2 + var(--ui-gutter-compact) + 8px); }
+  :root[data-corner-status="top-bar"] .canvas-board { padding-top: 0; }
+  :root[data-corner-status="top-bar"] .world {
+    min-height: 100dvh;
+    padding-top: max(calc(var(--worka-top-controls-offset) + var(--ui-touch) + var(--ui-gutter-compact)), calc(env(safe-area-inset-top, 0px) + 12px));
+  }
+  :root[data-corner-status="top-bar"]:has(.comment-review-bar, .comment-banner, .comment-capture-hint) .world {
+    padding-top: calc(max(calc(var(--worka-top-controls-offset) + var(--ui-touch)), env(safe-area-inset-top, 0px)) + var(--ui-touch) + var(--ui-gutter-compact) + 8px);
+  }
+  .note-card[data-mobile-reorder]:focus-visible { outline: var(--ui-ring-focus); outline-offset: 4px; }
+  .note-frontend-viewport[data-mobile-reorder-mode] .note-frontend-host[data-mode="compact"] iframe { pointer-events: none; }
+  .note-frontend-viewport[data-mobile-reorder-mode] .note-frontend-host[data-mode="compact"]:not([data-mobile-picked], [data-mobile-dragging]) { opacity: .82; transition: opacity var(--ui-duration-fast) var(--ui-ease-out); }
+  .note-frontend-host[data-mode="compact"][data-mobile-armed] .note-card { box-shadow: var(--shadow-card), var(--ui-ring-selected); }
+  .note-frontend-host:is([data-mobile-picked], [data-mobile-dragging]) { z-index: calc(var(--z-canvas) + 2); touch-action: none; }
+  .note-frontend-host:is([data-mobile-picked], [data-mobile-dragging]) .note-card { box-shadow: var(--shadow-popover), var(--ui-ring-selected); cursor: grab; }
+  .note-frontend-host[data-mobile-dragging] .note-card { cursor: grabbing; }
+  @media (prefers-reduced-motion: no-preference) {
+    .note-frontend-host[data-mode="compact"][data-mobile-armed] { scale: 1.012; transition: scale var(--ui-duration-fast) var(--ui-ease-out); }
+    .note-frontend-host[data-mode="compact"]:is([data-mobile-picked], [data-mobile-dragging]) { scale: 1.03; transition: scale var(--ui-duration) var(--ui-ease-spring); }
+  }
+  .note-card:hover { transform: none !important; }
+  .note-card.widget-card.has-view .note-compact-frame { width: 100% !important; max-width: 100% !important; }
+  .runtime-note-frame { width: 100% !important; }
+  /* Mobile cards open from their content; desktop overlay controls stay hidden. */
+  .note-card :is(.widget-handle, .widget-attention) { display: none; }
+  /* Canvas-only spatial tools have no place in the feed. */
+  .group-frame, .camera-controls, .drawing-hint, .draw-preview, .connection-overlay { display: none !important; }
+
+  /* Keep every conversation in the feed: wrap instead of scrolling sideways. */
+  .world > .canvas-conversations {
+    display: flex; flex-wrap: wrap; align-items: center; order: -1; gap: 10px; flex: none;
+    padding-block: 4px 10px;
+    touch-action: pan-y;
+  }
+  .canvas-conversations:empty { display: none; }
+  .canvas-conversations.is-compact-summary { flex-wrap: wrap; padding-block: 0 4px; }
+  .canvas-recent-conversations {
+    display: inline-flex; align-items: center; flex: none;
+    min-width: var(--ui-touch); min-height: var(--ui-touch); height: var(--ui-touch); padding: 0;
+    border: 0; border-radius: var(--ui-radius-pill); background: transparent; box-shadow: none;
+    color: var(--foreground); transition: transform var(--ui-duration-fast) var(--ui-ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .canvas-recent-conversations:active { transform: scale(.94); }
+  }
+  .canvas-recent-icons { display: flex; align-items: center; }
+  .canvas-recent-icon {
+    position: relative; display: grid; place-items: center; flex: none;
+    width: var(--ui-touch); height: var(--ui-touch); padding: 5px;
+    box-sizing: border-box; border: 0; border-radius: 50%;
+    background: var(--background); box-shadow: var(--shadow-card);
+    transition: box-shadow var(--ui-duration-fast) ease;
+  }
+  .canvas-recent-icon + .canvas-recent-icon { margin-left: -14px; }
+  .canvas-recent-conversations:hover .canvas-recent-icon { box-shadow: var(--shadow-card-hover); }
+  .canvas-recent-icon-face {
+    display: grid; place-items: center; width: calc(var(--ui-touch) - 10px); height: calc(var(--ui-touch) - 10px);
+    border-radius: 50%; color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--background));
+  }
+  .canvas-recent-icon-face > svg { width: 20px; height: 20px; }
+  .canvas-recent-icon.is-stack-backing .canvas-recent-icon-face {
+    background: var(--hover);
+  }
+  .canvas-conversations .conversation-bubble { --bubble-hidden: 0; --bubble-label-visibility: visible; position: relative; left: auto !important; top: auto !important; transform: none; flex: none; max-width: 100%; }
+  .canvas-conversations .conversation-bubble-open { flex: none; cursor: pointer; touch-action: pan-y; }
+  .canvas-conversations .conversation-bubble-copy { flex: 0 1 auto; min-width: 0; max-width: none; margin-right: 15px; }
+  .canvas-conversations .conversation-bubble-copy strong { max-width: none; }
+  .canvas-conversations .conversation-bubble-remove { display: none; }
+  /* The selected Canvas bubble already has a return control in the Home worker chrome. */
+  body:has(.native-conversation-popover[data-home-return]:not([hidden])) .desktop-world-surface[data-role="bubble"] .conversation-bubble[data-selected] .conversation-bubble-remove { display: none; }
+}
+
+.utility-sheet-scrim { display: none; }
+/* Overlay height consumers keep the height token at zero on phones;
+   the feed itself reserves space for the floating controls above. */
+@media (max-width: 680px) {
+  :root { --worka-toolbar-clearance: 0px; }
+  .utility-panel { z-index: calc(var(--z-panel) + 1); }
+  .panel-header .icon-button { width: var(--ui-touch); height: var(--ui-touch); margin: -6px -6px -6px 0; }
+  /* The header still supports swipe dismissal; the list keeps its own scroll. */
+  :is(.utility-panel, dialog:is(.updates-dialog, .desktop-settings, .phone-continuation-dialog)) .panel-header { touch-action: none; }
+  .utility-panel .panel-scroll { overscroll-behavior: contain; }
+  .utility-sheet-scrim { display: block; position: fixed; inset: 0; z-index: var(--z-panel); touch-action: none; animation: ui-fade var(--ui-duration) ease-out; }
+}
+@media (max-width: 680px) and (prefers-reduced-motion: reduce) { .utility-panel, .utility-sheet-scrim { animation: none !important; } }
+
+/* Keep library rows usable in landscape and when the available height shrinks. */
+@media (max-height: 480px) {
+  .utility-panel .panel-header { padding-top: 12px; padding-bottom: 8px; }
+  .utility-panel .panel-title p { display: none; }
+  .market-toolbar { padding-bottom: 8px; }
+}
+
+/* Touch feel: no grey flash on tap, and every menu row answers the finger. */
+@media (pointer: coarse) {
+  :where(button, [role="button"], [role="radio"], a, summary, label) { -webkit-tap-highlight-color: transparent; }
+  :where(.profile-menu-action, .desktop-row, .connected-desktop-row):active { background: var(--pressed); }
+  .profile-segments > button:active { background: var(--pressed); }
+}
+
+/* Touch targets (language.md: >= 44px). Form controls grow; slim pills keep their
+   look and answer to an invisible 44px target instead. */
+@media (pointer: coarse), (max-width: 768px) {
+  :where(.utility-panel, .updates-dialog, .desktop-settings, .remote-access-dialog, .confirm-dialog, .task-archive-dialog, .command-palette, .connected-entry, .desktop-popover, .workbench-toast, .profile-popover, .loading-shell) :is([data-slot="button"], [data-slot="input"], [data-slot="select-trigger"], .command-palette-input input) { min-height: var(--ui-touch); }
+  :where(.library-filters button, .activity-card-more, .workbench-toast-close, .workbench-toast-action, .notification-overflow button) { position: relative; }
+  :where(.library-filters button, .activity-card-more, .workbench-toast-close, .workbench-toast-action, .notification-overflow button, .notification-toast-close)::after { content: ""; position: absolute; inset: -9px -6px; }
+  .search-field .close-button::after { content: ""; position: absolute; inset: -12px; }
+  /* A scrolling row of pills has to contain its own hit area, and hints that it scrolls. */
+  .library-filters { padding-block: 8px; margin-top: 4px; margin-bottom: -4px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .schedule-examples { gap: 8px; }
+  .schedule-examples button { min-height: 38px; }
+  .workbench-toast-close { min-width: 40px; }
+  :where(.utility-panel, .updates-dialog, .remote-access-dialog, .connected-entry, .desktop-popover) [data-slot="button"][aria-label] { min-width: var(--ui-touch); }
+  .connected-desktop-header > .button { min-width: var(--ui-touch); }
+}

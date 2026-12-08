@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "name": "功能进展",
+  "compactSize": {
+    "width": 380,
+    "height": 335
+  },
+  "scenarios": "开发团队或独立开发者：跟踪一个仓库里各个功能做到哪了、谁在做、卡在哪。",
+  "locales": {
+    "en": {
+      "name": "Feature progress",
+      "summary": "Track how far each feature in a repository has come, who is working on it and where it is stuck."
+    }
+  },
+  "files": [
+    "README.md",
+    "actions.ts",
+    "branch-state.js",
+    "initial-state.json",
+    "package.json",
+    "view.tsx",
+    "routes.tsx",
+    "worka-source.json",
+    "icon.svg",
+    "SKILL.md",
+    "feature-create.tsx",
+    "feature-body.tsx",
+    "feature-card.tsx",
+    "schemas.ts",
+    "messages.ts",
+    "model.ts",
+    "projection.ts",
+    "view-presentation.tsx",
+    "view-expanded.tsx",
+    "view-compact.tsx",
+    "view-model.tsx",
+    "record-links.tsx",
+    "branch-state.d.ts",
+    "preview.json"
+  ],
+  "icon": {
+    "type": "svg",
+    "path": "icon.svg",
+    "monochrome": true
+  },
+  "onboarding": {
+    "title": "关联项目与功能记录",
+    "description": "查看项目里各个功能的进展。",
+    "steps": [
+      "先确认这张便笺读得到它的数据来源。",
+      "让 AI 帮你关联项目或已有的功能记录。",
+      "真正开始做或准备发布时才建立功能记录，只是讨论不用登记。"
+    ],
+    "locales": {
+      "en": {
+        "title": "Link projects and feature records",
+        "description": "View project feature delivery progress.",
+        "steps": [
+          "Check whether this note can read its data source.",
+          "Ask an agent to link a project or existing feature records.",
+          "Create feature records when implementation or publication is explicitly requested. Discussion alone does not create records."
+        ]
+      }
+    }
+  }
+}

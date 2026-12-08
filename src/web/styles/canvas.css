@@ -1,0 +1,455 @@
+/* Canvas & Infinite Board */
+.canvas-board {
+  -webkit-user-select: none;
+  user-select: none;
+  position: fixed;
+  z-index: var(--z-canvas);
+  inset: 0;
+  /* Camera transforms own desktop navigation; focus must not scroll the board. */
+  overflow: clip;
+  touch-action: none;
+  cursor: grab;
+  background: var(--card);
+}
+.canvas-board:active { cursor: grabbing; }
+.canvas-board.drawing { cursor: crosshair; }
+.canvas-grid { position: absolute; inset: 0; opacity: .48; pointer-events: none; }
+/* Viewport masks stay fixed; both dot textures use the camera transform. */
+.canvas-grid-sharp,
+.canvas-grid-blur { position: absolute; inset: 0; overflow: hidden; }
+.canvas-grid-sharp::before,
+.canvas-grid-blur::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* Two wrapped tiles at maximum zoom, plus blur overscan. Rasterize at
+     viewport scale instead of allocating a minimum-zoom world texture. */
+  width: calc(100% + 280px);
+  height: calc(100% + 280px);
+  background-image: radial-gradient(circle, var(--muted-foreground) calc(1px * var(--grid-scale)), transparent calc(1px * var(--grid-scale)));
+  background-size: calc(40px * var(--grid-scale)) calc(40px * var(--grid-scale));
+  transform-origin: 0 0;
+  transform: var(--grid-transform);
+  will-change: transform;
+}
+.canvas-grid-sharp {
+  -webkit-mask-image: radial-gradient(ellipse farthest-corner at center, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse farthest-corner at center, #000 50%, transparent 100%);
+}
+.canvas-grid-blur {
+  -webkit-mask-image: radial-gradient(ellipse farthest-corner at center, transparent 50%, #000 100%);
+  mask-image: radial-gradient(ellipse farthest-corner at center, transparent 50%, #000 100%);
+}
+.canvas-grid-blur::before { filter: blur(calc(3px * var(--grid-scale))); }
+.world { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; will-change: transform; }
+
+/* Loading and failure of the desk share the canvas without suggesting actions. The empty desk is the conversation panel's composition. */
+.canvas-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 90px 24px 64px; pointer-events: none; text-align: center; }
+.canvas-status-content { width: min(100%, 440px); display: flex; flex-direction: column; align-items: center; gap: 16px; pointer-events: auto; }
+.canvas-status h1 { margin: 0; color: var(--foreground); font-size: var(--ui-text-heading); font-weight: 650; letter-spacing: -.03em; }
+.canvas-status p { margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-body); line-height: 1.8; overflow-wrap: anywhere; }
+/* The canvas has one primary action, filled with the accent like every other primary. */
+.canvas-retry-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--ui-control-lg); padding: 0 20px; margin-top: 8px; border-radius: var(--ui-radius-pill); color: var(--primary-foreground); background: var(--primary); font-size: var(--ui-text-body); font-weight: 600; transition: background-color var(--ui-duration-fast) ease; }
+.canvas-retry-button:hover { background: var(--primary); }
+.canvas-status button:focus-visible { outline-offset: 4px; }
+.canvas-status-error-icon { color: var(--muted-foreground); }
+.canvas-loading { display: flex; align-items: center; gap: 12px; }
+.canvas-loading-ring { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--muted-foreground); border-radius: 50%; animation: ui-spin 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .canvas-loading-ring { animation: none; } }
+@media (max-width: 768px) { .canvas-status { padding: 80px 24px calc(40px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Note card: a resting card on the canvas. Activity rings come from theme tokens. */
+.note-card {
+  position: absolute;
+  overflow: hidden;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: var(--ui-radius-lg);
+  background: var(--background);
+  box-shadow: var(--shadow-card);
+  transition: transform .14s var(--ui-ease-out), box-shadow .15s ease;
+  transform: translate(0, 0);
+  contain: layout style;
+}
+.note-card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+.note-card.activity-running { box-shadow: var(--ui-card-running); }
+.note-card.activity-needs-input { box-shadow: var(--ui-card-attention); }
+.note-card.activity-failed { box-shadow: var(--ui-card-failed); }
+
+.note-accent { height: 3px; flex: 0 0 auto; background: var(--note-accent); }
+.note-header-actions { display: flex; align-items: center; gap: 2px; }
+
+.note-body { display: block; width: 100%; padding: 6px 14px 12px; text-align: left; color: inherit; background: transparent; cursor: pointer; }
+.note-body h2 { margin: 0 0 6px; overflow: hidden; color: var(--foreground); font-size: var(--ui-text-lead); line-height: 1.4; font-weight: 650; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
+.note-body p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-body); line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+
+.note-body:has(> .note-body-preparing) { padding: 0; }
+.note-body-preparing { position: relative; height: 100%; }
+
+.note-compact-frame {
+  width: 100%;
+  height: var(--runtime-note-height, auto);
+  min-height: 0;
+  max-height: min(70vh, 640px);
+  display: block;
+  margin: 0 0 6px;
+  border-radius: var(--ui-radius-sm);
+  box-sizing: border-box;
+  background: var(--card);
+  pointer-events: auto;
+  overflow: hidden;
+}
+/* Its loading cover outranks the iframe only inside the frame: the card's relation and
+   status pills straddle the frame's edge from the compact chrome above it. */
+.runtime-note-frame { position: relative; isolation: isolate; width: 100%; height: var(--runtime-note-height, auto); min-height: 0; max-height: min(70vh, 640px); box-sizing: border-box; overflow: hidden; }
+/* A parked frame keeps the widget's footprint without keeping a live runtime. */
+.runtime-note-sleep { width: 100%; height: 100%; min-height: 0; border-radius: var(--ui-radius-sm); box-sizing: border-box; background: var(--card); }
+/* The compact view's last picture, standing in at the view's own size. */
+.runtime-note-snapshot { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: 0; background: var(--background); overflow: hidden; touch-action: pan-y; }
+@media (min-width: 769px) { .runtime-note-snapshot { touch-action: none; } }
+.runtime-note-snapshot > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.runtime-note-snapshot > img[data-fit="contain"] { object-fit: contain; object-position: top center; }
+.runtime-note-snapshot:has(> img[data-bare]) { background: transparent; }
+.runtime-note-frame-compact { height: var(--runtime-note-height, auto); max-height: min(70vh, 640px); margin: 0 0 6px; }
+.runtime-note-frame-expanded { height: var(--runtime-note-height, auto); max-height: min(70vh, 640px); margin-top: 10px; }
+.runtime-note-frame > iframe { width: 100%; height: 100%; min-height: 0; max-height: inherit; display: block; overflow: auto; border: 0; }
+.runtime-note-frame-compact > iframe { height: 100%; max-height: min(70vh, 640px); margin: 0; overflow: hidden; }
+.runtime-note-frame-expanded > iframe { height: 100%; max-height: min(70vh, 640px); margin: 0; }
+/* Keep the loading state quiet: cached snapshot or clean header plus a subtle top-right sync mark. */
+.runtime-note-loading {
+  visibility: hidden;
+  animation: runtime-loading-reveal 0s 200ms forwards;
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  pointer-events: none;
+}
+@keyframes runtime-loading-reveal { to { visibility: visible; } }
+.note-sync-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 3;
+  display: inline-grid; place-items: center;
+  width: 24px; height: 24px; border-radius: var(--ui-radius-pill);
+  color: var(--muted-foreground); pointer-events: none;
+  box-shadow: var(--shadow-card);
+}
+.note-sync-badge[data-delayed] {
+  visibility: hidden;
+  animation: runtime-loading-reveal 0s 200ms forwards;
+}
+.note-sync-badge.is-inline {
+  position: static; flex: none; width: 22px; height: 22px;
+  background: transparent; box-shadow: none;
+}
+.note-sync-badge > svg { animation: note-sync-spin .9s linear infinite; }
+.note-sync-badge[data-still] > svg { animation: none; }
+@keyframes note-sync-spin { to { transform: rotate(360deg); } }
+.note-loading-card {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; gap: 10px;
+  padding: 16px; box-sizing: border-box; overflow: hidden; pointer-events: none;
+  background: var(--background); border-radius: inherit; color: var(--foreground);
+}
+.note-loading-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.note-loading-card-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; height: 22px; }
+.note-loading-card-title strong { overflow: hidden; font-size: var(--ui-text-lead); font-weight: 600; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .note-sync-badge > svg { animation: none; } }
+.runtime-note-error {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--ui-radius-md);
+  color: var(--destructive);
+  background: var(--destructive-muted);
+  font-size: var(--ui-text-caption);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.activity-dot { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 500; }
+.activity-dot i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted-foreground); }
+.activity-dot.running i { background: var(--primary); animation: ui-pulse 1.4s ease-in-out infinite; }
+.activity-dot.needs-input i { background: var(--warning); }
+.activity-dot.failed i { background: var(--destructive); }
+.activity-dot.completed i { background: var(--success); }
+.activity-dot.paused i, .activity-dot.unknown i { background: var(--muted-foreground); }
+@media (prefers-reduced-motion: reduce) { .activity-dot.running i { animation: none; } }
+
+.note-pending { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--background) 75%, transparent); }
+
+/* Link handle: drag from a card's right edge to another card to propose a link. */
+.note-link-handle { position: absolute; z-index: 3; top: 50%; right: -6px; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: var(--primary); box-shadow: var(--ui-ring-selected); opacity: 0; transform: translateY(-50%) scale(.8); cursor: crosshair; transition: opacity var(--ui-duration-fast) ease, transform var(--ui-duration-fast) ease; touch-action: none; }
+.note-card:hover .note-link-handle, .note-link-handle:focus-visible { opacity: 1; transform: translateY(-50%) scale(1); }
+.canvas-board.is-linking, .canvas-board.is-linking * { cursor: crosshair !important; }
+.canvas-board.is-linking .note-link-handle { opacity: 0; }
+.note-card.is-link-target { outline: var(--ui-ring-focus); outline-offset: 3px; }
+.link-drag-preview { position: absolute; left: 0; top: 0; z-index: 3; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.link-drag-preview path { fill: none; stroke: var(--primary); stroke-width: 1.75; stroke-dasharray: 6 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* Touch and narrow canvases have no pointer drags; the conversation entry remains. */
+@media (hover: none), (max-width: 768px) { .note-link-handle { display: none; } }
+
+/* Canvas range: a translucent pad with restrained corner reflections. */
+.group-frame {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid var(--group-border, transparent);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-material-island);
+  -webkit-backdrop-filter: var(--ui-island-blur);
+  backdrop-filter: var(--ui-island-blur);
+  box-shadow: var(--shadow-sm);
+  pointer-events: auto;
+  touch-action: none;
+  contain: layout style;
+}
+.group-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 100px 70px at top left, color-mix(in srgb, var(--background) 22%, transparent), transparent), radial-gradient(ellipse 100px 70px at bottom right, color-mix(in srgb, var(--background) 12%, transparent), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+[data-theme="light"] .group-frame { box-shadow: var(--shadow-card); }
+[data-theme="light"] .group-frame::before {
+  padding: 2px;
+  background: radial-gradient(ellipse 150px 100px at top left, var(--background) 12%, color-mix(in srgb, var(--background) 80%, transparent) 38%, transparent), radial-gradient(ellipse 130px 90px at bottom right, color-mix(in srgb, var(--background) 95%, transparent) 10%, color-mix(in srgb, var(--background) 65%, transparent) 35%, transparent);
+}
+:root[data-theme="dark"] .group-frame { border-color: transparent; }
+:root[data-theme="dark"] .group-frame::before { display: none; }
+.group-header { position: absolute; top: 12px; left: 14px; right: 12px; display: flex; align-items: center; gap: 8px; height: var(--ui-control-sm); cursor: grab; }
+.group-header:active { cursor: grabbing; }
+.group-title {
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 6px;
+  border-radius: var(--ui-radius-sm);
+  color: var(--foreground);
+  background: transparent;
+  font-size: var(--ui-text-body);
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group-title:hover { background: var(--hover); }
+.group-header input {
+  min-width: 95px;
+  width: 210px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  outline: var(--ui-ring-focus);
+  color: var(--foreground);
+  background: var(--background);
+  font-size: var(--ui-text-body);
+}
+.group-header small { margin-left: auto; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: 500; white-space: nowrap; }
+.group-header-actions { position: relative; display: flex; align-items: center; }
+.group-header .icon-button { position: relative; width: 24px; height: 24px; color: var(--muted-foreground); }
+@media (pointer: coarse) { .group-header .icon-button::after { content: ""; position: absolute; inset: -10px; } }
+.group-header .icon-button.active { color: var(--foreground); background: var(--hover); }
+.group-menu {
+  position: absolute;
+  transform: translateX(-100%);
+  margin-top: 4px;
+  pointer-events: auto;
+  min-width: 132px;
+  padding: 6px;
+  border-radius: var(--ui-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.group-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--ui-radius-md);
+  color: var(--foreground);
+  background: transparent;
+  font-size: var(--ui-text-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease;
+}
+.group-menu-item:hover { background: var(--hover); color: var(--foreground); }
+.group-menu-item.danger:hover { background: var(--destructive-muted); color: var(--destructive); }
+.group-resize-handle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid var(--muted-foreground);
+  border-bottom: 2px solid var(--muted-foreground);
+  border-radius: 0 0 var(--ui-radius-xs) 0;
+  cursor: nwse-resize;
+  opacity: .4;
+  transition: opacity .15s;
+}
+.group-frame:hover .group-resize-handle { opacity: .9; }
+
+/* Drawing a range: the outline is the selection itself. */
+.draw-preview {
+  position: absolute;
+  z-index: 12;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--ui-radius-lg);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+.draw-preview-bar {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: var(--ui-radius-md);
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+}
+.draw-preview-inputs { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.draw-preview-icon { color: var(--primary); flex-shrink: 0; }
+.draw-name-input {
+  width: 100%;
+  min-width: 80px;
+  max-width: 260px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  outline: 0;
+  color: var(--foreground);
+  background: transparent;
+  font-size: var(--ui-text-body);
+  font-weight: 600;
+  transition: background-color .15s;
+}
+.draw-name-input:focus { background: var(--background); outline: var(--ui-ring-focus); }
+.draw-preview-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.drawing-hint {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: var(--z-components);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--ui-radius-pill);
+  color: var(--foreground);
+  box-shadow: var(--shadow-md);
+  font-size: var(--ui-text-small);
+  font-weight: 500;
+  pointer-events: auto;
+}
+.drawing-hint button { margin-left: 8px; padding: 4px 10px; border-radius: var(--ui-radius-pill); color: var(--foreground); background: var(--hover); font-size: var(--ui-text-small); }
+.drawing-hint button:hover { background: var(--pressed); }
+
+/* Canvas controls: a toolbar island at the bottom right. */
+.camera-controls {
+  position: fixed;
+  right: var(--ui-right-rail-dock-inset, max(var(--ui-gutter), env(safe-area-inset-right, 0px)));
+  bottom: var(--worka-canvas-dock-bottom);
+  height: var(--worka-canvas-dock-height);
+  z-index: var(--z-toolbar);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* Even inset on every side: button pills share the island's round ends. */
+  padding: 4px;
+  border-radius: var(--ui-radius-pill);
+  box-shadow: var(--shadow-md);
+  box-sizing: border-box;
+}
+.camera-controls button { width: 34px; height: 100%; border-radius: var(--ui-radius-pill); display: grid; place-items: center; color: var(--muted-foreground); background: transparent; transition: color .15s, background-color .15s; }
+.camera-controls button:hover { color: var(--foreground); background: var(--hover); }
+.camera-controls button:focus-visible { outline-offset: -2px; }
+.camera-controls .camera-scope-toggle.active { color: var(--primary); background: var(--accent); }
+.camera-controls button.camera-scale { width: auto; min-width: 48px; padding: 0 6px; color: var(--foreground); font-size: var(--ui-text-small); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+/* Two groups: zoom (− % + reset) and canvas tools (connections, scope), split by a hairline. */
+.camera-controls button.camera-connection-toggle { position: relative; margin-left: 9px; }
+.camera-controls button.camera-connection-toggle::before { content: ""; position: absolute; left: -6px; top: 7px; bottom: 7px; width: 1px; background: var(--border); }
+.camera-controls button.camera-connection-toggle.active { color: var(--primary); }
+.camera-controls button.camera-connection-toggle:not(.active) svg path { stroke-dasharray: 2 3; opacity: .65; }
+@media (pointer: coarse) {
+  :root { --worka-canvas-dock-height: calc(var(--ui-touch) + 8px); }
+  .camera-controls button { min-width: var(--ui-touch); height: var(--ui-touch); }
+}
+/* Medium-width canvases (such as iPhone Duo unfolded 951x669 and compact tablets):
+   stack canvas tools into a right-edge rail so the centred 480–720px composer never collides with them. */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .camera-controls {
+    right: var(--ui-right-rail-dock-inset, max(var(--ui-gutter-compact), env(safe-area-inset-right, 0px)));
+    flex-direction: column;
+    width: calc(var(--ui-touch) + 8px);
+    height: auto;
+  }
+  .camera-controls button {
+    width: var(--ui-touch);
+    min-width: var(--ui-touch);
+    height: var(--ui-touch);
+  }
+  .camera-controls button:nth-child(3) { order: 1; }
+  .camera-controls button:nth-child(2) { order: 2; }
+  .camera-controls button:nth-child(1) { order: 3; }
+  .camera-controls button:nth-child(4) { order: 4; }
+  .camera-controls button:nth-child(5) { order: 5; }
+  .camera-controls button:nth-child(6) { order: 6; }
+  .camera-controls button.camera-scale {
+    width: var(--ui-touch);
+    min-width: var(--ui-touch);
+    padding: 0 2px;
+    font-size: var(--ui-text-caption);
+  }
+  .camera-controls button.camera-connection-toggle {
+    margin-left: 0;
+    margin-top: 9px;
+  }
+  .camera-controls button.camera-connection-toggle::before {
+    left: 7px;
+    right: 7px;
+    top: -5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+}
+
+/* Iframes must not steal a canvas pointer stream mid-drag. */
+.canvas-board[data-pointer-gesture] iframe { pointer-events: none; }
+:is(.note-card, .group-frame, .conversation-bubble)[data-touch-picked] { outline: var(--ui-ring-focus); outline-offset: 3px; }
+
+/* Fatal view failures retain the note identity and host-owned recovery controls. */
+.runtime-note-fault.runtime-note-error { inset: 0; align-items: flex-start; justify-content: center; flex-direction: column; gap: 8px; padding: var(--ui-gutter-compact); overflow: auto; text-align: start; color: var(--foreground); background: var(--background); }
+.runtime-note-fault-title { display: flex; align-items: center; gap: 8px; color: var(--foreground); font-size: var(--ui-text-lead); }
+.runtime-note-fault > span { display: flex; align-items: center; gap: 6px; color: var(--destructive); }
+.runtime-note-fault p { margin: 0; max-width: 100%; overflow-wrap: anywhere; font-size: var(--ui-text-caption); }
+.runtime-note-fault-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.note-authoring-stage { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; background: var(--background); }
+.note-authoring-stage.is-compact { flex: 1 1 0; border-radius: var(--ui-radius-sm); }
+.note-authoring-stage.is-expanded { min-height: 220px; border-radius: var(--ui-radius-lg); }
+.note-authoring-image { position: absolute; inset: -6px; overflow: hidden; pointer-events: none; }
+.note-authoring-image img { display: block; width: 100%; height: 100%; object-fit: contain; filter: blur(4px); opacity: .84; }
+.note-authoring-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: color-mix(in srgb, var(--background) 16%, transparent); }
+.note-authoring-status { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--muted-foreground); font-size: var(--ui-text-body); font-weight: var(--ui-weight-medium); text-shadow: 0 1px 6px var(--background); }

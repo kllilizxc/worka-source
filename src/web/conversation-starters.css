@@ -1,0 +1,32 @@
+/* The welcome copy has no hit area of its own; its requests do. Keep their
+   layout in the message viewport rather than the empty desk's fixed seat. */
+.native-conversation-welcome .native-conversation-starters {
+  position: static;
+  inset: auto;
+  translate: none;
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: var(--ui-gutter-compact);
+  pointer-events: auto;
+  animation: none;
+}
+.native-conversation-welcome .native-conversation-starters[data-hidden] {
+  translate: none;
+  pointer-events: none;
+}
+.native-conversation-welcome .native-conversation-starters button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--ui-control-lg);
+  padding-block: 6px;
+  text-align: start;
+}
+/* Short windows and the on-screen keyboard must not clip the first request. */
+.native-conversation-welcome:has(.native-conversation-starters) {
+  justify-content: safe center;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+@media (max-width: 680px) {
+  .native-conversation-welcome .native-conversation-starters button { min-height: var(--ui-touch); }
+}

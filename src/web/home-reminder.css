@@ -1,0 +1,38 @@
+/* Passive Home attention reuses the composer's soft shadow. Only opacity breathes
+   continuously while unread; the reading surface, text, geometry, focus and ordinary pointer hover do not change. */
+.native-conversation-popover[data-reminder][data-presentation="peek"] .native-conversation-composer-plate::after {
+  animation: worka-home-reminder-breathe 2.4s ease-in-out infinite;
+}
+.native-conversation-home-return {
+  position: relative;
+}
+.native-conversation-home-return[data-home-unread]::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--ui-radius-pill);
+  background: var(--primary);
+  animation: worka-home-reminder-dot 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes worka-home-reminder-breathe {
+  0%, 100% { opacity: .12; }
+  50% { opacity: .75; }
+}
+@keyframes worka-home-reminder-dot {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .native-conversation-popover[data-reminder][data-presentation="peek"] .native-conversation-composer-plate::after {
+    animation: none;
+    opacity: .35;
+  }
+  .native-conversation-home-return[data-home-unread]::after {
+    animation: none;
+    opacity: .9;
+  }
+}

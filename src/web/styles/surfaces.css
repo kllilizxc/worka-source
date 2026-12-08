@@ -1,0 +1,259 @@
+/* Note card chrome: one toolbar straddling the card's top edge. */
+.note-card.widget-card { overflow: visible; transition: box-shadow .15s ease; }
+.note-card.widget-card:hover { transform: none; }
+.note-card.widget-card.has-view { background: var(--background); border-radius: var(--ui-radius-lg); border: 0; }
+.note-card.widget-card.has-view:hover { box-shadow: var(--shadow-card-hover); }
+
+/* Agent drafts: not on the desk yet, never run; the dashed outline carries that meaning in both themes. */
+.note-card.widget-card.is-draft { border: 1.5px dashed color-mix(in srgb, var(--primary) 55%, transparent); box-shadow: none; background: color-mix(in srgb, var(--background) 88%, transparent); }
+.note-card.widget-card.is-draft:hover { box-shadow: var(--shadow-sm); }
+.note-draft-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px 10px; }
+.note-draft-label { margin-right: auto; color: var(--primary); font-size: var(--ui-text-caption); font-weight: 600; }
+
+.widget-handle {
+  height: 24px;
+  flex: 0 0 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 10;
+  border-radius: var(--ui-radius-lg) var(--ui-radius-lg) 0 0;
+}
+.widget-handle:active { cursor: grabbing; }
+
+/* Shared toolbar straddles the top edge; status straddles the bottom edge. */
+.widget-toolbar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  padding: 4px;
+  border-radius: var(--ui-radius-pill);
+  box-shadow: var(--shadow-md);
+  transition: opacity var(--ui-duration-fast) ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  box-sizing: border-box;
+}
+:is(.widget-card, .note-frontend-host):is(:hover, :focus-within) .widget-toolbar { opacity: 1; pointer-events: auto; }
+.widget-drag-handle { display: grid; place-items: center; color: var(--muted-foreground); border-radius: var(--ui-radius-pill); cursor: grab; }
+.widget-drag-handle:hover { color: var(--foreground); background: var(--hover); }
+.widget-drag-handle:active { cursor: grabbing; }
+.widget-drag-handle svg { pointer-events: none; }
+.widget-toolbar :is(.widget-drag-handle, .icon-button, .note-connection-badge) { height: var(--ui-control); min-height: var(--ui-control); min-width: var(--ui-control); }
+.widget-toolbar :is(.widget-drag-handle, .icon-button) { width: var(--ui-control); }
+.widget-toolbar .note-connection-badge { background: transparent; }
+.widget-toolbar .note-connection-badge:hover, .widget-toolbar .note-connection-badge.is-selected { background: var(--accent); }
+.widget-toolbar .note-connection-badge svg { width: calc(var(--ui-control) / 2); height: calc(var(--ui-control) / 2); }
+
+.widget-title { display: none; }
+
+/* In has-view mode the handle floats over the content without pushing it down. */
+.note-card.widget-card.has-view .widget-handle { position: absolute; top: 0; left: 0; right: 0; height: 24px; background: transparent; pointer-events: none; }
+
+/* Action items share the toolbar instead of each floating at its own anchor. */
+.widget-handle .note-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.note-connection-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 20px;
+  min-width: 0;
+  padding: 0 6px;
+  border-radius: var(--ui-radius-pill);
+  color: var(--muted-foreground);
+  background: var(--muted);
+  font-size: var(--ui-text-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--ui-duration-fast) ease, background-color var(--ui-duration-fast) ease;
+  cursor: pointer;
+}
+.note-connection-badge:hover, .note-connection-badge.is-selected { color: var(--primary); background: var(--accent); }
+.note-connection-badge span { line-height: 1; }
+
+.widget-card .note-body { padding: 6px 14px 16px; overflow: auto; border-radius: 0 0 var(--ui-radius-lg) var(--ui-radius-lg); }
+
+/* Flush framing for views. */
+.note-card.widget-card.has-view .note-compact-frame { margin: 0; border-radius: var(--ui-radius-lg); background: transparent; }
+.widget-card .runtime-note-frame { border-radius: var(--ui-radius-lg); }
+.widget-card .runtime-note-frame,
+.widget-modal .runtime-note-frame { max-height: none; margin: 0; }
+.widget-card .runtime-note-frame > iframe { max-height: none; border: 0; border-radius: var(--ui-radius-lg); background: transparent; display: block; }
+
+/* A word-only status pill straddles the bottom edge and opens its conversation. */
+.widget-attention {
+  --attention: var(--warning);
+  --attention-pale: var(--warning-muted);
+  position: absolute;
+  top: 100%;
+  right: 10px;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 64px);
+  min-width: 0;
+  height: 22px;
+  min-height: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  color: color-mix(in srgb, var(--attention) 75%, var(--foreground));
+  /* Status fills follow StatusBadge tones; shared blur and elevation still apply. */
+  background: var(--attention-pale);
+  box-shadow: var(--shadow-md);
+  font-size: var(--ui-text-caption);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.widget-attention[data-state="failed"] { --attention: var(--destructive); --attention-pale: var(--destructive-muted); }
+.widget-attention[data-state="running"] { --attention: var(--primary); --attention-pale: var(--accent); }
+.widget-attention[data-state="unread"] { --attention: var(--success); --attention-pale: var(--success-muted); }
+.widget-attention[data-state="unknown"] { --attention: var(--muted-foreground); --attention-pale: var(--muted); }
+.widget-attention:focus-visible { outline: var(--ui-ring-focus); outline-offset: 2px; }
+.note-attention-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 768px), (pointer: coarse) {
+  .widget-attention { height: var(--ui-control-sm); }
+  .widget-attention::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max(calc(100% + 12px), var(--ui-touch)); height: var(--ui-touch); }
+  .widget-toolbar :is(.widget-drag-handle, .icon-button, .note-connection-badge) { height: var(--ui-touch); min-height: var(--ui-touch); min-width: var(--ui-touch); }
+  .widget-toolbar :is(.widget-drag-handle, .icon-button) { width: var(--ui-touch); }
+}
+
+/* Expanded note container and its toolbar island. */
+.widget-modal { max-height: calc(100dvh - 24px); border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; gap: 10px; }
+.widget-modal-surface { display: flex; flex-direction: column; min-height: 0; min-width: 0; flex: 1 1 auto; overflow: hidden; border: 0; border-radius: var(--ui-radius-xl); background: var(--background); box-shadow: var(--shadow-popover); pointer-events: auto; }
+/* The resident iframe owns this surface's pixels and shadow, including motion. */
+.widget-modal.is-content .widget-modal-surface:has(.note-frontend-slot) { background: transparent; box-shadow: none; }
+.widget-modal.is-content .builtin-note-view { height: 100%; margin: 0; overflow: auto; box-sizing: border-box; border-radius: 0; }
+.widget-modal-toolbar { align-self: flex-end; max-width: 100%; min-width: 0; box-sizing: border-box; flex: 0 0 36px; height: 36px; display: flex; align-items: center; gap: 12px; padding: 4px 6px 4px 14px; border: 0; border-radius: var(--ui-radius-pill); box-shadow: var(--shadow-md); pointer-events: auto; }
+.widget-modal-toolbar > span { max-width: 160px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 500; line-height: 20px; }
+.widget-modal.is-content .drawer-scroll { min-width: 0; min-height: 0; flex: 1 1 0; padding: 0; overflow: hidden; }
+.widget-modal.is-content .builtin-note-view { height: 100%; box-sizing: border-box; overflow: auto; border-radius: 0; margin: 0; padding: 16px; background: var(--background); }
+@media (pointer: coarse) {
+  .note-card :is(.widget-handle, .widget-attention) { display: none; }
+}
+
+.canvas-board :is(input, textarea, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; }
+
+.library-controls { padding: 0 var(--panel-gutter) 10px; }
+.library-filters { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+.library-filters button { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; height: var(--ui-control-sm); padding: 0 12px; border-radius: var(--ui-radius-pill); color: var(--muted-foreground); background: transparent; font-size: var(--ui-text-small); transition: color var(--ui-duration-fast) ease, background-color var(--ui-duration-fast) ease; }
+.library-filters button:hover { color: var(--foreground); background: var(--hover); }
+.library-filters button:is([aria-pressed=true], [aria-selected=true]) { color: var(--primary); background: var(--accent); font-weight: 600; }
+.library-filters button span { opacity: .65; font-size: var(--ui-text-caption); font-variant-numeric: tabular-nums; }
+.delete-note-copy { display: flex; flex-direction: column; gap: 12px; }
+
+/* Activity history notices. */
+.inbox-markdown { min-width: 0; }
+
+/* Authored compact silhouettes keep the iframe box but own all visible chrome. */
+.note-card.widget-card.has-view:has(.runtime-note-frame[data-compact-surface="transparent"]),
+.note-card.widget-card.has-view:has(.runtime-note-frame[data-compact-surface="transparent"]):hover,
+.note-frontend-host:has(.runtime-note-frame[data-compact-surface="transparent"]) .note-card.widget-card.has-view,
+.note-frontend-host:has(.runtime-note-snapshot > img[data-bare]) .note-card.widget-card.has-view { background: transparent; border-color: transparent; box-shadow: none; }
+.note-card.widget-card.has-view:has(.runtime-note-frame[data-compact-surface="transparent"]) .runtime-note-frame,
+.note-card.widget-card.has-view:has(.runtime-note-frame[data-compact-surface="transparent"]) iframe { background: transparent; border-radius: 0; }
+
+/* Card chrome stays above its iframe; only actual controls receive hits. */
+.note-frontend-compact { position: relative; z-index: 1; pointer-events: none; }
+.note-frontend-compact > .note-card.has-view { pointer-events: none; background: transparent; }
+.note-frontend-compact > .note-card:not(.has-view), .note-frontend-compact .widget-attention { pointer-events: auto; }
+
+/* Stable note browsing contexts. Grid order controls compact paint order without
+   moving DOM nodes. The layer itself must NOT form a stacking context. */
+.note-frontend-layer { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); pointer-events: none; }
+.note-frontend-host { grid-area: 1 / 1; align-self: start; justify-self: start; position: relative; transform-origin: top left; z-index: var(--z-canvas); pointer-events: none; }
+.note-picture-aperture { display: contents; }
+.note-picture-shadow { display: none; }
+.note-frontend-host[data-mode="expanded"] { z-index: var(--z-note-frontend); }
+.note-frontend-compact > .note-card { position: relative; left: 0 !important; top: 0 !important; z-index: auto !important; transform: none; contain: style; }
+.note-frontend-content { position: absolute; pointer-events: auto; border-radius: var(--ui-radius-lg); overflow: hidden; }
+.note-frontend-live { width: 100%; height: 100%; }
+.note-frontend-host[data-compact-overview] .note-frontend-live { display: none; }
+[data-runtime-loading-fallback]:has(> .runtime-note-fault) > div:has(> .note-compact-overview) { display: none; }
+.note-compact-overview { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 100%; height: 100%; padding: 14px 16px; box-sizing: border-box; background: var(--background); border-radius: var(--ui-radius-lg); cursor: pointer; }
+.note-compact-overview h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--ui-text-lead); font-weight: var(--ui-weight-semibold); color: var(--foreground); }
+.note-compact-overview p { margin: 0; font-size: var(--ui-text-small); color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-compact-overview h2 > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.note-compact-overview-icon { color: var(--note-accent); }
+.note-compact-overview-items { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; overflow: hidden; }
+.note-compact-overview-item { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--ui-text-body); color: var(--foreground); }
+.note-compact-overview-item[data-done] .note-compact-overview-item-title { color: var(--muted-foreground); text-decoration: line-through; }
+.note-compact-overview-bullet { width: 6px; height: 6px; flex: none; border-radius: var(--ui-radius-pill); background: var(--note-accent, var(--primary)); opacity: .75; }
+.note-compact-overview-item[data-done] .note-compact-overview-bullet { background: var(--muted-foreground); opacity: .45; }
+.note-compact-overview-item-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-compact-overview-badge { flex: none; padding: 1px 6px; border-radius: var(--ui-radius-pill); background: var(--ui-surface-subtle); color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+.note-frontend-content .runtime-note-frame, .note-frontend-content .runtime-note-frame > iframe { height: 100%; max-height: none; margin: 0; }
+.note-frontend-slot { min-width: 0; min-height: 0; }
+/* Only the provider's canvas can change its sibling frontend layer. Direct
+   paths avoid invalidating the whole document on unrelated dialog/tag inserts. */
+.note-frontend-viewport:has(> .canvas-board[data-pointer-gesture], > .workbench-app > .canvas-board[data-pointer-gesture]) > .note-frontend-layer iframe { pointer-events: none; }
+.note-frontend-viewport:has(> .canvas-board[data-pointer-gesture], > .workbench-app > .canvas-board[data-pointer-gesture]) > .note-frontend-layer > .note-frontend-host[data-mode="compact"],
+.canvas-board[data-pointer-gesture] > .world { will-change: transform; }
+.note-frontend-viewport:has(> .canvas-board.is-linking, > .workbench-app > .canvas-board.is-linking) > .note-frontend-layer :is(.note-frontend-host, .note-frontend-host *) { cursor: crosshair !important; }
+.note-frontend-viewport:has(> .canvas-board.is-linking, > .workbench-app > .canvas-board.is-linking) > .note-frontend-layer .note-link-handle { opacity: 0; }
+.note-content-slot { height: 100%; min-height: 0; }
+.note-content-slot[hidden] { display: none; }
+.note-frontend-host[data-mode="compact"] { touch-action: none; -webkit-user-select: none; user-select: none; }
+@media (max-width: 768px) { .note-frontend-host[data-mode="compact"] { touch-action: pan-y; } }
+.note-frontend-host:hover .note-link-handle { opacity: 1; transform: translateY(-50%) scale(1); }
+.note-frontend-content .runtime-note-sleep { display: flex; flex-direction: column; justify-content: center; gap: 8px; width: 100%; height: 100%; min-height: 0; padding: 16px; white-space: normal; border: 0; color: var(--muted-foreground); }
+
+.canvas-world-overlay { position: fixed; top: 0; left: 0; width: 1px; height: 1px; transform-origin: top left; z-index: var(--z-canvas-menu); pointer-events: none; }
+
+.note-frontend-host[hidden] { display: none; }
+.note-frontend-host :is(input, textarea, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .note-frontend-host[data-mode="compact"]:not([data-growing]) .note-frontend-content { transition: transform var(--ui-duration-slow) var(--ui-ease-note-hover); }
+  .note-frontend-host[data-mode="compact"]:not([data-growing]):hover .note-frontend-content { transform: translateY(-2px) scale(1.03); }
+  .note-frontend-host[data-mode="compact"] .note-frontend-compact > .note-card:not(.has-view) { transition: scale var(--ui-duration-slow) var(--ui-ease-note-hover), translate var(--ui-duration-slow) var(--ui-ease-note-hover); }
+  .note-frontend-host[data-mode="compact"]:hover .note-frontend-compact > .note-card:not(.has-view) { scale: 1.03; translate: 0 -2px; }
+}
+
+.note-frontend-host[data-mode="expanded"] .note-frontend-content { border-radius: var(--ui-radius-xl); box-shadow: var(--shadow-popover); }
+
+/* Both directions move the same fixed-layout surface on the compositor. */
+.note-frontend-host[data-growing] .note-frontend-content { will-change: transform, opacity; }
+.note-expand-card { position: fixed; top: 0; left: 0; z-index: calc(var(--z-note-frontend) - 1); border-radius: var(--ui-radius-lg); transform-origin: center; pointer-events: none; will-change: transform, opacity; }
+.note-expand-identity { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; gap: 12px; padding: var(--ui-gutter-compact); color: var(--foreground); transform-origin: center; }
+.note-expand-identity h1 { min-width: 0; margin: 0; font-size: var(--ui-text-heading); font-weight: var(--ui-weight-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-expand-identity .widget-modal-icon { color: var(--note-accent); }
+.note-frontend-host[data-opening] :is(.note-frontend-content, .runtime-note-frame) { background: transparent; }
+.note-frontend-host[data-mode="expanded"][data-note-returned] .note-frontend-content { opacity: 0 !important; }
+
+/* Keep the reflow hidden until the same iframe acknowledges compact paint. */
+.note-frontend-host[data-mode="compact"][data-note-returned]:not([data-presentation-ready="compact"]) .note-frontend-content:not(:has(.runtime-note-error, .runtime-note-loading, .runtime-note-sleep, .runtime-note-snapshot)) { opacity: 0; }
+.note-frontend-host[data-mode="compact"][data-note-returned][data-presentation-ready="compact"] .note-frontend-content { animation: note-compact-arrive 90ms var(--ui-ease-out) both; }
+@keyframes note-compact-arrive { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .note-frontend-host[data-mode="compact"][data-note-returned][data-presentation-ready="compact"] .note-frontend-content { animation-duration: 0s; }
+}
+
+/* Hide only the stale document during a mode handoff; loading/error controls remain usable. */
+.note-frontend-host[data-mode="compact"]:not([data-presentation-ready="compact"]) .note-frontend-content iframe,
+.note-frontend-host[data-mode="expanded"]:not([data-presentation-ready="expanded"]) .note-frontend-content iframe { opacity: 0; }
+/* A slow document can finish painting after the surface arrives; reveal it without restarting the card. */
+@media (prefers-reduced-motion: no-preference) {
+  .note-frontend-host[data-mode="expanded"]:not([data-growing])[data-presentation-ready="expanded"] .note-frontend-content iframe { transition: opacity var(--ui-duration-fast) ease; }
+}

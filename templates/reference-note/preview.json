@@ -1,0 +1,12 @@
+{
+  "now": "2026-11-02T09:30:00+08:00",
+  "config": {
+    "resources": [
+      {
+        "title": "示例阅读资料",
+        "path": "preview/reading.md"
+      }
+    ]
+  },
+  "documents": []
+}

@@ -1,0 +1,204 @@
+/* Worka design kit (design/language.md): the patterns the host and notes share.
+   React components in @dsh-workbench/react render these classes; plain markup
+   may use them too. Everything sits in the worka-kit layer, so any unlayered
+   rule a note writes for its own look wins without !important. Sizes, colours
+   and motion come from design-tokens.css and the theme's semantic values. */
+@layer worka-kit {
+  /* Default typographic polish for every note document; zero specificity so
+     author styles always win without !important. */
+  :where(html) {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  :where(p, li, dd) {
+    text-wrap: pretty;
+  }
+  :where(time, table, td, th, output, [data-numeric]) {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(hr) {
+    border: 0;
+    border-top: 1px solid var(--ui-hairline);
+  }
+  :where(summary) {
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    :where([data-slot="button"], [data-slot="toggle"]) {
+      min-height: 40px;
+      min-width: 40px;
+    }
+    :where(input, textarea, select) {
+      font-size: var(--ui-text-title);
+    }
+  }
+
+  /* Note root: paper, ink, one gutter, header and footer fixed, the body between them.
+     Compact never scrolls; expanded scrolls the body only. */
+  :where(.ui-surface) {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    height: 100dvh;
+    padding: var(--ui-gutter-compact);
+    overflow: hidden;
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-family);
+    font-size: var(--ui-text-body);
+    line-height: 1.5;
+  }
+  :where(.ui-surface[data-mode="expanded"]) { gap: 16px; padding: var(--ui-gutter); }
+  @media (max-width: 480px) {
+    :where(.ui-surface[data-mode="expanded"]) { padding: var(--ui-gutter-compact); }
+  }
+  :where(.ui-surface-header, .ui-surface-footer) { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  :where(.ui-surface-header) { justify-content: space-between; }
+  /* Bleed at most 12px into each actual gutter; the React surface measures its
+     computed padding and supplies these values, including author overrides. */
+  :where(.ui-surface-body) { display: flex; flex: 1; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; margin-inline: calc(-1 * var(--ui-surface-bleed-start, 12px)) calc(-1 * var(--ui-surface-bleed-end, 12px)); padding-inline: var(--ui-surface-bleed-start, 12px) var(--ui-surface-bleed-end, 12px); overflow: hidden; }
+  :where(.ui-surface[data-mode="expanded"] .ui-surface-body) { gap: 16px; overflow: auto; }
+  :where(.ui-surface) :where(h1, h2, h3, p) { margin: 0; }
+
+  :where(.ui-note-header) { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  :where(.ui-note-header-name) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Section: a lead title, an optional action at the right, then content. */
+  :where(.ui-section) { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  :where(.ui-section-header) { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  :where(.ui-section-title) { min-width: 0; margin: 0; overflow: hidden; color: var(--foreground); font-size: var(--ui-text-lead); font-weight: 600; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+  :where(.ui-section-action) { display: flex; flex: none; align-items: center; gap: 4px; }
+
+  /* Stat: the one number a compact view answers with. */
+  :where(.ui-stat) { display: grid; gap: 2px; min-width: 0; }
+  :where(.ui-stat-value) { display: flex; align-items: baseline; gap: 4px; min-width: 0; color: var(--foreground); font-size: var(--ui-text-stat); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  :where(.ui-stat-value small) { color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 500; }
+  :where(.ui-stat-label) { min-width: 0; overflow: hidden; color: var(--muted-foreground); font-size: var(--ui-text-small); text-overflow: ellipsis; white-space: nowrap; }
+  .ui-stat[data-tone="accent"] .ui-stat-value { color: var(--primary); }
+  .ui-stat[data-tone="success"] .ui-stat-value { color: var(--success); }
+  .ui-stat[data-tone="warning"] .ui-stat-value { color: var(--warning); }
+  .ui-stat[data-tone="danger"] .ui-stat-value { color: var(--destructive); }
+
+  /* List row: leading tile or control, one-line title and description, meta, trailing actions.
+     A pressable row puts its button on the title and stretches the hit area over the row,
+     so a trailing checkbox or menu stays a separate control. */
+  :where(.ui-list) { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  :where(.ui-row) {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: var(--ui-control-lg);
+    padding: 10px 12px;
+    border-radius: var(--ui-radius-md);
+    transition: background-color var(--ui-duration-fast) ease;
+  }
+  :where(.ui-row:has(> .ui-row-copy > .ui-row-title:is(button, a)):hover) { background: var(--hover); }
+  :where(.ui-row:has(> .ui-row-copy > .ui-row-title:is(button, a)):active) { background: var(--pressed); }
+  :where(.ui-row[data-selected]) { background: var(--accent); }
+  :where(.ui-row[data-selected] .ui-row-title) { color: var(--primary); }
+  :where(.ui-row:has(.ui-row-title:focus-visible)) { outline: var(--ui-ring-focus); outline-offset: -2px; }
+  :where(.ui-row-leading, .ui-row-trailing) { position: relative; z-index: 1; display: flex; flex: none; align-items: center; gap: 4px; }
+  :where(.ui-row-copy) { display: grid; flex: 1; gap: 1px; min-width: 0; }
+  :where(.ui-row-title) { display: block; min-width: 0; overflow: hidden; color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; line-height: 1.45; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+  :where(button.ui-row-title, a.ui-row-title) { appearance: none; margin: 0; padding: 0; border: 0; outline: 0; background: none; font: inherit; font-size: var(--ui-text-body); font-weight: 600; line-height: 1.45; text-align: start; cursor: pointer; }
+  :where(.ui-row-title:is(button, a))::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  :where(.ui-row-description) { min-width: 0; overflow: hidden; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+  :where(.ui-row-meta) { flex: none; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-variant-numeric: tabular-nums; }
+  /* Inside a surface, text lines up with the gutter and the fill reaches into it. */
+  :where(.ui-surface-body .ui-row) { margin-inline: calc(-1 * var(--ui-surface-bleed-start, 12px)) calc(-1 * var(--ui-surface-bleed-end, 12px)); padding-inline: var(--ui-surface-bleed-start, 12px) var(--ui-surface-bleed-end, 12px); }
+  /* Compact summaries are denser; touch screens keep the 44px target below. */
+  :where(.ui-surface[data-mode="compact"] .ui-row) { min-height: var(--ui-control); padding-block: 6px; }
+  @media (pointer: coarse) {
+    :where(.ui-row) { min-height: var(--ui-touch); }
+  }
+
+  /* Icon tile: square with a 30% corner, accent by default. */
+  :where(.ui-tile) {
+    --ui-tile-size: var(--ui-tile);
+    display: grid;
+    place-items: center;
+    flex: 0 0 var(--ui-tile-size);
+    width: var(--ui-tile-size);
+    height: var(--ui-tile-size);
+    border-radius: calc(var(--ui-tile-size) * .3);
+    color: var(--primary);
+    background: var(--accent);
+  }
+  :where(.ui-tile[data-size="sm"]) { --ui-tile-size: var(--ui-tile-sm); }
+  :where(.ui-tile[data-size="md"]) { --ui-tile-size: var(--ui-tile-md); }
+  :where(.ui-tile[data-size="lg"]) { --ui-tile-size: var(--ui-tile-lg); }
+  :where(.ui-tile[data-size="xl"]) { --ui-tile-size: var(--ui-tile-xl); }
+  :where(.ui-tile[data-size="hero"]) { --ui-tile-size: var(--ui-tile-hero); }
+  .ui-tile[data-tone="neutral"] { color: var(--muted-foreground); background: var(--muted); }
+  .ui-tile[data-tone="success"] { color: var(--success); background: var(--success-muted); }
+  .ui-tile[data-tone="warning"] { color: var(--warning); background: var(--warning-muted); }
+  .ui-tile[data-tone="danger"] { color: var(--destructive); background: var(--destructive-muted); }
+
+  /* Badge: short status words and counts. Pale fill, same-hue text, optional dot. */
+  :where(.ui-badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: none;
+    max-width: 100%;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 7px;
+    overflow: hidden;
+    border-radius: var(--ui-radius-pill);
+    color: var(--muted-foreground);
+    background: var(--muted);
+    font-size: var(--ui-text-caption);
+    font-style: normal;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  /* Inline-flex so a leading icon sits beside the word instead of pushing it onto a hidden second line. */
+  .ui-badge > span { display: inline-flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ui-badge > span > svg { flex: none; }
+  .ui-badge[data-tone="accent"] { color: var(--primary); background: var(--accent); }
+  .ui-badge[data-tone="success"] { color: var(--success); background: var(--success-muted); }
+  .ui-badge[data-tone="warning"] { color: var(--warning); background: var(--warning-muted); }
+  .ui-badge[data-tone="danger"] { color: var(--destructive); background: var(--destructive-muted); }
+  .ui-badge[data-dot]::before { content: ""; flex: 0 0 6px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ui-badge[data-dot][data-tone="neutral"]::before { background: var(--muted-foreground); }
+  .ui-badge[data-live]::before { animation: ui-pulse 1.4s ease-in-out infinite; }
+  /* Unread or actionable counts are the one solid badge. */
+  .ui-badge[data-solid] { color: var(--primary-foreground); background: var(--primary); }
+
+  /* Empty state: what is true now and the next step. Start-aligned inside content,
+     centred when it fills a surface (then with a neutral 44px tile). */
+  :where(.ui-empty) { display: grid; justify-items: start; gap: 8px; min-width: 0; padding: 12px 0; color: var(--foreground); overflow-wrap: anywhere; }
+  :where(.ui-empty[data-align="center"]) { flex: 1; align-content: center; justify-items: center; padding: 24px 16px; text-align: center; }
+  :where(.ui-empty > .ui-tile) { --ui-tile-size: var(--ui-tile-lg); margin-bottom: 4px; color: var(--muted-foreground); background: var(--muted); }
+  :where(.ui-empty-title) { color: var(--foreground); font-size: var(--ui-text-lead); font-weight: 600; line-height: 1.4; }
+  :where(.ui-empty-description) { margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.6; }
+  :where(.ui-empty[data-align="center"] .ui-empty-description) { max-width: 270px; text-wrap: balance; }
+  :where(.ui-empty-actions) { display: flex; flex-wrap: wrap; justify-content: var(--note-guidance-justify, flex-start); gap: 8px; }
+  :where(.ui-empty[data-align="center"] .ui-empty-actions) { justify-content: center; }
+  :where(.ui-empty-error) { margin: 0; color: var(--foreground); font-size: var(--ui-text-small); }
+
+  /* Toolbar: a wrapping row of controls; on narrow widths it wraps instead of overflowing. */
+  :where(.ui-toolbar) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; -webkit-user-select: none; user-select: none; }
+
+  @keyframes ui-pulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-badge[data-live]::before { animation: none; }
+    :where(.ui-row) { transition: none; }
+  }
+}

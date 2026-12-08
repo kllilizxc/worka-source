@@ -1,0 +1,44 @@
+.remote-access-dialog { --panel-gutter: var(--ui-gutter); inset: 0; width: min(460px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: var(--ui-radius-xl); color: var(--foreground); font-family: var(--font-family); }
+.remote-access-dialog[open] { display: flex; flex-direction: column; animation: ui-pop var(--ui-duration) var(--ui-ease-out); }
+@media (prefers-reduced-motion: reduce) { .remote-access-dialog[open] { animation: none; } }
+.remote-access-dialog .panel-title p { white-space: normal; }
+.remote-access-body { display: flex; flex-direction: column; gap: 24px; min-height: 0; overflow-y: auto; padding: 0 var(--ui-gutter) var(--ui-gutter); }
+.remote-access-section, .remote-access-invitation { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.remote-access-section p, .remote-access-section h3 { margin: 0; overflow-wrap: anywhere; }
+.remote-access-section p { color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.65; }
+.remote-access-section h3 { color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; }
+.remote-access-heading, .remote-access-loading, .remote-access-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.remote-access-loading { color: var(--muted-foreground); font-size: var(--ui-text-body); }
+.remote-access-actions button, .remote-access-invitation button, .remote-access-dialog input, .remote-access-dialog .icon-button { min-height: var(--ui-touch); }
+.remote-access-dialog .icon-button { min-width: var(--ui-touch); }
+.remote-access-dialog input { min-width: 0; }
+.remote-access-invitation { margin-top: 4px; }
+.remote-access-qr { display: block; width: min(100%, 240px); height: auto; align-self: center; }
+.remote-access-invitation { align-items: center; text-align: center; }
+.remote-access-invitation p { margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.remote-access-invitation .remote-access-link { align-self: stretch; text-align: left; }
+.remote-access-primary { justify-content: center; }
+.remote-access-footer { justify-content: space-between; gap: 8px 12px; }
+.remote-access-footer > p { flex: 1; min-width: 0; margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.remote-access-devices { display: flex; flex-direction: column; gap: 20px; padding: 0; margin: 0; list-style: none; }
+.remote-access-devices li { display: flex; flex-direction: column; gap: 8px; }
+.remote-access-device-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+.remote-access-device-copy strong { color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; overflow-wrap: anywhere; }
+.remote-access-device-copy p { flex-basis: 100%; }
+.remote-access-device-copy code { color: var(--foreground); font-family: var(--ui-font-mono); font-size: var(--ui-text-small); font-variant-numeric: tabular-nums; }
+.remote-access-feedback .workbench-toast { width: 100%; max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 680px) {
+  .remote-access-dialog.remote-approval-dialog { margin: auto 0 0; width: 100%; max-width: none; max-height: calc(100dvh - env(safe-area-inset-top) - 16px); border-radius: var(--ui-radius-xl) var(--ui-radius-xl) 0 0; }
+  .remote-access-body { padding: 0 var(--ui-gutter-compact) var(--ui-gutter-compact); }
+  .remote-approval-dialog .remote-access-body { padding-inline: max(var(--ui-gutter-compact), env(safe-area-inset-left)) max(var(--ui-gutter-compact), env(safe-area-inset-right)); padding-bottom: max(var(--ui-gutter-compact), env(safe-area-inset-bottom)); }
+}
+.remote-access-link input { font-family: var(--ui-font-mono); font-size: var(--ui-text-small); }
+.remote-approval-dialog { width: min(400px, calc(100vw - 32px)); }
+.remote-approval-device { gap: 12px; }
+.remote-approval-device > strong { overflow-wrap: anywhere; font-size: var(--ui-text-lead); font-weight: 600; }
+.remote-approval-device > code { font-family: var(--ui-font-mono); font-size: var(--ui-text-heading); font-variant-numeric: tabular-nums; }
+.remote-approval-actions { justify-content: flex-end; }
+@media (max-width: 680px) {
+  .remote-approval-dialog { width: 100%; }
+  .remote-approval-actions > button { flex: 1 1 auto; }
+}

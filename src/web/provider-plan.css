@@ -1,0 +1,6 @@
+.provider-plan { display: flex; min-width: 0; flex-direction: column; gap: 12px; }
+.provider-plan h4 { margin: 0; font-size: var(--ui-text-small); font-weight: var(--ui-weight-semibold); color: var(--foreground); }
+.provider-plan-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.provider-plan-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.provider-plan-copy strong { font-size: var(--ui-text-body); font-weight: var(--ui-weight-semibold); }
+.provider-plan-copy small, .provider-plan p { margin: 0; font-size: var(--ui-text-small); color: var(--muted-foreground); line-height: 1.6; }

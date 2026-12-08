@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "worka-session-activity",
+  "title": "Session activity",
+  "icon": {"type": "emoji", "value": "◷"},
+  "backend": {"packageName": "@realiz3r/worka-session-activity", "build": true},
+  "capabilities": ["session-activity"]
+}

@@ -1,0 +1,35 @@
+.notification-toasts { position: fixed; right: max(var(--ui-gutter), env(safe-area-inset-right, 0px)); bottom: calc(var(--worka-canvas-dock-bottom) + var(--worka-canvas-dock-height) + 12px); z-index: var(--z-notification); width: min(360px, calc(100vw - 32px)); }
+.notification-toasts[hidden] { display: none; }
+.notification-stack-viewport { position: absolute; inset: -14px; padding: 14px; overflow: visible; }
+.notification-stack-items { position: relative; height: 100%; }
+.notification-stack-card { position: absolute; width: 100%; bottom: 0; transform-origin: bottom center; will-change: transform, opacity; touch-action: pan-y; }
+.notification-stack-card[data-buried="true"], .notification-stack-card[data-leaving] { pointer-events: none; }
+.notification-stack-card[data-newest="true"], .notification-toasts[data-expanded="false"] .notification-stack-card { touch-action: none; }
+.notification-toast { position: relative; color: var(--foreground); }
+.notification-toast-face { position: relative; background: var(--background); border-radius: var(--ui-radius-lg); overflow: hidden; box-shadow: var(--shadow-popover); transition: background var(--ui-duration) var(--ui-ease-out); }
+.notification-stack-card[data-buried="true"] .notification-toast-face { background: color-mix(in srgb, var(--background), var(--notification-depth) var(--notification-shade)); }
+.notification-stack-card[data-buried="true"] :is(.notification-toast-open, .notification-toast-close) { visibility: hidden; }
+.notification-toast-open { display: flex; flex-direction: column; width: 100%; min-height: 112px; padding: 18px 44px 18px 18px; border: 0; border-radius: inherit; background: transparent; text-align: left; cursor: pointer; color: inherit; }
+.notification-toast-open:hover { background: var(--hover); }
+.notification-toast-open strong { display: flex; gap: 9px; align-items: flex-start; font-size: var(--ui-text-lead); font-weight: 600; line-height: 1.55; }
+.notification-toast-open strong > span, .notification-toast-summary { display: -webkit-box; overflow: hidden; overflow-wrap: anywhere; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.notification-toast-icon { flex-shrink: 0; margin-top: 2px; color: var(--muted-foreground); }
+.notification-action .notification-toast-icon { color: var(--warning); }
+.notification-failed .notification-toast-icon { color: var(--destructive); }
+.notification-completed .notification-toast-icon { color: var(--success); }
+.notification-toast-summary { margin: 6px 0 0 26px; color: var(--muted-foreground); font-size: var(--ui-text-body); line-height: 1.65; }
+.notification-toast-close { position: absolute; top: 6px; right: 6px; width: var(--ui-control-sm); height: var(--ui-control-sm); }
+.notification-stack-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 768px) {
+  .notification-toasts { left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, var(--ui-safe-right, env(safe-area-inset-right, 0px))); width: auto; bottom: calc(var(--worka-notification-dock, var(--worka-chat-dock, calc(var(--ui-chat-bottom) + 56px))) + 12px); }
+  body:has(.mobile-gesture-hint) .notification-toasts { bottom: calc(var(--worka-notification-dock, var(--worka-chat-dock, calc(var(--ui-chat-bottom) + 56px))) + var(--ui-touch) + 2 * var(--ui-gutter)); }
+  .notification-toast-close { width: var(--ui-touch); height: var(--ui-touch); right: 0; top: 0; }
+  /* Phone cards fit their two lines, so the folded stack covers less of the desk. */
+  .notification-toast-open { min-height: 0; padding: 14px 44px 14px 16px; }
+  .notification-toast-summary { margin-top: 2px; }
+  .notification-stack-card[data-newest="true"] .notification-toast-face::before { content: ''; position: absolute; top: 5px; left: calc(50% - 13px); width: 26px; height: 3px; border-radius: var(--ui-radius-pill); background: color-mix(in srgb, var(--muted-foreground) 45%, transparent); pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .notification-toast-face { transition: none; } }
+
+.notification-toast-source { display: inline; margin-left: 8px; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: 400; white-space: nowrap; }
+.notification-toast-source > :first-child { display: inline-block; vertical-align: middle; margin-right: 4px; }

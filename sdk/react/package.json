@@ -1,0 +1,25 @@
+{
+  "name": "@realiz3r/worka-react",
+  "version": "0.4.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "import": "./src/index.tsx"
+    },
+    "./internal": {
+      "types": "./src/internal.tsx",
+      "import": "./src/internal.tsx"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "7.18.4",
+    "@realiz3r/worka-runtime": "^0.4.0",
+    "@realiz3r/worka-ui": "^0.4.0"
+  },
+  "license": "MIT",
+  "private": true
+}

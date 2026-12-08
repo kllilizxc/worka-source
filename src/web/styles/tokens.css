@@ -1,0 +1,187 @@
+/* Worka design language — host-only structural tokens (design/language.md).
+   The scales notes share (type roles, radius steps, spacing, control and tile
+   sizes, interaction overlays, basic motion) live in
+   sdk/runtime/src/design-tokens.css. This file keeps what only the host draws:
+   the composer, chat sheet, canvas cards, materials and conversation motion.
+   This file, layers.css and the SDK token file are the only places that hold
+   raw design values; components reference the tokens. */
+@property --worka-env-safe-top { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --worka-env-safe-right { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --worka-env-safe-left { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+:root {
+  --worka-env-safe-top: env(safe-area-inset-top, 0px);
+  --worka-env-safe-right: env(safe-area-inset-right, 0px);
+  --worka-env-safe-left: env(safe-area-inset-left, 0px);
+  /* Full-height right safe-area inset. Screens with a top-right corner camera/status cluster keep content clear
+     of that right strip and park floating right-edge rails inside the strip beneath the status cluster. */
+  --ui-safe-right: env(safe-area-inset-right, 0px);
+  --ui-corner-status-clearance: 0px;
+  --ui-corner-status-inline: 0px;
+  --ui-right-rail-inset: max(var(--ui-gutter-compact), var(--ui-safe-right));
+  --ui-right-rail-dock-inset: max(var(--ui-gutter), var(--ui-safe-right));
+  /* Native grey remains the default; colored presets use readable white ink. */
+  --ui-user-message-gray: var(--hover);
+  --ui-user-message-blue: #0875d1;
+  --ui-user-message-teal: #117b70;
+  --ui-user-message-violet: #7958b4;
+  --ui-user-message-coral: #b2534c;
+  --ui-user-message-pink: #a64f77;
+  /* The chat box: concentric with the 32px tag pill inset 12px inside it. */
+  --ui-radius-composer: 28px;
+  /* The display's own corner radius, read off the safe areas: top/bottom track portrait bezels while landscape also
+     tracks side Dynamic Island/home-bar insets. Portrait ignores side-only status islands so content fills the width. */
+  --ui-screen-radius: clamp(0px, max(env(safe-area-inset-top, 0px), env(safe-area-inset-left, 0px), var(--ui-safe-right), calc(env(safe-area-inset-bottom, 0px) * 1.4)), 62px);
+  /* The chat box keeps one distance from the side edges and from the bottom edge (it may overlap the home indicator's
+     strip, which is padding, not content). 10px where the screen has no corner to follow. */
+  --ui-chat-inset: clamp(10px, calc(var(--ui-screen-radius) - var(--ui-radius-composer)), 24px);
+  --ui-chat-bottom: max(var(--ui-chat-inset), calc(env(safe-area-inset-bottom, 0px) - 10px));
+  --ui-mobile-inline-start: max(var(--ui-chat-inset), env(safe-area-inset-left, 0px));
+  --ui-mobile-inline-end: max(var(--ui-chat-inset), var(--ui-safe-right));
+  /* The native card sits this far inside the panel that holds it (InputBar .embedded), so the panel's edge is that much
+     closer to the screen's than the card's. */
+  --ui-composer-inset: 6px;
+  --ui-text-composer: 15px;
+  /* An expanded note on a phone nearly fills the screen: this far from the sides, from the status bar's strip and from the
+     chat box below it. */
+  --ui-note-inset: 10px;
+
+  /* The chat sheet's handle: a short strip above the composer; its hit area still reaches 44px (native-conversation.css). */
+  --ui-grip-height: 28px;
+
+  /* The composer rests like paper on a desk: a tight contact shadow, a short soft one, and a wide faint ambient that
+     falls mostly below. Negative spread keeps the ambient off the sides, so the edges read crisp rather than glowing.
+     Focus lengthens the same layers a little; it never switches to a different shadow. */
+  --ui-shadow-composer:
+    0 1px 2px rgb(15 23 42 / .04),
+    0 3px 8px -2px rgb(15 23 42 / .05),
+    0 12px 32px -12px rgb(15 23 42 / .10);
+  --ui-shadow-composer-focus:
+    0 1px 2px rgb(15 23 42 / .05),
+    0 6px 14px -4px rgb(15 23 42 / .06),
+    0 20px 44px -16px rgb(15 23 42 / .14);
+  /* Composer shadow plates supply the current object's palette as currentColor. */
+  --ui-shadow-composer-tint: 0 12px 28px -8px color-mix(in srgb, currentColor 22%, transparent);
+  --ui-shadow-composer-tint-focus: 0 18px 38px -10px color-mix(in srgb, currentColor 28%, transparent);
+  /* A hairline rim keeps the glass's outline over coloured notes and dark desks: light along the top edge, a faint line all round. */
+
+  /* Canvas card activity. Light rings the card; dark keeps elevation only
+     (no simulated borders on dark surfaces). */
+  --ui-card-running: var(--shadow-card), 0 0 0 1px color-mix(in srgb, var(--primary) 40%, transparent), 0 8px 24px -4px color-mix(in srgb, var(--primary) 14%, transparent);
+  --ui-card-attention: var(--shadow-card), 0 0 0 1px color-mix(in srgb, var(--warning) 45%, transparent), 0 8px 24px -4px color-mix(in srgb, var(--warning) 14%, transparent);
+  --ui-card-failed: var(--shadow-card), 0 0 0 1px color-mix(in srgb, var(--destructive) 40%, transparent), 0 8px 24px -4px color-mix(in srgb, var(--destructive) 14%, transparent);
+
+  /* Materials */
+  --ui-field-shadow: none;
+  /* Shared frosted material lets backdrop colours show through without sharp detail. */
+  --ui-material-float: color-mix(in srgb, var(--background) 60%, transparent);
+  --ui-material-blur: blur(40px) saturate(1.5);
+  --ui-composer-glass: color-mix(in srgb, var(--background) 36%, transparent);
+  --ui-composer-blur: blur(16px) saturate(1.65);
+  --ui-composer-halo-blur-soft: blur(3px);
+  --ui-composer-halo-blur-medium: blur(8px);
+  --ui-composer-halo-blur-strong: blur(16px);
+  --ui-composer-tint-strength: 6%;
+  --ui-conversation-glass: color-mix(in srgb, var(--background) 88%, transparent);
+  --ui-conversation-blur: blur(18px);
+  /* Home's reading tint follows the theme; fixed sibling filters grow stronger
+     toward the composer, with the larger kernels covering smaller areas. */
+  --ui-conversation-sheet-tint: var(--background);
+  --ui-conversation-sheet-blur-soft: blur(4px) saturate(1.15);
+  --ui-conversation-sheet-blur-medium: blur(12px);
+  --ui-conversation-sheet-blur-strong: blur(20px);
+  /* Canvas ranges retain their thin veil and soft corner light. */
+  --ui-material-island:
+    radial-gradient(ellipse 220px 150px at top left, rgb(238 255 245 / .04), transparent 75%),
+    radial-gradient(ellipse 190px 140px at bottom right, rgb(238 255 245 / .03), transparent 75%),
+    color-mix(in srgb, var(--background) 35%, transparent);
+  --ui-island-blur: blur(2px);
+  /* Status-bar veil: content scrolling under the clock and camera blurs and fades instead of colliding with them. */
+  --ui-veil-blur: blur(12px);
+  --ui-scrim: color-mix(in srgb, var(--card) 42%, transparent);
+  --ui-scrim-filter: blur(14px) saturate(1.2);
+  /* SVG markers on the canvas lift with a drop shadow instead of a box shadow. */
+  --ui-marker-lift: drop-shadow(0 2px 4px rgb(0 0 0 / .18));
+  --ui-marker-lift-hover: drop-shadow(0 3px 6px rgb(0 0 0 / .24));
+
+  /* Receding notification paper, mixed by stack depth. */
+  --notification-depth: #9ca6b7;
+
+  /* Motion */
+  --ui-duration-conversation: 520ms;
+  --ui-duration-conversation-close: 380ms;
+  --ui-duration-composer-tint: 280ms;
+  --ui-ease-composer-tint: cubic-bezier(.4, 0, .2, 1);
+  --ui-ease-conversation: cubic-bezier(.22, 1, .36, 1);
+  /* Closing plays backwards: ease into the first frames, then settle softly. */
+  --ui-ease-conversation-close: cubic-bezier(.4, 0, .6, .8);
+  --ui-ease-conversation-hover: cubic-bezier(.45, 0, .55, 1);
+  --ui-ease-note-hover: linear(0, .4 12%, .82 28%, 1.2 48%, 1.06 68%, .99 86%, 1);
+
+}
+
+@media (pointer: coarse) {
+  :root {
+    /* Prevent MobileSafari viewport auto-zoom when focusing editable inputs (<16px). */
+    --ui-text-composer: 16px;
+    --ui-composer-halo-blur-soft: blur(10px);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ui-conversation-sheet-tint: #09090b;
+  --notification-depth: #05070b;
+  /* Dark paper needs deeper, tighter shadows to separate at all; light glows read as halos, so none are used. */
+  --ui-shadow-composer:
+    0 1px 2px rgb(0 0 0 / .22),
+    0 4px 10px -2px rgb(0 0 0 / .18),
+    0 14px 34px -12px rgb(0 0 0 / .36);
+  --ui-shadow-composer-focus:
+    0 1px 3px rgb(0 0 0 / .26),
+    0 8px 18px -4px rgb(0 0 0 / .22),
+    0 22px 48px -16px rgb(0 0 0 / .46);
+  --ui-shadow-composer-tint: 0 12px 28px -8px color-mix(in srgb, currentColor 16%, transparent);
+  --ui-shadow-composer-tint-focus: 0 18px 38px -10px color-mix(in srgb, currentColor 22%, transparent);
+  /* Dark wells sit below the paper; the scrim darkens instead of washing out. */
+  --ui-card-running: var(--shadow-card);
+  --ui-card-attention: var(--shadow-card);
+  --ui-card-failed: var(--shadow-card);
+  --ui-scrim: color-mix(in srgb, #000 38%, transparent);
+}
+
+:root[data-user-message-color="blue"] { --ui-user-message-fill: var(--ui-user-message-blue); }
+:root[data-user-message-color="teal"] { --ui-user-message-fill: var(--ui-user-message-teal); }
+:root[data-user-message-color="violet"] { --ui-user-message-fill: var(--ui-user-message-violet); }
+:root[data-user-message-color="coral"] { --ui-user-message-fill: var(--ui-user-message-coral); }
+:root[data-user-message-color="pink"] { --ui-user-message-fill: var(--ui-user-message-pink); }
+:root[data-user-message-color] { --ui-user-message-text: #fff; }
+/* Prevent iOS WebKit automatic viewport zoom when focusing touch text fields (<16px). */
+@media (pointer: coarse) {
+  :root { --ui-text-composer: 16px; }
+}
+/* Top-right corner camera + vertical status cluster (such as iPhone Duo outer 466x678 and inner 951x669):
+   keep content shortened out of the right safe-area strip, do not inflate bezel corner radius from that side strip,
+   and park right-rail controls inside the blank strip below the status cluster. */
+:root[data-corner-status="top-right"] {
+  --ui-safe-right: max(env(safe-area-inset-right, 0px), calc(var(--ui-touch) + 16px));
+  --ui-corner-status-clearance: 164px;
+  --ui-screen-radius: clamp(0px, max(env(safe-area-inset-top, 0px), env(safe-area-inset-left, 0px), calc(env(safe-area-inset-bottom, 0px) * 1.4)), 62px);
+  /* Align the 44px/52px right-rail islands on the optical centreline of the status cluster (~48px from the right bezel on an 84px inset). */
+  --ui-right-rail-inset: max(8px, calc((var(--ui-safe-right) - var(--ui-touch)) / 2 + 6px));
+  --ui-right-rail-dock-inset: max(6px, calc((var(--ui-safe-right) - var(--ui-touch) - 8px) / 2 + 6px));
+}
+/* Portrait narrow screens measure screen corner radius from top/bottom bezels rather than side status strips,
+   while preserving any genuine side safe-area inset for content clearance. */
+@media (max-width: 768px) and (orientation: portrait) {
+  :root {
+    --ui-screen-radius: clamp(0px, max(env(safe-area-inset-top, 0px), calc(env(safe-area-inset-bottom, 0px) * 1.4)), 62px);
+  }
+}
+/* Top-right corner camera + horizontal status cluster (such as iPhone Duo inner portrait 669x951):
+   WebKit reports the localized top-right cluster height as safe-area-inset-top while the top-left/centre
+   strip is empty. Keep top controls in that top row to the left of the status cluster, and derive corner
+   radius from genuine bottom/left bezels instead of the tall corner status strip. */
+:root[data-corner-status="top-bar"] {
+  --ui-corner-status-inline: 148px;
+  --ui-screen-radius: clamp(0px, max(env(safe-area-inset-left, 0px), calc(env(safe-area-inset-bottom, 0px) * 1.4)), 62px);
+}

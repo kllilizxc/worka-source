@@ -1,0 +1,208 @@
+/* Shared host primitives (design/language.md). Components set size and tone
+   through the custom properties below and keep their own CSS to layout.
+   Existing component classes are registered in the grouped selectors so one
+   rule owns each look; new code uses the .ui-* classes directly. */
+
+/* Existing toolbars without an ARIA toolbar role use the same selection policy. */
+:where(.shell-desktop-entry, .profile-controls, .widget-toolbar, .panel-header,
+  .market-toolbar, .activity-toolbar, .code-editor-toolbar, .native-conversation-header,
+  .drawing-hint, .draw-preview-bar, .comment-review-bar, .note-detail-origin) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Icon button: 32px round target, quiet until hovered. Contexts may resize it. */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--ui-control);
+  height: var(--ui-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-pill);
+  color: var(--muted-foreground);
+  background: transparent;
+  transition: color var(--ui-duration-fast) ease, background-color var(--ui-duration-fast) ease;
+}
+.icon-button:hover, .icon-button[aria-expanded="true"] { color: var(--foreground); background: var(--hover); }
+.icon-button:active { background: var(--pressed); }
+.icon-button[aria-pressed="true"] { color: var(--primary); background: var(--accent); }
+.icon-button:disabled { opacity: .45; background: transparent; }
+/* Touch press: compact controls give a little under the finger, as Shared buttons already do, and spring back on release.
+   Full-width rows keep their pressed fill instead; a whole row shrinking reads as a jump. The empty desk's ways in do the
+   same in native-conversation.css. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .icon-button { transition: color var(--ui-duration-fast) ease, background-color var(--ui-duration-fast) ease, scale var(--ui-duration-slow) var(--ui-ease-spring); }
+  :is(.profile-trigger, .note-detail-origin, .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger) { transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease, scale var(--ui-duration-slow) var(--ui-ease-spring); }
+  :is(.icon-button, .profile-trigger, .note-detail-origin, .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger):active:not(:disabled) { scale: .94; transition-duration: var(--ui-duration-fast); }
+}
+
+/* Icon tile: square with a 30% corner, accent by default. New code uses the kit's
+   .ui-tile (sdk/runtime/src/design-kit.css); these older host classes share its look. */
+:where(.panel-title-icon, .session-row-icon, .library-tile, .updates-icon, .search-result-icon,
+  .market-hero-icon, .market-job-icon, .market-instance-icon, .schedule-icon,
+  .connection-endpoint-icon, .desktop-status-mark, .widget-modal-icon,
+  .confirm-dialog-icon) {
+  --ui-tile-size: var(--ui-tile);
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--ui-tile-size);
+  width: var(--ui-tile-size);
+  height: var(--ui-tile-size);
+  border-radius: calc(var(--ui-tile-size) * .3);
+  color: var(--primary);
+  background: var(--accent);
+}
+
+/* Badge: the kit's .ui-badge (sdk/runtime/src/design-kit.css); the panel title count shares its look. */
+:where(.panel-title-count) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+  max-width: 100%;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 7px;
+  overflow: hidden;
+  border-radius: var(--ui-radius-pill);
+  color: var(--muted-foreground);
+  background: var(--muted);
+  font-size: var(--ui-text-caption);
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Keyboard hint. */
+:where(.ui-kbd, .search-kbd, .top-search-kbd) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--ui-radius-xs);
+  color: var(--muted-foreground);
+  background: var(--muted);
+  font-family: inherit;
+  font-size: var(--ui-text-caption);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* Floating material: toolbars, panels, popovers and popup dialogs. */
+:where(.phone-continuation-hint, .phone-continuation-dialog, .profile-popover, .utility-panel, .desktop-popover, .desktop-model-popover, .desktop-install-float, .connected-entry, .search-dialog, .updates-dialog, .confirm-dialog, .desktop-settings, .remote-access-dialog,
+  .note-relations-sheet, .connection-editor, .comment-popover,
+  .notification-toast-face, .workbench-toast, .draft-banner, .group-menu, .comment-capture-hint, .comment-banner, .comment-review-bar, .task-archive-dialog, .native-conversation-error-details, .widget-attention, .widget-toolbar,
+  .widget-modal-toolbar, .camera-controls, .drawing-hint, .draw-preview-bar, .conversation-session-inputs > .session-inputs),
+.profile-trigger, .shell-sync-indicator, .note-sync-badge:not(.is-inline), .note-detail-origin, .note-detail-mobile-back, .native-conversation-home-return, .native-conversation-scroll-bottom, .shell-view-shortcuts, .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger, .note-tools-popover, .native-conversation-note-tools > .icon-button {
+  background: var(--ui-material-float);
+  -webkit-backdrop-filter: var(--ui-material-blur);
+  backdrop-filter: var(--ui-material-blur);
+  box-shadow: var(--shadow-popover);
+}
+/* Opening or hovering a toolbar entry keeps its material; only its ink changes. */
+.profile-trigger:is(:hover, [aria-expanded="true"]),
+.note-detail-origin:hover,
+.shell-desktop-entry .desktop-switcher-v2 .desktop-trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--ui-material-float);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :where(.phone-continuation-hint, .phone-continuation-dialog, .profile-popover, .utility-panel, .desktop-popover, .desktop-model-popover, .desktop-install-float, .connected-entry, .search-dialog, .updates-dialog, .confirm-dialog, .desktop-settings, .remote-access-dialog,
+    .note-relations-sheet, .connection-editor, .comment-popover,
+    .notification-toast-face, .workbench-toast, .draft-banner, .group-menu, .comment-capture-hint, .comment-banner, .comment-review-bar, .task-archive-dialog, .native-conversation-error-details, .widget-attention, .widget-toolbar,
+    .widget-modal-toolbar, .camera-controls, .drawing-hint, .draw-preview-bar),
+  .profile-trigger, .shell-sync-indicator, .note-sync-badge:not(.is-inline), .note-detail-origin, .note-detail-mobile-back, .native-conversation-home-return, .native-conversation-scroll-bottom, .shell-view-shortcuts, .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger, .note-tools-popover, .native-conversation-note-tools > .icon-button,
+  .profile-trigger:is(:hover, [aria-expanded="true"]),
+  .note-detail-origin:hover,
+  .shell-desktop-entry .desktop-switcher-v2 .desktop-trigger:is(:hover, [aria-expanded="true"]) { background: var(--background); }
+}
+
+/* One scrim for every modal layer, including native dialog backdrops. */
+:where(.search-modal-backdrop, .confirm-modal-backdrop, .note-detail-backdrop, .mobile-session-dismiss, .utility-sheet-scrim),
+:where(.phone-continuation-dialog, .updates-dialog, .desktop-settings, .remote-access-dialog, .task-archive-dialog, .model-switch-dialog)::backdrop {
+  background: var(--ui-scrim);
+  -webkit-backdrop-filter: var(--ui-scrim-filter);
+  backdrop-filter: var(--ui-scrim-filter);
+}
+
+/* Tapered separator: thin at both ends, thick in the middle. Hosts are listed
+   by edge; their own ::before/::after stay free for everything else. */
+:where(.ui-separated-bottom, .panel-header, .connection-editor-header, .desktop-settings-header),
+:where(.ui-separated-top, .library-footer, .connection-editor-footer, .skill-connection-footer,
+  .desktop-menu-actions, .desktop-secondary, .desktop-settings-section + .desktop-settings-section, .management-config-block + .management-config-block) {
+  position: relative;
+}
+:where(.ui-separated-bottom, .panel-header, .connection-editor-header, .desktop-settings-header)::after,
+:where(.ui-separated-top, .library-footer, .connection-editor-footer, .skill-connection-footer,
+  .desktop-menu-actions, .desktop-secondary, .desktop-settings-section + .desktop-settings-section, .management-config-block + .management-config-block)::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--ui-separator-inset, 16px);
+  height: 2px;
+  background: var(--border);
+  clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+  pointer-events: none;
+}
+:where(.ui-separated-bottom, .panel-header, .connection-editor-header, .desktop-settings-header)::after { bottom: 0; }
+:where(.ui-separated-top, .library-footer, .connection-editor-footer, .skill-connection-footer,
+  .desktop-menu-actions, .desktop-secondary, .desktop-settings-section + .desktop-settings-section, .management-config-block + .management-config-block)::before { top: 0; }
+
+/* Shared motion. */
+@keyframes ui-pop { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes ui-rise { from { opacity: .4; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes ui-toast { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+/* Native fields match Shared fields: the field well, the field radius, one focus ring.
+   Labels sit above in caption muted. */
+.native-field { display: block; margin: 10px 0; }
+.native-field > span { display: block; margin-bottom: 6px; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: 500; }
+.native-field > small { display: block; margin-top: 6px; color: var(--muted-foreground); font-size: var(--ui-text-caption); line-height: 1.5; }
+.native-field select, .native-field textarea, input.native-input, .ui-field {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--ui-radius-field);
+  outline: 0;
+  color: var(--foreground);
+  background: var(--background);
+  box-shadow: var(--ui-field-shadow);
+  font-size: var(--ui-text-lead);
+  box-sizing: border-box;
+}
+.native-field textarea, textarea.ui-field { min-height: 64px; padding: 8px 12px; border-radius: var(--ui-radius-lg); line-height: 1.6; resize: vertical; }
+.native-field select:focus-visible, .native-field textarea:focus-visible, input.native-input:focus-visible, .ui-field:focus-visible { outline: var(--ui-ring-focus); outline-offset: 1px; }
+.native-field select:disabled, .native-field textarea:disabled, input.native-input:disabled, .ui-field:disabled { opacity: .55; cursor: not-allowed; }
+@media (pointer: coarse) {
+  .native-field select, .native-field textarea, input.native-input, .ui-field { font-size: var(--ui-text-title); }
+}
+
+/* Prose: every rendered Markdown block uses one document style. Hosts set the size. */
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) { color: var(--foreground); line-height: 1.7; overflow-wrap: anywhere; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) > :first-child { margin-top: 0; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) :is(p, ul, ol, blockquote, table, pre) { margin: 0 0 10px; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) :is(h1, h2, h3, h4, h5, h6) { margin: 16px 0 8px; color: var(--foreground); font-size: 1em; font-weight: 650; line-height: 1.4; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) :is(h1, h2) { font-size: 1.08em; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) :is(ul, ol) { padding-left: 20px; list-style: revert; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) li { margin: 3px 0; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) a { color: var(--primary); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--primary) 35%, transparent); text-underline-offset: 3px; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) a:hover { text-decoration-color: var(--primary); }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) code { padding: 1px 5px; border-radius: var(--ui-radius-xs); background: var(--muted); font-family: var(--ui-font-mono); font-size: .9em; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) pre { max-width: 100%; overflow: auto; padding: 10px 12px; border-radius: var(--ui-radius-sm); background: var(--muted); white-space: pre-wrap; font-size: .92em; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) pre code { padding: 0; background: transparent; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) blockquote { padding: 8px 12px; border-radius: var(--ui-radius-sm); color: var(--muted-foreground); background: var(--card); }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; font-size: .92em; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) :is(th, td) { padding: 6px 8px; text-align: left; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) th { color: var(--foreground); font-weight: 600; }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) tbody tr:nth-child(odd) { background: var(--card); }
+:where(.ui-prose, .builtin-note-text, .inbox-markdown, .market-readme, .activity-profile-text) hr { height: 2px; margin: 20px 0; border: 0; background: var(--border); clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); }
+.builtin-note-text, .market-readme { font-size: var(--ui-text-body); }
+.inbox-markdown, .activity-profile-text { font-size: var(--ui-text-small); }

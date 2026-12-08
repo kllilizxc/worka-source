@@ -1,0 +1,42 @@
+/* Shared by the host and isolated note documents; scrolling stays native. */
+:where(:root) {
+  --worka-scrollbar-thumb: color-mix(in srgb, var(--foreground) 24%, transparent);
+  --worka-scrollbar-hover: color-mix(in srgb, var(--foreground) 38%, transparent);
+  --scrollbar-thumb: var(--worka-scrollbar-thumb);
+  --scrollbar-track: transparent;
+}
+
+/* Component preferences such as ScrollShadow's hideScrollBar win over defaults. */
+@layer base {
+  :where(*) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--worka-scrollbar-thumb) transparent;
+  }
+}
+
+:where(*:hover) {
+  scrollbar-color: var(--worka-scrollbar-hover) transparent;
+}
+
+/* Safari versions without the standard scrollbar properties. */
+@supports not (scrollbar-color: auto) {
+  :where(:root) { --scrollbar-width: auto; }
+  /* A standard thin width suppresses WebKit's custom thumb even without colour support. */
+  @layer base { :where(*) { scrollbar-width: auto; } }
+  :where(*)::-webkit-scrollbar { width: 8px; height: 8px; }
+  :where(*)::-webkit-scrollbar-track,
+  :where(*)::-webkit-scrollbar-corner { background: transparent; }
+  :where(*)::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: var(--worka-scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  :where(*)::-webkit-scrollbar-thumb:hover { background-color: var(--worka-scrollbar-hover); }
+  :where(*)::-webkit-scrollbar-button { display: none; }
+}
+
+@media (forced-colors: active) {
+  :where(*) { scrollbar-color: auto; }
+  :where(*)::-webkit-scrollbar-thumb { background-color: CanvasText; }
+}

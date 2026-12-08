@@ -1,0 +1,7 @@
+.mobile-edge-swipe { display: none; position: absolute; inset: 0; pointer-events: none; }
+/* Reserve panning in these gutters from contact start. Allowing pan-x lets the
+   browser cancel an accepted downstroke on a small sideways thumb movement. */
+.mobile-edge-swipe-rail { position: absolute; top: 0; bottom: 0; width: calc(var(--ui-touch) / 2); pointer-events: auto; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; }
+.mobile-edge-swipe-rail.is-left { left: 0; }
+.mobile-edge-swipe-rail.is-right { right: 0; }
+@media (max-width: 768px), (pointer: coarse) { .mobile-edge-swipe:not([hidden]) { display: block; } }

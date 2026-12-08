@@ -1,0 +1,26 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    environment:
+      TUNWG_API: ${WORKA_RELAY_DOMAIN:?Set the relay DNS domain}
+      TUNWG_IP: ${WORKA_RELAY_IP:?Set the public IPv4 address}
+      TUNWG_PORT: "443"
+      TUNWG_AUTH_SECRET: ${WORKA_RELAY_AUTH_SECRET:?Set a random private signing secret}
+      TUNWG_QUOTA_BYTES: ${WORKA_RELAY_QUOTA_BYTES:-1073741824}
+      TUNWG_SSL_EMAIL: ${WORKA_RELAY_CERT_EMAIL:?Set the certificate contact email}
+    volumes:
+      - relay-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+volumes:
+  relay-data:

@@ -1,0 +1,28 @@
+{
+  "source": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "d1b9c0406783051f53587719372489aa0a9d76ac",
+    "packageVersion": "0.2.1-rc.2",
+    "directory": "packages/client/ui-conversation"
+  },
+  "copiedFiles": {
+    "src/client/contract/user-text.ts": "5cef97f2bf605974741a85200ed8e5f89a0cba96f6b99b94eda4f95479872d0f",
+    "src/client/conversation/user-text-registry.ts": "eaf5bb8454f102ee03883ab60cc409f4da60d4a6dee02ad3c23fb2d6468a64f8",
+    "src/client/conversation/user-text-document.ts": "077ecc73a9b6ab8fab3be8467073dcb619788ad70fd9401b45493cf2de51f287",
+    "src/client/user-text/whitespace-rules.ts": "fcd92f1b18a5a4d6958f063c88bde28e44156cdf3506e592ef4954127bb0f981",
+    "src/client/user-text/session-reference-rule.ts": "fc566e885f5091a3d806ace634e049cecc93a4995431779316ae516023e601c6",
+    "src/client/user-text/UserText.tsx": "631c735033a117b69f2a051915015f0ab181adb81be588fd52450c387358ef49",
+    "src/client/user-text/UserText.module.css": "9a0cdddce121ba41dc75fa24d1901986e63b843e3bc1a29f8158a7479f806b6d",
+    "src/client/contract/conversation.ts": "a1f0f369969c082cc92a5ce782515bd50be58aade701f3a25600bd84e8e22cf7",
+    "src/client/conversation/event-registry.ts": "b0b489b1f6d1c4c1e3d06d094703c7f26540aa4b695523985b9e2dc0149a05a8",
+    "src/client/conversation/assembler.ts": "9c3bceb8d401b4ee8f56c61d15e9bd0be2e104ccc765fe43420e7c2e621e72af",
+    "src/client/conversation/location-index.ts": "cac8f87d70a67aa9ffcfa39fed3ee042c26286e593fe912c5af51a95e176e3da"
+  },
+  "adaptedFiles": [
+    "src/client/index.ts",
+    "src/client/apply.ts",
+    "src/client/contract/slots.ts",
+    "src/client/conversation/assembly.ts"
+  ],
+  "note": "Additive compatibility changes; the original upstream-sha256.json continues to identify the earlier maintained baseline."
+}

@@ -1,0 +1,98 @@
+/* One library surface, laid out like a store: a sidebar (search, sections, publish) beside the page.
+   Narrow panels turn the sidebar into a search row and a row of section pills. */
+.library-panel {
+  container: library / inline-size;
+  width: min(1040px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  height: min(760px, calc(var(--worka-viewport-height, 100dvh) - max(72px, calc(var(--worka-shell-controls-top) + env(safe-area-inset-top, 0px) + var(--ui-touch) + 8px)) - max(24px, calc(env(safe-area-inset-bottom, 0px) + 12px))));
+}
+/* A grid of rows to read and compare is a work surface (design/language.md 表面: 市场): opaque paper, not glass,
+   so notes on the canvas never show through as haze behind the rows. */
+.utility-panel.library-panel { background: var(--background); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.library-shell { display: flex; flex: 1; min-height: 0; }
+
+/* Sidebar: whitespace and its own tint separate it from the page (language.md 分隔). */
+.library-nav { display: flex; flex: 0 0 216px; flex-direction: column; gap: 12px; min-height: 0; margin: 0 0 var(--panel-gutter) var(--panel-gutter); padding: 12px; border-radius: var(--ui-radius-lg); background: var(--card); }
+.library-search { position: relative; display: flex; align-items: center; }
+.library-search > svg { position: absolute; left: 11px; z-index: 1; color: var(--muted-foreground); pointer-events: none; }
+.library-search [data-slot="input"] { padding-left: 32px; background: var(--background); }
+.library-nav-items { display: flex; flex: 1; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.library-nav-items::-webkit-scrollbar { display: none; }
+.library-nav-items button { display: flex; align-items: center; gap: 10px; height: var(--ui-control-lg); padding: 0 10px; border-radius: var(--ui-radius-md); color: var(--foreground); background: transparent; font-size: var(--ui-text-body); text-align: left; transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease; }
+.library-nav-items button:hover { background: var(--hover); }
+.library-nav-items button[aria-current="page"] { color: var(--primary); background: var(--accent); font-weight: 600; }
+.library-nav-items button > svg { flex: 0 0 auto; color: var(--muted-foreground); }
+.library-nav-items button[aria-current="page"] > svg { color: inherit; }
+.library-nav-items button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-nav-items em { color: var(--muted-foreground); font-size: var(--ui-text-caption); font-style: normal; font-variant-numeric: tabular-nums; }
+.library-nav-items button[aria-current="page"] em { color: inherit; opacity: .7; }
+.library-nav-label { margin: 14px 10px 4px; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: 600; letter-spacing: .04em; }
+
+.library-main { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.library-main > .market, .library-main > .market-publish { flex: 1; min-height: 0; }
+.library-scroll { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--panel-gutter) var(--panel-gutter); }
+
+/* Page heading: a store-like large title, an optional line of context, and the page's own controls. */
+.library-page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; }
+.library-page-head h2 { margin: 0; color: var(--foreground); font-size: var(--ui-text-heading); font-weight: 650; letter-spacing: -.01em; }
+.library-page-head p { margin: 2px 0 0; color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.library-panel .library-filters { flex: none; margin: 0; }
+
+.library-group + .library-group, .market-feature + .library-group { margin-top: 24px; }
+.library-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--foreground); font-size: var(--ui-text-small); font-weight: 600; }
+.library-group h3 em { color: var(--muted-foreground); font-size: var(--ui-text-caption); font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }
+.library-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+/* Lockup rows: 48px tile · name, one line of description, meta · one action. Two or more columns when there is room. */
+.library-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 16px; margin-inline: -10px; }
+.library-item { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 8px; border-radius: var(--ui-radius-md); transition: background-color var(--ui-duration-fast) ease; }
+.library-item:hover, .library-item:focus-within { background: var(--hover); }
+.library-item.is-selected { background: var(--accent); }
+.library-item-open { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; padding: 10px 4px 10px 10px; border-radius: inherit; color: var(--foreground); background: transparent; text-align: left; }
+.library-item-icon { --ui-tile-size: var(--ui-tile-xl); }
+.library-item.is-muted .library-item-icon { opacity: .75; filter: saturate(.5); }
+.library-item-copy { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.library-item-title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.library-item-title strong { overflow: hidden; font-size: var(--ui-text-body); font-weight: 600; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.library-item-desc { display: -webkit-box; overflow: hidden; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.5; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.library-item-meta { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+.library-item-meta > span + span::before { content: "·"; margin: 0 5px; }
+.library-item-actions { display: flex; flex: none; align-items: center; gap: 2px; }
+.library-item-action { min-width: 64px; border-radius: var(--ui-radius-pill) !important; font-weight: 600; }
+.library-item-more { color: var(--muted-foreground); }
+@media (hover: hover) {
+  .library-item-more { opacity: 0; transition: opacity var(--ui-duration-fast) ease; }
+  .library-item:hover .library-item-more, .library-item:focus-within .library-item-more, .library-item-more[aria-expanded="true"] { opacity: 1; }
+}
+.library-item.is-skeleton { gap: 12px; padding: 10px; pointer-events: none; }
+.library-item.is-skeleton i, .library-item.is-skeleton b, .library-item.is-skeleton span span { display: block; border-radius: var(--ui-radius-sm); background: var(--pressed); animation: ui-pulse 1.4s ease-in-out infinite; }
+.library-item.is-skeleton > i { flex: 0 0 var(--ui-tile-xl); height: var(--ui-tile-xl); border-radius: var(--ui-radius-md); }
+.library-item.is-skeleton > span { display: grid; flex: 1; gap: 6px; }
+.library-item.is-skeleton b { width: 45%; height: 12px; }
+.library-item.is-skeleton span span { width: 80%; height: 10px; }
+
+/* Narrow panels: search and section pills stack above the page; rows take the full width. */
+@container library (max-width: 640px) {
+  .library-shell { flex-direction: column; }
+  .library-nav { flex: none; gap: 10px; margin: 0; padding: 0 var(--panel-gutter) 12px; border-radius: 0; background: transparent; }
+  .library-nav-items { flex-direction: row; gap: 4px; overflow-x: auto; padding-right: 24px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); } /* design-allow: alpha-only mask gradient */
+  .library-nav-items button { flex: none; height: var(--ui-touch); padding: 0 12px; border-radius: var(--ui-radius-pill); }
+  /* The publish entry keeps its accessible name and becomes an icon at the end of the row. */
+  .library-nav-label { display: none; }
+  .library-items { grid-template-columns: minmax(0, 1fr); }
+  .library-page-head { margin-bottom: 12px; }
+  .library-item-more { width: var(--ui-touch); height: var(--ui-touch); }
+}
+@media (max-width: 680px) {
+  /* Narrow full-screen market uses compact top pills instead of a cramped vertical sidebar. */
+  .library-shell { flex-direction: column; }
+  .library-nav { flex: none; gap: 10px; margin: 0; padding: 0 var(--panel-gutter) 12px; border-radius: 0; background: transparent; }
+  .library-nav-items { flex-direction: row; gap: 4px; overflow-x: auto; overflow-y: hidden; padding-right: 24px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); } /* design-allow: alpha-only mask gradient */
+  .library-nav-items button { flex: none; height: var(--ui-touch); padding: 0 12px; border-radius: var(--ui-radius-pill); }
+  .library-nav-label { display: none; }
+  .library-page-head { margin-bottom: 12px; }
+  .library-item-more { width: var(--ui-touch); height: var(--ui-touch); }
+}
+@media (min-width: 600px) and (max-width: 680px) {
+  .library-items { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .library-item { transition: none; } }

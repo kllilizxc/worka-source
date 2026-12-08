@@ -1,0 +1,41 @@
+[Unit]
+Description=Worka independent connection relay
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/worka-connection/relay.env
+
+[Service]
+Type=simple
+User=worka-relay
+Group=worka-relay
+Environment=TUNWG_RUN_SERVER=true
+Environment=TUNWG_PATH=/var/lib/worka-connection
+EnvironmentFile=/etc/worka-connection/relay.env
+WorkingDirectory=/var/lib/worka-connection
+ExecStart=/opt/worka-connection/current/worka-relay --json --log_level=4
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+KillMode=control-group
+StateDirectory=worka-connection
+StateDirectoryMode=0700
+UMask=0077
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+LimitNOFILE=65536
+MemoryMax=512M
+SyslogIdentifier=worka-relay
+
+[Install]
+WantedBy=multi-user.target

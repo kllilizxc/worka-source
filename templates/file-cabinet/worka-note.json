@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "name": "文件柜",
+  "scenarios": "保存会话附件和人工添加的文件，集中浏览、预览和下载。",
+  "locales": {"en": {"name": "File cabinet", "summary": "Keep and browse copies of attachments."}},
+  "files": ["README.md", "SKILL.md", "package.json", "worka-note.json", "model.ts", "actions.ts", "view.tsx", "compact.tsx", "expanded.tsx", "preview.json"]
+}

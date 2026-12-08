@@ -1,0 +1,19 @@
+/* Shared by the host, native conversations and runtime note documents. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Parent selections must not tint entire iframes. Text and editing inside each
+   iframe remain selectable in its independent document. */
+:where(iframe, button, [role="button"], [role="toolbar"], [role="menu"], [role="menuitem"],
+  [role="menuitemcheckbox"], [role="menuitemradio"], [role="tablist"], [role="tab"]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Editing retains its native selection even inside control chrome. */
+:where(input, textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) {
+  -webkit-user-select: text;
+  user-select: text;
+}

@@ -1,0 +1,420 @@
+{
+  "payloads": [
+    {
+      "name": "chinese",
+      "payload": {
+        "instanceId": "11111111-1111-4111-8111-111111111111",
+        "deviceId": "22222222-2222-4222-8222-222222222222",
+        "noteId": "note-fixture",
+        "capability": "reminder.create.v1",
+        "scopeRevision": 3,
+        "params": {
+          "title": "带充电器",
+          "dueAt": "2026-10-04T12:00:00Z",
+          "timeZone": "Asia/Shanghai",
+          "listRef": "list-fixture"
+        }
+      },
+      "canonical": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"}}",
+      "hash": "cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d"
+    },
+    {
+      "name": "escaping",
+      "payload": {
+        "instanceId": "11111111-1111-4111-8111-111111111111",
+        "deviceId": "22222222-2222-4222-8222-222222222222",
+        "noteId": "note-fixture",
+        "capability": "reminder.create.v1",
+        "scopeRevision": 3,
+        "params": {
+          "title": "A/\"\\\b\t\n\f\r\u0000\u001f",
+          "dueAt": "2026-10-04T12:00:00Z",
+          "timeZone": "Asia/Shanghai",
+          "listRef": "list-fixture"
+        }
+      },
+      "canonical": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"A/\\\"\\\\\\b\\t\\n\\f\\r\\u0000\\u001f\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"}}",
+      "hash": "c6f3ef7540e8f8a95479c80b29c4c47d18f41a337aa03ae7a194badb67899d01"
+    },
+    {
+      "name": "unicode",
+      "payload": {
+        "instanceId": "11111111-1111-4111-8111-111111111111",
+        "deviceId": "22222222-2222-4222-8222-222222222222",
+        "noteId": "note-fixture",
+        "capability": "reminder.create.v1",
+        "scopeRevision": 3,
+        "params": {
+          "title": "👩🏽‍💻 é   ",
+          "dueAt": "2026-10-04T12:00:00Z",
+          "timeZone": "Asia/Shanghai",
+          "listRef": "list-fixture"
+        }
+      },
+      "canonical": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"👩🏽‍💻 é   \",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"}}",
+      "hash": "50b0e258e3c9114e5c24b8e0dc662a92e525f8cd68b0ea382402143b1ac94ec3"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "draft",
+      "event": "accept",
+      "to": "pending"
+    },
+    {
+      "from": "draft",
+      "event": "reject",
+      "to": "rejected"
+    },
+    {
+      "from": "draft",
+      "event": "cancel",
+      "to": "cancelled"
+    },
+    {
+      "from": "draft",
+      "event": "expire",
+      "to": "expired"
+    },
+    {
+      "from": "draft",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "draft",
+      "event": "saveSucceeded",
+      "to": null
+    },
+    {
+      "from": "draft",
+      "event": "definitelyNotSaved",
+      "to": null
+    },
+    {
+      "from": "draft",
+      "event": "uncertain",
+      "to": null
+    },
+    {
+      "from": "pending",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "pending",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "pending",
+      "event": "cancel",
+      "to": "cancelled"
+    },
+    {
+      "from": "pending",
+      "event": "expire",
+      "to": "expired"
+    },
+    {
+      "from": "pending",
+      "event": "start",
+      "to": "executing"
+    },
+    {
+      "from": "pending",
+      "event": "saveSucceeded",
+      "to": null
+    },
+    {
+      "from": "pending",
+      "event": "definitelyNotSaved",
+      "to": null
+    },
+    {
+      "from": "pending",
+      "event": "uncertain",
+      "to": null
+    },
+    {
+      "from": "executing",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "executing",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "executing",
+      "event": "cancel",
+      "to": null
+    },
+    {
+      "from": "executing",
+      "event": "expire",
+      "to": null
+    },
+    {
+      "from": "executing",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "executing",
+      "event": "saveSucceeded",
+      "to": "succeeded"
+    },
+    {
+      "from": "executing",
+      "event": "definitelyNotSaved",
+      "to": "failed"
+    },
+    {
+      "from": "executing",
+      "event": "uncertain",
+      "to": "unknown"
+    },
+    {
+      "from": "succeeded",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "succeeded",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "succeeded",
+      "event": "cancel",
+      "to": null
+    },
+    {
+      "from": "succeeded",
+      "event": "expire",
+      "to": null
+    },
+    {
+      "from": "succeeded",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "succeeded",
+      "event": "saveSucceeded",
+      "to": "succeeded"
+    },
+    {
+      "from": "succeeded",
+      "event": "definitelyNotSaved",
+      "to": null
+    },
+    {
+      "from": "succeeded",
+      "event": "uncertain",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "cancel",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "expire",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "saveSucceeded",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "definitelyNotSaved",
+      "to": null
+    },
+    {
+      "from": "rejected",
+      "event": "uncertain",
+      "to": null
+    },
+    {
+      "from": "failed",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "failed",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "failed",
+      "event": "cancel",
+      "to": null
+    },
+    {
+      "from": "failed",
+      "event": "expire",
+      "to": null
+    },
+    {
+      "from": "failed",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "failed",
+      "event": "saveSucceeded",
+      "to": null
+    },
+    {
+      "from": "failed",
+      "event": "definitelyNotSaved",
+      "to": "failed"
+    },
+    {
+      "from": "failed",
+      "event": "uncertain",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "cancel",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "expire",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "saveSucceeded",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "definitelyNotSaved",
+      "to": null
+    },
+    {
+      "from": "cancelled",
+      "event": "uncertain",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "cancel",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "expire",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "saveSucceeded",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "definitelyNotSaved",
+      "to": null
+    },
+    {
+      "from": "expired",
+      "event": "uncertain",
+      "to": null
+    },
+    {
+      "from": "unknown",
+      "event": "accept",
+      "to": null
+    },
+    {
+      "from": "unknown",
+      "event": "reject",
+      "to": null
+    },
+    {
+      "from": "unknown",
+      "event": "cancel",
+      "to": null
+    },
+    {
+      "from": "unknown",
+      "event": "expire",
+      "to": null
+    },
+    {
+      "from": "unknown",
+      "event": "start",
+      "to": null
+    },
+    {
+      "from": "unknown",
+      "event": "saveSucceeded",
+      "to": "succeeded"
+    },
+    {
+      "from": "unknown",
+      "event": "definitelyNotSaved",
+      "to": "failed"
+    },
+    {
+      "from": "unknown",
+      "event": "uncertain",
+      "to": "unknown"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+/* Annotations: capture layer, markers on the canvas, and the floating composer. */
+.comment-capture-layer { position: fixed; inset: 0; z-index: var(--z-annotation); cursor: crosshair; touch-action: none; outline: none; }
+.comment-capture-hint { position: absolute; left: 50%; top: max(72px, env(safe-area-inset-top)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: var(--ui-radius-pill); color: var(--muted-foreground); font-size: var(--ui-text-small); white-space: nowrap; }
+.comment-banner { position: absolute; left: 50%; top: max(70px, env(safe-area-inset-top)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: min(480px, calc(100vw - 32px)); padding: 6px 6px 6px 14px; border-radius: var(--ui-radius-md); color: var(--foreground); font-size: var(--ui-text-small); cursor: default; animation: comment-banner-in .35s cubic-bezier(.32,.72,0,1) backwards; }
+.comment-banner > svg { flex: none; color: var(--primary); }
+.comment-banner > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comment-banner-done { flex: none; height: 30px; padding: 0 12px; border: 0; border-radius: var(--ui-radius-sm); color: var(--primary-foreground); background: var(--primary); font-size: var(--ui-text-small); font-weight: 600; white-space: nowrap; cursor: pointer; }
+@keyframes comment-banner-in { from { opacity: 0; transform: translate(-50%, -10px); } }
+.comment-capture-cancel { padding: 2px 10px; border: 0; border-radius: var(--ui-radius-pill); color: var(--foreground); background: var(--hover); font-size: var(--ui-text-small); cursor: pointer; }
+.comment-capture-cancel:hover { background: var(--pressed); }
+/* Selection outlines are the selection itself. */
+.comment-keyboard-point { position: absolute; width: 6px; height: 6px; border: 1px solid var(--primary); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.comment-selection { position: fixed; border: 1.5px dashed var(--primary); border-radius: var(--ui-radius-sm); background: color-mix(in srgb, var(--primary) 7%, transparent); pointer-events: none; }
+/* Snapped to a thing: the dashed marquee settles onto it as a solid frame with a soft halo. */
+.comment-selection.is-snapped, .comment-selection-held { border-style: solid; background: color-mix(in srgb, var(--primary) 10%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent); /* design-allow: selection halo */ }
+.comment-selection.is-snapped { transition: left .22s cubic-bezier(.32,.72,0,1), top .22s cubic-bezier(.32,.72,0,1), width .22s cubic-bezier(.32,.72,0,1), height .22s cubic-bezier(.32,.72,0,1); }
+.comment-selection-held { z-index: var(--z-annotation); }
+
+.comment-marker-layer { position: fixed; inset: 0; overflow: hidden; z-index: var(--z-comment-marker); pointer-events: none; }
+.comment-marker-layer.is-expanded { z-index: var(--z-comment-marker-expanded); }
+.comment-marker { --comment-marker-hit: var(--ui-control-sm); position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 0; border: 0; border-radius: var(--ui-radius-pill); color: var(--primary); background: var(--ui-material-float); -webkit-backdrop-filter: var(--ui-material-blur); backdrop-filter: var(--ui-material-blur); box-shadow: var(--shadow-md); pointer-events: auto; cursor: pointer; transition: background-color var(--ui-duration-fast) ease, color var(--ui-duration-fast) ease; }
+.comment-marker:has(.comment-marker-count) { width: auto; min-width: 28px; padding: 0 6px; }
+/* Keep the compact visual and a separate, invisible pointer target. */
+.comment-marker::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--comment-marker-hit)); height: var(--comment-marker-hit); transform: translate(-50%, -50%); }
+.comment-marker:hover { background: var(--accent); }
+.comment-marker.is-replied { color: var(--success); }
+.comment-marker:focus-visible { outline-offset: 3px; }
+/* Local delivery state: a dashed ring and translucency, distinct from server pending. */
+.comment-marker.is-local { opacity: .8; }
+.comment-marker.is-draft { opacity: .55; }
+.comment-marker.is-local::after, .comment-marker.is-draft::after { content: ""; position: absolute; inset: 0; border: 1px dashed var(--primary); border-radius: var(--ui-radius-pill); pointer-events: none; }
+.comment-marker.is-draft::after { border-color: var(--muted-foreground); }
+.comment-marker-count { font-size: var(--ui-text-caption); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+@supports not (backdrop-filter: blur(1px)) { .comment-marker { background: var(--background); } }
+@media (prefers-reduced-motion: reduce) { .comment-marker { transition: none; } }
+
+/* Floating composer and cluster picker share the floating material (primitives.css). */
+.comment-floating-layer { position: fixed; inset: 0; z-index: var(--z-annotation); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); pointer-events: none; }
+.comment-popover { box-sizing: border-box; position: fixed; width: min(320px, calc(100vw - 24px)); max-height: calc(var(--worka-viewport-height, 100dvh) - 24px - env(safe-area-inset-top, 0px)); min-height: 0; display: flex; flex-direction: column; padding: 14px; border: 0; border-radius: var(--ui-radius-lg); outline: none; color: var(--foreground); font-size: var(--ui-text-body); line-height: 1.6; pointer-events: auto; }
+/* A cross-origin preview can stay white in dark mode; retain text contrast over it. */
+html[data-theme="dark"] .comment-marker { background: color-mix(in srgb, var(--background) 84%, transparent); }
+html[data-theme="dark"] .comment-popover.is-preview { background: color-mix(in srgb, var(--background) 88%, transparent); }
+.comment-popover header { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--ui-control-sm); margin-bottom: 8px; }
+.comment-popover header strong { overflow: hidden; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.comment-popover header :is(button, .button) { flex: none; width: var(--ui-control-sm); min-width: var(--ui-control-sm); height: var(--ui-control-sm); }
+.comment-popover textarea { width: 100%; min-width: 0; min-height: 32px; max-height: 144px; box-sizing: border-box; padding: 5px 0; overflow-y: auto; border: 0; border-radius: 0; outline: none; resize: none; color: var(--foreground); background: transparent; box-shadow: none; font: inherit; line-height: 1.65; }
+.comment-popover textarea::placeholder { color: var(--muted-foreground); }
+/* The editor uses its caret; focus must not draw a second outline around the whole panel. */
+.comment-popover:has(textarea:focus-visible) { outline: none; }
+.comment-composer { gap: 6px; align-items: stretch; padding: 12px; overflow-y: auto; overscroll-behavior: contain; }
+.comment-pin { overflow-y: auto; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.comment-pin p, .comment-pin blockquote { margin: 0 0 8px; white-space: pre-wrap; }
+.comment-pin blockquote { padding-left: 8px; border-left: 2px solid var(--primary); color: var(--muted-foreground); }
+.comment-composer header { margin: 0; min-height: var(--ui-control); }
+.comment-composer header :is(button, .button) { width: var(--ui-control); min-width: var(--ui-control); height: var(--ui-control); }
+.comment-reference-excerpt { max-height: 54px; margin: 0; padding: 0 0 0 8px; overflow: auto; border-left: 2px solid var(--primary); color: var(--muted-foreground); font-size: var(--ui-text-caption); overflow-wrap: anywhere; }
+.comment-composer > p[role="status"] { margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+.comment-send-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.comment-review-bar { position: fixed; z-index: var(--z-annotation); left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 6px; width: max-content; max-width: calc(100vw - 24px); min-height: var(--ui-touch); padding: 6px 6px 6px 14px; border-radius: var(--ui-radius-pill); color: var(--foreground); font-size: var(--ui-text-small); }
+.comment-review-bar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comment-review-bar :is(button, .button) { position: relative; flex: none; }
+.comment-review-bar :is(button, .button)::after { content: ""; position: absolute; inset: -6px 0; }
+.comment-attach, .comment-send { flex-shrink: 0; width: var(--ui-control-sm); min-width: var(--ui-control-sm); height: var(--ui-control-sm); min-height: var(--ui-control-sm); padding: 0; border-radius: 50%; }
+.comment-attach { color: var(--foreground); background: transparent; }
+.comment-upload-input { display: none; }
+.comment-attachment { position: relative; display: inline-flex; width: fit-content; }
+.comment-attachment img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--ui-radius-sm); }
+.comment-attachment button { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 18px; height: 18px; min-width: 18px; padding: 0; border: 0; border-radius: 50%; color: var(--background); background: var(--foreground); cursor: pointer; }
+.comment-error { margin: 4px 0; color: var(--destructive); font-size: var(--ui-text-small); }
+.comment-error .button { height: 24px; padding: 0 6px; color: var(--primary); font-size: var(--ui-text-small); }
+.comment-error span { display: block; }
+.comment-cluster > button { display: flex; flex-direction: column; width: 100%; padding: 10px 8px; border: 0; border-radius: var(--ui-radius-md); color: inherit; background: transparent; text-align: left; overflow-wrap: anywhere; transition: background-color var(--ui-duration-fast) ease; }
+.comment-cluster > button:hover { background: var(--hover); }
+.comment-cluster small { margin-top: 2px; color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+
+@media (max-width: 768px), (pointer: coarse) {
+  .comment-marker { --comment-marker-hit: var(--ui-touch); }
+}
+@media (max-width: 768px) {
+  :is(.comment-review-bar, .comment-banner, .comment-capture-hint) { top: calc(var(--worka-shell-controls-top) + var(--ui-touch) + 8px + env(safe-area-inset-top, 0px)); max-width: calc(100vw - 2 * var(--ui-gutter-compact)); min-height: var(--ui-touch); }
+  .comment-banner-done, .comment-capture-hint button { position: relative; }
+  .comment-banner-done::after, .comment-capture-hint button::after { content: ""; position: absolute; inset: -7px 0; }
+  .comment-composer header :is(button, .button), .comment-composer .comment-attach, .comment-composer .comment-send { width: var(--ui-touch); min-width: var(--ui-touch); height: var(--ui-touch); min-height: var(--ui-touch); }
+}
+@media (max-width: 480px) {
+  :root:has(.note-detail-modal.is-fullscreen[open]) :is(.comment-review-bar, .comment-banner, .comment-capture-hint) { top: max(var(--ui-note-inset), env(safe-area-inset-top, 0px)); }
+}
+
+/* Root children and body portals must share the global layer scale. */
+#root { background: var(--background); }
+/* Browser element capture excludes these sibling portals. Native capture suppresses their paint only. */
+html[data-worka-comment-capture] .comment-capture-layer,
+html[data-worka-comment-capture] .comment-marker-layer,
+html[data-worka-comment-capture] .comment-selection-held { visibility: hidden !important; }
+
+/* The composer grows out of the middle of what was selected. */
+@keyframes comment-composer-in { from { opacity: 0; transform: scale(.92); } }
+.comment-composer { animation: comment-composer-in .38s cubic-bezier(.32,.72,0,1) backwards; }
+@media (prefers-reduced-motion: reduce) { .comment-composer, .comment-banner { animation: none; } .comment-selection.is-snapped { transition: none; } }
+.comment-target { min-width: 0; margin-bottom: 6px; overflow: hidden; color: var(--muted-foreground); font-size: var(--ui-text-small); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }

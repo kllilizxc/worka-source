@@ -1,0 +1,5 @@
+.mobile-gesture-hint { display: none; position: absolute; bottom: calc(max(var(--native-composer-seat-height, var(--ui-touch)), var(--native-overlay-height, 0px)) + var(--ui-gutter)); left: 50%; z-index: 4; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2 * var(--ui-gutter-compact)); pointer-events: none; }
+.mobile-gesture-hint .workbench-toast { box-sizing: border-box; min-height: var(--ui-touch); padding-block: 0; padding-right: 0; }
+.mobile-gesture-hint .workbench-toast-close { flex: none; width: var(--ui-touch); min-width: var(--ui-touch); height: var(--ui-touch); padding: 0; pointer-events: auto; }
+.mobile-gesture-hint .workbench-toast-close::after { inset: 0; }
+@media (max-width: 768px) { .mobile-gesture-hint { display: block; } }

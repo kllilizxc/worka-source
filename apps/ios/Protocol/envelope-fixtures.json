@@ -1,0 +1,157 @@
+{
+  "now": "2026-10-03T10:01:00Z",
+  "scope": {
+    "instanceId": "11111111-1111-4111-8111-111111111111",
+    "deviceId": "22222222-2222-4222-8222-222222222222",
+    "noteId": "note-fixture",
+    "revision": 3,
+    "listRef": "list-fixture"
+  },
+  "cases": [
+    {
+      "name": "valid",
+      "valid": true,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "unknown-root",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\",\"approved\":true}"
+    },
+    {
+      "name": "unknown-params",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\",\"notes\":\"private\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "missing-auth",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "null-auth",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":null,\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "wrong-device",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"44444444-4444-4444-8444-444444444444\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"7a4c8bc22d282a85e14a3119abb3855160ed93a3736822167075fd164e602308\"}"
+    },
+    {
+      "name": "wrong-revision",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":4,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"14a88ae39030b6154a41dd3d5194c7ca2e06848b64eb8fccf74b38eea9806e51\"}"
+    },
+    {
+      "name": "boolean-revision",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":true,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "bad-hash",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"0000000000000000000000000000000000000000000000000000000000000000\"}"
+    },
+    {
+      "name": "expired",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:01:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "ttl-too-long",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:31:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "future-created",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:02:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"cb66e2975a12b777f8582afdbccdc4d7a0fe9ecafd24029c75781856bac1937d\"}"
+    },
+    {
+      "name": "invalid-day",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-02-30T10:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"2761b6e681512e0b4beebe59359f57e7e616b762648a7518c80c4bc92ec2db30\"}"
+    },
+    {
+      "name": "offset-date",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-03T11:00:00+00:00\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"b16603fd50bbd88c24d060a6769901510d2b416e01b3bdac010eee2b4b96205d\"}"
+    },
+    {
+      "name": "unknown-zone",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Mars/Olympus\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"fe148b3ec64a7c9c3679362862c0a61e55a2aafdac7428cccc4419e4140ae9d3\"}"
+    },
+    {
+      "name": "control-title",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"bad\\nline\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"10a306fd3a3f68068051f249fd180af504b9987ade0350dd7de7666c3c8fe57f\"}"
+    },
+    {
+      "name": "empty-title",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"   \",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"1d0dda05edd9b249d67b29dcd67aaa513a0109b6c4db7884eca22c8db0d3331e\"}"
+    },
+    {
+      "name": "200-scalars",
+      "valid": true,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"5ce83b4c1f55230dd78a5060829ccbddc5551f46ebb50b72794f46aa3d15bf63\"}"
+    },
+    {
+      "name": "201-scalars",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"e53db9d40423f34068546e497150878a243a78b38a504e5831d2b9024c651702\"}"
+    },
+    {
+      "name": "fractional-revision",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3.5,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"50913b519d10dc7f34c65aaaaad43b6832212d7354792754bebec072399d1ca1\"}"
+    },
+    {
+      "name": "wrong-list",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Asia/Shanghai\",\"listRef\":\"other\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"07fbd4a5a439e1257bf5f5369bf67e13bb9ce8930029d676d502982ad05f3642\"}"
+    },
+    {
+      "name": "alias-CET",
+      "valid": true,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"CET\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"29abeca96bb06ace01d1588747dc29bd9ad9bf922f37d170295134fef044ad99\"}"
+    },
+    {
+      "name": "alias-US/Pacific",
+      "valid": true,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"US/Pacific\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"ad7a67bc06e483d0f80c394504dfaa423fd14ba477eb85136c9edf61b6cf10da\"}"
+    },
+    {
+      "name": "alias-GMT",
+      "valid": true,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"GMT\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"65fe425345b48e01e64bf6accbe27f22c6c3a2cdfa70f771bfb2a543f6bbf761\"}"
+    },
+    {
+      "name": "alias-UTC",
+      "valid": true,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"UTC\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"71f47fe42422617e169e4de21b446b7f067b9d685988428d2d549c6db9572c06\"}"
+    },
+    {
+      "name": "reject-zone-asia/shanghai",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"asia/shanghai\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"43921bdc6ea537a5c77432e61d933261dff71855099a93953ddf92bb03bb2a24\"}"
+    },
+    {
+      "name": "reject-zone-+01:00",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"+01:00\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"5b1f9ba1d0f5ed24f0805789a5aff6bfb7c3a5222a9de16c030a6685c9e14e51\"}"
+    },
+    {
+      "name": "reject-zone-CST",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"CST\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"93cf0694c2a1869430614ec4353ad7edc0a2c54abe1758f6330c4eccc550840c\"}"
+    },
+    {
+      "name": "reject-zone-Mars/Olympus",
+      "valid": false,
+      "json": "{\"instanceId\":\"11111111-1111-4111-8111-111111111111\",\"deviceId\":\"22222222-2222-4222-8222-222222222222\",\"noteId\":\"note-fixture\",\"capability\":\"reminder.create.v1\",\"scopeRevision\":3,\"params\":{\"title\":\"带充电器\",\"dueAt\":\"2026-10-04T12:00:00Z\",\"timeZone\":\"Mars/Olympus\",\"listRef\":\"list-fixture\"},\"protocolVersion\":1,\"requestId\":\"33333333-3333-4333-8333-333333333333\",\"createdAt\":\"2026-10-03T10:00:00Z\",\"expiresAt\":\"2026-10-03T10:30:00Z\",\"authorizationRef\":\"server-auth\",\"payloadHash\":\"fe148b3ec64a7c9c3679362862c0a61e55a2aafdac7428cccc4419e4140ae9d3\"}"
+    }
+  ]
+}

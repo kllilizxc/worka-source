@@ -1,0 +1,11 @@
+export const AUTHORING_TOOLS: readonly string[];
+export const AUTHORING_EXAMPLES: readonly string[];
+export const AUTHORING_DOCS: readonly string[];
+export const NOTE_TEMPLATES: readonly string[];
+export const RELEASE_FILES: readonly string[];
+export const ROOT_RELEASE_FILES: readonly string[];
+export function isReleasePath(path: string): boolean;
+export function productionManifest(manifest: Record<string, any>): Record<string, any>;
+export function stageReleasePayload(root: string, stage: string): Promise<string>;
+export function normalizeReleasePermissions(path: string): Promise<void>;
+export function verifyBundledWechatRuntime(runtimeDirectory: string): Promise<{ archive: string; release: { version: string; platform: string; arch: string; sha256: string; archive: string } }>;

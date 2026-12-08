@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "name": "@deepseek-ai/dsh-file-reference-local",
+    "version": "0.2.0-rc.2",
+    "license": "MIT"
+  },
+  "source": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+    "directory": "packages/context/file-reference-local",
+    "retrieval": "Pinned official TypeScript inputs verified against Git blob SHA-1 and byte length; root MIT license matches the source pin preserved with dsh-session-controller.",
+    "files": {
+      "src/index.ts": {
+        "upstreamPath": "packages/context/file-reference-local/src/index.ts",
+        "gitBlobSha1": "0eca490ef8554fbe586237376836716d4f649e2a",
+        "bytes": 5523
+      },
+      "src/search.ts": {
+        "upstreamPath": "packages/context/file-reference-local/src/search.ts",
+        "gitBlobSha1": "ad4571cc97b8547c55b12ddd65e79022b9e4e52c",
+        "bytes": 15361
+      },
+      "LICENSE": {
+        "upstreamPath": "LICENSE",
+        "gitBlobSha1": "c1f7a78e89e4e4dc7b86664c3b3c76eb5eee1785",
+        "bytes": 1065
+      }
+    }
+  },
+  "distribution": {
+    "packageVersion": "0.2.1-rc.5",
+    "registryMetadataUrl": "https://registry.npmjs.org/@deepseek-ai%2fdsh-file-reference-local/0.2.1-rc.5",
+    "tarballUrl": "https://registry.npmjs.org/@deepseek-ai/dsh-file-reference-local/-/dsh-file-reference-local-0.2.1-rc.5.tgz",
+    "integrity": "sha512-aWx+W076S2PpDT0iYRPsEvNQwaEkyN5zxrn5cIHUIbbNYX3eAoc3CMb0w8wG0ZI2kDPuejBxk9hvL4x6/qA0Vw==",
+    "shasum": "2015298ab142581072065a3d213352aaf7eedccb",
+    "sha256": "3b6edd292a8cd758d7b21fe0edf5ac7caca00fa98549be3ef82f2ec683c84886",
+    "bytes": 18120,
+    "files": {
+      "LICENSE": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be",
+      "lib/index.js": "99988e1858e227391386ec8579a2991e8be0104a9c9ea6b0b2baeb13cb3b89e6",
+      "lib/types/index.js": "863014162382b211f9f3e0bdca52f302c9274d7eafa89ef2c23f0e3f0ae0c77b",
+      "lib/types/search.js": "f23f424d9993b447f2d776f1e0d73aa0d9c1dac1592c6b4f1ca2fdae78a4bf35",
+      "locale/en.json": "8c01f68ff67a5632f702f339f5f2db4109776cc9fec81446cec0eb675b1a12a7",
+      "package.json": "a383c8e7a0a6d2ebaabaddfa0ab0c8ac2f70c52057e68985890582fef40804ba",
+      "locale/zh.json": "1ed2f2e3ad7771564adfc5e20d852b023f1db783b2917d769bf3be64a5fee841",
+      "README.md": "a8bfdd8dbdc1fbb7bba08e52ac02162c85c06025db2a9bb857ab285c98e2b29b",
+      "README.zh.md": "bd45898cc6cb99775c18a4ed299537ef7d985ea9c7888525d8a7738324308770",
+      "lib/types/index.d.ts": "23aaf75db352f78b9eb6dccf4f0c17782d3f910b1d22315202ccdd3de9eb24b0",
+      "lib/types/search.d.ts": "1282ccbc48c2de7e237a54846e9a3d5adca83a318170e1550e1b507614aaf3b0",
+      "README.i18n.yaml": "a1e04919bffdf1a6a3d0d042e7fe7dde1f08e36f61376dc419de882431bd08b3"
+    },
+    "inventorySha256": "4945022c4a76b18190733bf5b7c0257c50f0e4a0eb88ff210d49703b02295d1f",
+    "verification": "Official npm tarball verified against registry SHA-512 and SHA-1; every unpacked regular-file SHA-256 and the complete inventory fingerprint matched the installed package. Source provenance is recorded separately; publisher provenance attestation and publishing build reproduction were not performed.",
+    "libIndexSha256": "99988e1858e227391386ec8579a2991e8be0104a9c9ea6b0b2baeb13cb3b89e6",
+    "manifestPath": "upstream/npm-package.json",
+    "manifestSha256": "a383c8e7a0a6d2ebaabaddfa0ab0c8ac2f70c52057e68985890582fef40804ba"
+  },
+  "verificationLimits": [
+    "The installed package byte inventory is checked before maintained-provider builds.",
+    "Publisher provenance attestation was not verified and the publishing build was not reproduced.",
+    "Upstream tests and unrelated monorepo files were not imported."
+  ],
+  "verifiedOn": "2026-11-05",
+  "compatibilityNote": "Maintained source remains based on the separately recorded 0.2.0-rc.2 commit; the distribution inventory verifies the official 0.2.1-rc.5 dependency, not a source rebase. The official 0.2.1-rc.2 and 0.2.1-rc.5 distributions differ only in package.json."
+}

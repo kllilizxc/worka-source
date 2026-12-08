@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [],
+  "files": [
+    "src/core/mutation-receipt-retention.ts",
+    "src/core/managed-backups.ts",
+    "src/core/storage-maintenance.ts",
+    "src/core/record-worker-runtime.ts",
+    "src/core/note-documents.ts",
+    "src/core/store.ts",
+    "scripts/storage-maintenance.ts",
+    "tests/core/storage-retention.test.ts",
+    "src/web/css.d.ts"
+  ]
+}

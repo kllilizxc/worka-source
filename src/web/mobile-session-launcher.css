@@ -1,0 +1,38 @@
+.mobile-session-launcher { display: none; }
+/* The retained native surface owns these actions while its composer is visible. */
+.workbench-app:has(.native-conversation-popover:not([hidden])) > .mobile-session-launcher { display: none; }
+@media (max-width: 768px) {
+  .mobile-session-launcher { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: var(--z-panel); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  /* A faint veil says the menu is modal; a tap anywhere on it closes. */
+  .mobile-session-dismiss { position: fixed; inset: 0; background: var(--ui-scrim); animation: ui-fade var(--ui-duration) ease-out; }
+  /* The one floating action on a phone: the primary fill. */
+  .mobile-session-toggle { position: relative; width: 54px; height: 54px; border-radius: 50%; color: var(--primary-foreground); background: var(--primary); box-shadow: var(--shadow-popover); transition: transform var(--ui-duration-fast) var(--ui-ease-out); }
+  .mobile-session-toggle:active { transform: scale(.94); }
+  .mobile-session-icon { transition: transform var(--ui-duration) var(--ui-ease-out); }
+  .mobile-session-toggle[aria-expanded="true"] .mobile-session-icon { transform: rotate(45deg); }
+  .mobile-session-actions { position: relative; transform-origin: bottom right; animation: ui-rise var(--ui-duration) var(--ui-ease-out); width: min(332px, calc(100vw - 32px - env(safe-area-inset-right, 0px))); }
+  .mobile-session-list { display: flex; flex-direction: column; gap: 8px; width: 100%; min-height: 0; max-height: min(240px, calc(100dvh - 112px - env(safe-area-inset-bottom, 0px))); padding: 4px; overscroll-behavior: contain; }
+  /* Each action is a floating pill on the shared material. */
+  .mobile-session-list .session-row {
+    flex: none;
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 18px;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-material-float);
+    -webkit-backdrop-filter: var(--ui-material-blur);
+    backdrop-filter: var(--ui-material-blur);
+    box-shadow: var(--shadow-card);
+    text-align: left;
+  }
+  .mobile-session-list .session-row:hover { background: var(--background); }
+  .mobile-session-list .session-row-compact-title { min-width: 0; overflow: hidden; color: var(--foreground); font-size: var(--ui-text-lead); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-session-list .mobile-session-annotate { gap: 10px; }
+  .mobile-session-list .mobile-session-annotate svg { flex-shrink: 0; color: var(--primary); }
+  .mobile-session-list .mobile-session-create .session-row-compact-title { color: var(--primary); }
+}
+@media (prefers-reduced-motion: reduce) { .mobile-session-dismiss, .mobile-session-actions { animation: none !important; } .mobile-session-icon, .mobile-session-toggle { transition: none; } }

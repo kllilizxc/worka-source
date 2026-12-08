@@ -1,0 +1,177 @@
+/* Canvas desktop: the canvas is the only visible desktop surface. Its children
+   are real DOM, laid out at their true positions so native input reaches them,
+   and drawn only through the presenter. The browser lays out each direct child
+   on its own at the canvas origin and forces it static: size and transform
+   place a child, `position` and `inset` do not. */
+.desktop-canvas { position: fixed; inset: 0; z-index: var(--z-canvas); display: block; width: 100%; height: max(100%, 100dvh); touch-action: none; outline: none; background: var(--card); }
+/* A canvas selected at a wide viewport remains mounted after a resize. The
+   narrow note viewport is positioned later in the page and would cover it. */
+@media (max-width: 768px) { .desktop-canvas { z-index: calc(var(--z-canvas) + 1); } }
+/* At rest a card sits where it is drawn: its body starts the presenter's
+   drag or tap, its own controls work natively. The compact note itself is a
+   picture; a tap reaches its controls through the presenter. */
+.desktop-canvas .note-frontend-compact > .note-card { pointer-events: auto; }
+.desktop-canvas > .note-frontend-host[data-mode="compact"] .note-frontend-content { margin: var(--card-margin); pointer-events: none; }
+/* A compact card's picture reaches past the card: its hover controls, link
+   handle and shadow. The margin is transparent and takes no input; canvas
+   layout ignores margins, so `translate` sets the card back in place. */
+.desktop-canvas > .note-frontend-host[data-mode="compact"] { --card-margin: 32px; box-sizing: content-box; padding: var(--card-margin); translate: calc(-1 * var(--card-margin)) calc(-1 * var(--card-margin)); transform-origin: var(--card-margin) var(--card-margin); pointer-events: none; }
+/* An open note's panel shadow is the presenter's; the page's own would leak, cut off, into the picture. */
+.desktop-canvas > .note-frontend-host[data-mode="expanded"] .note-frontend-content { box-shadow: none; }
+/* The compact card is hidden while its note is open. Its hover transitions
+   would otherwise repaint the expanded picture even though they cannot be seen. */
+.desktop-canvas > .note-frontend-host[data-mode="expanded"] .note-frontend-compact * { animation: none !important; transition: none !important; }
+/* The presenter already fades the arriving expanded picture into the note. */
+.desktop-canvas > .note-frontend-host[data-mode="expanded"] .note-frontend-content iframe { transition: none !important; }
+/* Experimental liquid glass (`?glass=liquid`): the presenter draws these controls' glass, light and shadow; their own fill only tints it. */
+.desktop-canvas[data-glass="liquid"] :is(.desktop-trigger, .shell-view-shortcuts, .profile-trigger, .camera-controls, .native-conversation-composer-face) { background: color-mix(in srgb, var(--background) 18%, transparent); box-shadow: none; }
+.desktop-canvas[data-glass="liquid"] :is(.native-conversation-composer-plate, .native-conversation-composer-plate::before) { box-shadow: none; }
+/* Full-viewport layers (the page's controls, a note's dialog, the conversation): their fixed parts stay inside this box, so its picture contains them. */
+.desktop-canvas > .desktop-overlay-surface { width: 100vw; height: 100vh; contain: layout paint; pointer-events: none; }
+/* The layer itself lets the desktop through; what it holds takes input as it
+   would in the page. Without specificity, so a part's own rule still wins. */
+:where(.desktop-canvas > .desktop-overlay-surface) > * { pointer-events: auto; }
+/* A picture sees only its own element, so a backdrop filter there blurs nothing but
+   still paints its edges. The presenter draws the blurred layers beneath instead. */
+.desktop-canvas > .desktop-overlay-surface * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* The flying identity supplies the motion while the loading view stays live.
+   Pausing these decorative loops avoids recapturing the whole chat on every
+   frame; removing data-arriving resumes the same animations at their pose. */
+.desktop-canvas .native-conversation-popover[data-arriving] .native-conversation-skeleton .skeleton--pulse,
+.desktop-canvas .native-conversation-popover[data-arriving] .native-conversation-loading-action .spinner { animation-play-state: paused; }
+.desktop-canvas .native-conversation-popover[data-arriving] :is(.native-conversation-skeleton, .native-conversation-loading-label, .native-conversation-loading-hint, .native-conversation-loading-action) { transition: none; }
+/* Selection is visible immediately while the flying identity supplies motion;
+   normal bubble transitions resume when the flight ends. */
+.desktop-canvas:is([data-chat-transition], :has(.native-conversation-popover[data-arriving])) :is(.conversation-bubble-copy, .conversation-bubble-copy-aperture, .conversation-bubble-copy-inner, .conversation-bubble-symbol, .conversation-signal, .conversation-bubble-paper),
+.desktop-canvas:is([data-chat-transition], :has(.native-conversation-popover[data-arriving])) .conversation-bubble-open::after { transition: none !important; }
+/* Focus still changes the shadow immediately. Canvas already presents the
+   panel reveal and should not recapture its full picture for a shadow fade. */
+.desktop-canvas .native-conversation-composer-plate::before,
+.desktop-canvas .native-conversation-composer-plate::after { transition: none; }
+/* The presenter draws the scrim with the motion. */
+.desktop-detail-surface .note-detail-backdrop { display: none; }
+/* Card anchors in world coordinates, under the saved camera. */
+.desktop-world { position: fixed; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; visibility: hidden; pointer-events: none; }
+/* Ranges, conversations and connection labels: world surfaces placed by the presenter at rest. */
+.desktop-canvas > .desktop-world-surface { width: max-content; transform-origin: 0 0; }
+/* Bubble pictures include their focus and selection rings, hover shadow and remove control. */
+.desktop-canvas > .desktop-world-surface[data-role="bubble"] { --bubble-margin: var(--ui-gutter-page); box-sizing: content-box; padding: var(--bubble-margin); translate: calc(-1 * var(--bubble-margin)) calc(-1 * var(--bubble-margin)); transform-origin: var(--bubble-margin) var(--bubble-margin); pointer-events: none; }
+.desktop-picture-world .desktop-world-surface[data-role="bubble"] { pointer-events: none; }
+.desktop-world-surface > :is(.group-frame, .draw-preview) { left: 0 !important; top: 0 !important; }
+.desktop-world-surface .conversation-bubble { position: relative; left: 0 !important; top: 0 !important; transform: none; }
+.desktop-connection-marker { display: block; overflow: visible; }
+/* An opening note's icon and name, drawn on its panel: laid out at its own size, never hit. Paper ink where the card is dark against ink. */
+.desktop-canvas > .desktop-identity-surface { width: max-content; max-width: min(560px, 80vw); pointer-events: none; }
+.desktop-canvas > .desktop-identity-surface[data-ink="paper"] { color: var(--background); }
+
+/* Picture mode has separate hit, live detail, and paint planes. Compact anchors
+   stay in the camera world; only their renderer-owned frontends are parked. */
+.desktop-picture-input, .desktop-picture-frontends, .desktop-picture-world { position: fixed; inset: 0; }
+.desktop-picture-input { z-index: calc(var(--z-canvas) + 1); touch-action: none; }
+.desktop-picture-frontends { z-index: var(--z-note-frontend); pointer-events: none; overflow: hidden; }
+.desktop-picture-frontends .note-frontend-host[data-mode="compact"] { transform: translateX(calc(-100vw - 100%)) !important; pointer-events: none !important; }
+.desktop-world *,
+.desktop-picture-frontends .note-frontend-compact :is(.widget-toolbar, .widget-attention),
+body:has(.note-detail-layer:not([hidden])) > .desktop-picture-world * { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* The expanded page keeps its fixed 1:1 layout size while a 4-corner pure-translate3d rounded aperture reveals it. */
+.note-picture-aperture { display: contents; }
+.note-picture-shadow { display: none; }
+.desktop-picture-frontends .note-frontend-host[data-mode="expanded"] .note-frontend-content { background-color: var(--note-surface-bg, var(--background)); border-radius: var(--ui-radius-xl); isolation: isolate; backface-visibility: hidden; }
+.desktop-picture-frontends .note-frontend-host[data-mode="expanded"]:not([data-picture-visible]) .note-frontend-content { opacity: 0 !important; pointer-events: none; }
+.desktop-picture-frontends .note-frontend-host[data-mode="expanded"] .runtime-note-snapshot { display: none; }
+.desktop-picture-frontends .note-frontend-host[data-mode="expanded"] iframe { transition: none !important; }
+/* Even a late expanded commit must find a live input surface underneath the paper. */
+.desktop-picture-frontends .note-frontend-host[data-mode="expanded"][data-measured-mode="expanded"] .note-frontend-content iframe { opacity: 1; }
+/* At rest ::before holds the settled window shadow; during flight .note-picture-shadow carries it with GPU transform/opacity. */
+.desktop-picture-frontends .note-frontend-host[data-picture-visible] .note-frontend-content { box-shadow: none; }
+.desktop-picture-frontends .note-frontend-host[data-picture-visible]::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: var(--ui-radius-xl);
+  box-shadow: var(--shadow-popover); opacity: 0;
+}
+.desktop-picture-frontends .note-frontend-host[data-picture-visible]:not([data-picture-pinned], [data-picture-pulling])::before { opacity: 1; }
+.desktop-picture-frontends .note-frontend-host[data-picture-pinned] .note-picture-shadow {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+  transform-origin: 0 0; border-radius: var(--ui-radius-xl); box-shadow: var(--shadow-popover);
+  will-change: transform, opacity;
+}
+.desktop-picture-frontends .note-frontend-host[data-picture-pinned] .note-picture-aperture {
+  position: absolute; left: 0; top: 0; width: var(--picture-span-w, 100%); height: var(--picture-span-h, 100%);
+  display: block; overflow: clip; border-radius: var(--ui-radius-xl); will-change: transform;
+}
+.desktop-picture-frontends .note-frontend-host[data-picture-pinned] .note-picture-aperture[data-corner="tl"] {
+  will-change: transform, opacity;
+}
+.desktop-picture-frontends .note-frontend-host[data-picture-pinned] .note-picture-aperture[data-corner="bl"] {
+  background-color: var(--picture-paper, var(--note-surface-bg, var(--background)));
+}
+.desktop-picture-frontends .note-frontend-host[data-picture-pinned] .note-frontend-content {
+  border-radius: 0; will-change: transform;
+}
+.note-picture-paper {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: var(--note-surface-bg, var(--background)) center / 100% 100% no-repeat;
+  transition: opacity var(--ui-duration) var(--ui-ease-out);
+}
+.note-picture-paper[data-painted] { opacity: 0; }
+.note-picture-paper .note-expand-identity { max-width: 100%; transform: translate(-50%, -50%); }
+@media (prefers-reduced-motion: reduce) { .note-picture-paper { transition: none; } }
+/* The paper is visual only. The input shield lasts until the page can accept
+   input, while the iframe underneath stays in the browser's hit-test tree. */
+.desktop-picture-frontends .note-frontend-host[aria-hidden="true"] .note-frontend-content::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: auto;
+}
+.desktop-canvas[data-card-pictures] { z-index: calc(var(--z-canvas) + 3); pointer-events: none; }
+.desktop-picture-world { z-index: calc(var(--z-canvas) + 4); pointer-events: none; }
+.desktop-picture-world-plane { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.desktop-picture-world .desktop-world-surface { position: absolute; top: 0; left: 0; width: max-content; transform-origin: 0 0; pointer-events: auto; }
+/* The presenter paints the range beneath its notes. The native range keeps
+   only its header and resize handle interactive so notes inside the range hit
+   the input plane directly without cross-layer pointer capture. */
+.desktop-picture-world .desktop-world-surface[data-role="group"] { pointer-events: none; }
+.desktop-picture-world .group-frame { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+.desktop-picture-world :is(.group-header, .group-resize-handle) { pointer-events: auto; }
+
+/* The WebGL backdrop covers `.desktop-picture-world` while fading in and out, so world
+   surfaces stay beneath it during motion and hide only while settled behind the opaque scrim.
+   Under the CSS backdrop-filter fallback, world surfaces fade back in as soon as closing starts. */
+.note-detail-backdrop > .note-detail-backdrop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+body:has(.desktop-canvas[data-card-pictures]) .note-detail-backdrop { -webkit-backdrop-filter: var(--ui-scrim-filter); backdrop-filter: var(--ui-scrim-filter); }
+body:has(.desktop-canvas[data-card-pictures]) .note-detail-backdrop[data-ready] { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:has(.desktop-canvas[data-card-pictures]) .note-detail-backdrop[data-ready] > .note-detail-backdrop-canvas { visibility: visible; }
+body:has(.desktop-canvas[data-card-pictures]) .note-detail-backdrop[data-ready]::after { content: ""; position: absolute; inset: 0; background: var(--ui-scrim); pointer-events: none; }
+body:has(.desktop-canvas[data-card-pictures]):has(.note-detail-backdrop[data-ready]:not([hidden])) :is(.note-detail-origin, .widget-modal.is-fullscreen .widget-modal-toolbar),
+body:has(.desktop-canvas[data-card-pictures]):has(.note-detail-backdrop:not([hidden]))::before,
+body:has(.desktop-canvas[data-card-pictures]):has(.note-detail-backdrop:not([hidden])) .workbench-app::before,
+body:has(.desktop-canvas[data-card-pictures]):has(.note-detail-backdrop:not([hidden])) :is(.shell-desktop-entry:not(:has(.desktop-trigger[aria-expanded="true"])) :is(.desktop-trigger, .shell-view-shortcuts), .profile-controls:not([data-open]) .profile-trigger, .camera-controls) {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.desktop-picture-world { opacity: 1; will-change: opacity; transition: opacity var(--ui-duration) var(--ui-ease-out); }
+body:has(.note-detail-backdrop[data-ready]:not([hidden])):has(.note-detail-layer[data-picture-settled]:not([hidden])) > .desktop-picture-world { visibility: hidden; }
+body:has(.note-detail-backdrop:not([data-ready], [hidden])):has(.note-detail-layer:not([hidden], [data-picture-closing])) > .desktop-picture-world { opacity: 0; transition: none; }
+body:has(.note-detail-layer:not([hidden])) > .desktop-picture-world .desktop-world-surface { pointer-events: none; }
+.note-detail-layer[data-picture-moving] { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .desktop-picture-world { transition: none; } }
+
+/* Return remains available while a cold guest is preparing its first page. */
+.note-detail-layer[data-picture-moving] [data-note-return] { visibility: visible; }
+
+/* Painted session faces supply the circle. The semantic button keeps focus
+   and the whole-pill hit area. SVG fallback keeps the CSS fill. */
+:is(.conversation-bubble-symbol,.native-conversation-avatar,.native-conversation-loading-label > span):has(> canvas[data-conversation-face]) { background-color: transparent !important; }
+/* The existing avatar carrier is above the native iframe. Its tail follows
+   the same browser animation, with a painted ribbon in place of the CSS fill. */
+.native-conversation-avatar.conversation-picture-flight > .native-conversation-identity-tail { background: transparent; clip-path: none; }
+.conversation-picture-flight .native-conversation-identity-tail canvas { display: block; }
+.conversation-bubble-symbol[data-lent-signal] .conversation-signal { visibility: hidden; }
+/* The 12px home dot and its 1px inset scale from the 34px circle into the 24px carrier. */
+.native-conversation-identity-flight .conversation-picture-flight > .conversation-picture-signal { position: absolute; right: calc(1px * 24 / 34); top: calc(1px * 24 / 34); transform-origin: top right; transform: scale(calc(24 / 34)); }
+/* World surfaces establish their own stacking contexts; raise the active chip. */
+.desktop-world-surface[data-role="bubble"]:has(.conversation-bubble:is(:hover, :focus-within, [data-dragging])) { z-index: 10; }
+
+/* The native world supplies hit areas, focus and editors, not a second visible world. */
+.desktop-picture-world[data-world-chrome] .conversation-bubble,
+.desktop-picture-world[data-world-chrome] .desktop-connection-marker,
+.desktop-picture-world[data-world-chrome] .group-header > :not(input),
+.desktop-picture-world[data-world-chrome] .group-resize-handle { opacity: 0; }
+.desktop-picture-world[data-world-chrome] .group-frame { border-color: transparent; box-shadow: none; }
+.desktop-picture-world[data-world-chrome] .group-frame::before { display: none; }

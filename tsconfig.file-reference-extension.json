@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["vendor/dsh-file-reference-local/src/*.ts"],
+  "exclude": [],
+  "compilerOptions": {
+    "types": ["bun"], "rootDir": "vendor", "noEmit": false,
+    "emitDeclarationOnly": true, "declaration": true, "noEmitOnError": true,
+    "paths": { "zod": ["./node_modules/zod"] }
+  }
+}

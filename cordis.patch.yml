@@ -1,0 +1,94 @@
+- id: session-title-llm
+  name: '@deepseek-ai/dsh-session-title-first-prompt-llm'
+  disabled: true
+- id: session-persistence-jsonl
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  disabled: true
+- id: session-projection
+  name: '@deepseek-ai/dsh-session-projection'
+  disabled: true
+- id: session-projection-cache
+  name: '@deepseek-ai/dsh-session-projection-cache'
+  disabled: true
+- id: session-controller
+  name: '@deepseek-ai/dsh-api-session-controller'
+  disabled: true
+- id: ui-tool
+  name: '@deepseek-ai/dsh-client-ui-tool'
+  disabled: true
+- id: ui-layout
+  name: '@deepseek-ai/dsh-client-ui-layout'
+  disabled: true
+- id: locale
+  name: '@deepseek-ai/dsh-client-locale'
+  disabled: true
+- id: file-reference-local
+  name: '@deepseek-ai/dsh-file-reference-local'
+  disabled: true
+- id: ui-reference
+  name: '@deepseek-ai/dsh-client-ui-reference'
+  disabled: true
+- id: ui-conversation
+  name: '@deepseek-ai/dsh-client-ui-conversation'
+  disabled: true
+- id: modules
+  name: '@deepseek-ai/dsh-client-modules'
+  disabled: true
+- id: ui-renderer
+  name: '@deepseek-ai/dsh-client-ui-renderer'
+  disabled: true
+- id: ui-sidebar-right
+  name: '@deepseek-ai/dsh-client-ui-sidebar-right'
+  disabled: false
+- id: ui-deliverables
+  name: '@deepseek-ai/dsh-client-ui-deliverables'
+  disabled: false
+- id: ui-open-in-app
+  name: '@deepseek-ai/dsh-client-ui-open-in-app'
+  disabled: false
+- id: ui-model-selection
+  name: '@deepseek-ai/dsh-client-ui-model-selection'
+  disabled: true
+- id: ui-user-questions
+  name: '@deepseek-ai/dsh-client-ui-user-questions'
+  disabled: true
+- insert:
+    - id: workbench-relay-presets
+      name: '@realiz3r/worka/relay-presets'
+    - id: workbench-native-ui
+      name: '@realiz3r/worka/native-ui'
+    - id: workbench-native-title
+      name: '@realiz3r/worka/native-title'
+    - id: workbench-native-session-persistence
+      name: '@realiz3r/worka/native-session-persistence'
+    - id: workbench-native-session-projection
+      name: '@realiz3r/worka/native-session-projection'
+    - id: workbench-native-session-projection-cache
+      name: '@realiz3r/worka/native-session-projection-cache'
+    - id: workbench-native-session-controller
+      name: '@realiz3r/worka/native-session-controller'
+      config:
+        historyActivation: observe
+    - id: workbench-native-file-reference
+      name: '@realiz3r/worka/native-file-reference'
+    - id: workbench-native-conversation
+      name: '@realiz3r/worka/native-conversation'
+    - id: workbench-sqlite
+      name: '@realiz3r/worka/storage-sqlite'
+      config:
+        path: !!js dshHomePath('workbench', 'state.sqlite')
+    - id: workbench
+      name: '@realiz3r/worka'
+      inject: [workaRelayPresets]
+      config:
+        dataRoot: !!js dshHomePath('workbench')
+        stateStoragePath: !!js dshHomePath('workbench', 'state.sqlite')
+        workspaceRoot: !!js process.cwd()
+        bunPath: bun
+
+    - id: workbench-extensions
+      name: '@realiz3r/worka/extensions'
+      config:
+        bunPath: bun
+    - id: workbench-session-activity
+      name: '@realiz3r/worka/session-activity'

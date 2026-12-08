@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>功能进展 · Feature Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%230284c7%22/><text y=%2268%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22-apple-system,BlinkMacSystemFont,sans-serif%22 font-size=%2254%22 font-weight=%22700%22 fill=%22white%22>F</text></svg>">
+    <style>
+      :root {
+        --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Helvetica Neue", "Segoe UI", sans-serif;
+        --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+        /* Light Palette (Refined Apple HIG & Linear Clean Aesthetic) */
+        --bg-page: #f8fafc;
+        --surface: #ffffff;
+        --surface-subtle: #f8fafc;
+        --surface-header: #ffffff;
+        --surface-hover: #f1f5f9;
+        --surface-active: #e2e8f0;
+
+        --border-card: #e2e8f0;
+        --border-divider: #edf2f7;
+        --border-strong: #cbd5e1;
+        --border-focus: #0284c7;
+
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #64748b;
+        --text-faint: #94a3b8;
+
+        --link: #0284c7;
+        --link-hover: #0369a1;
+
+        /* Semantic Soft Tones */
+        --tone-ok-fg: #166534;
+        --tone-ok-bg: #f0fdf4;
+        --tone-ok-border: #bbf7d0;
+
+        --tone-pending-fg: #9a3412;
+        --tone-pending-bg: #fff7ed;
+        --tone-pending-border: #ffedd5;
+
+        --tone-failed-fg: #991b1b;
+        --tone-failed-bg: #fef2f2;
+        --tone-failed-border: #fee2e2;
+
+        --tone-muted-fg: #475569;
+        --tone-muted-bg: #f8fafc;
+        --tone-muted-border: #e2e8f0;
+
+        /* Refined Layered Shadows */
+        --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.03);
+        --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+        --shadow-hover: 0 4px 8px -1px rgba(15, 23, 42, 0.05), 0 12px 24px -4px rgba(15, 23, 42, 0.05);
+
+        --radius-sm: 4px;
+        --radius-md: 6px;
+        --radius-lg: 10px;
+        --radius-pill: 9999px;
+      }
+
+      :root[data-theme="dark"] {
+        --bg-page: #090d16;
+        --surface: #121826;
+        --surface-subtle: #0e1422;
+        --surface-header: #121826;
+        --surface-hover: #1a2236;
+        --surface-active: #222d46;
+
+        --border-card: #1f2b3e;
+        --border-divider: #162032;
+        --border-strong: #2d3b55;
+        --border-focus: #38bdf8;
+
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #8b949e;
+        --text-faint: #64748b;
+
+        --link: #38bdf8;
+        --link-hover: #7dd3fc;
+
+        --tone-ok-fg: #4ade80;
+        --tone-ok-bg: rgba(74, 222, 128, 0.12);
+        --tone-ok-border: rgba(74, 222, 128, 0.28);
+
+        --tone-pending-fg: #fbbf24;
+        --tone-pending-bg: rgba(251, 191, 36, 0.12);
+        --tone-pending-border: rgba(251, 191, 36, 0.28);
+
+        --tone-failed-fg: #f87171;
+        --tone-failed-bg: rgba(248, 113, 113, 0.15);
+        --tone-failed-border: rgba(248, 113, 113, 0.3);
+
+        --tone-muted-fg: #94a3b8;
+        --tone-muted-bg: rgba(148, 163, 184, 0.08);
+        --tone-muted-border: rgba(148, 163, 184, 0.18);
+
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+        --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.45);
+        --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.6);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-page);
+        color: var(--text-primary);
+        line-height: 1.5;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        padding-bottom: 80px;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+      a:hover {
+        color: var(--link-hover);
+      }
+
+      /* =========================================
+         Navbar: Clean, Translucent, Sophisticated
+         ========================================= */
+      .navbar {
+        background: #ffffff;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .navbar-inner {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 0 28px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(2, 132, 199, 0.2);
+      }
+
+      .brand-title {
+        font-size: 15px;
+        font-weight: 650;
+        color: var(--text-primary);
+        letter-spacing: -0.2px;
+      }
+
+      .brand-count {
+        font-size: 11px;
+        font-family: var(--font-mono);
+        font-weight: 550;
+        color: var(--text-muted);
+        background: var(--surface-subtle);
+        padding: 2px 7px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-card);
+      }
+
+      .navbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .issue-chip {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--tone-pending-fg);
+        background: var(--tone-pending-bg);
+        border: 1px solid var(--tone-pending-border);
+        padding: 3px 9px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        gap: 4px;
+        transition: opacity 0.15s ease;
+      }
+      .issue-chip:hover {
+        opacity: 0.85;
+      }
+
+      .search-box {
+        position: relative;
+        width: 210px;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 28px;
+        padding: 0 26px 0 28px;
+        font-size: 12px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        outline: none;
+        transition: all 0.15s ease;
+      }
+      .search-input:focus {
+        border-color: var(--link);
+        background: var(--surface);
+        box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        color: var(--text-faint);
+        pointer-events: none;
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 7px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text-faint);
+        cursor: pointer;
+        font-size: 11px;
+        display: none;
+      }
+
+      .sync-box {
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--tone-ok-fg);
+      }
+      .dot.busy {
+        background-color: var(--link);
+        animation: pulse 1s infinite alternate;
+      }
+      .dot.error {
+        background-color: var(--tone-failed-fg);
+      }
+      @keyframes pulse { from { opacity: 0.3; } to { opacity: 1; } }
+
+      .btn-nav {
+        background: var(--surface);
+        border: 1px solid var(--border-card);
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 500;
+        height: 28px;
+        padding: 0 9px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.12s ease;
+        white-space: nowrap;
+      }
+      .btn-nav:hover {
+        background: var(--surface-hover);
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+      }
+
+      /* =========================================
+         Main App Layout & Linear-style Filter Strip
+         ========================================= */
+      .app-layout {
+        max-width: 1360px;
+        margin: 18px auto 0;
+        padding: 0 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .toolbar-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .segmented-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        background: var(--surface-hover);
+        padding: 2px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-card);
+      }
+
+      .segment-tab {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        background: transparent;
+        border: none;
+        padding: 3px 10px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.12s ease;
+      }
+      .segment-tab:hover {
+        color: var(--text-primary);
+      }
+      .segment-tab.active {
+        background: var(--surface);
+        color: var(--text-primary);
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      }
+
+      /* =========================================
+         LEVEL 1: Feature Card (Crisp & High-End)
+         ========================================= */
+      .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+      }
+      .feature-card:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* Card Header */
+      .card-header {
+        padding: 16px 24px 14px;
+        background: var(--surface);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .card-header-main {
+        flex: 1;
+      }
+
+      .feature-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .feature-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+        letter-spacing: -0.2px;
+      }
+
+      .badge-overall {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 1px 7px;
+        border-radius: var(--radius-pill);
+        line-height: 1.45;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border: 1px solid transparent;
+      }
+      .badge-overall.ok {
+        color: #15803d;
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+      .badge-overall.pending {
+        color: #b45309;
+        background: #fffbeb;
+        border-color: #fde68a;
+      }
+      .badge-overall.muted {
+        color: var(--tone-muted-fg);
+        background: #f8fafc;
+        border-color: var(--border-card);
+      }
+
+      .feature-summary {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 4px;
+        line-height: 1.5;
+        max-width: 960px;
+      }
+
+      .feature-meta-bar {
+        font-size: 11px;
+        color: var(--text-faint);
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .meta-dot {
+        color: var(--border-strong);
+        font-size: 10px;
+      }
+
+      .btn-doc-toggle {
+        font-size: 11px;
+        color: var(--link);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      }
+      .btn-doc-toggle:hover {
+        color: var(--link-hover);
+        text-decoration: underline;
+      }
+
+      /* =========================================
+         LEVEL 2: Matrix Table Grid
+         ========================================= */
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      .matrix-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      /* Column Header */
+      .matrix-table thead th {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-faint);
+        padding: 6px 18px;
+        background: transparent;
+        border-top: none;
+        border-bottom: 1px solid var(--border-divider);
+        letter-spacing: 0.3px;
+      }
+
+      .matrix-table th.col-project {
+        width: 25%;
+      }
+      .matrix-table th.col-env {
+        width: 25%;
+        border-left: 1px solid var(--border-divider);
+      }
+
+      .env-header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .env-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+      }
+      .env-dot.dev { background: #0284c7; }
+      .env-dot.pre { background: #d97706; }
+      .env-dot.prod { background: #16a34a; }
+
+      .matrix-table tbody tr {
+        border-bottom: 1px solid var(--border-divider);
+        transition: background-color 0.12s ease;
+      }
+      .matrix-table tbody tr:last-child {
+        border-bottom: none;
+      }
+      .matrix-table tbody tr:hover {
+        background-color: rgba(248, 250, 252, 0.6);
+      }
+
+      .matrix-table td {
+        padding: 12px 18px;
+        vertical-align: middle;
+      }
+
+      /* Column 1: Project Info */
+      .project-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .project-name-link {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .project-name-link svg {
+        opacity: 0.4;
+        transition: opacity 0.15s;
+      }
+      .project-name-link:hover svg {
+        opacity: 0.9;
+      }
+
+      .project-repo-path {
+        font-size: 10.5px;
+        color: var(--text-faint);
+        font-family: var(--font-mono);
+        word-break: break-all;
+      }
+
+      .branch-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 4px;
+      }
+
+      .branch-tag {
+        font-size: 10px;
+        font-family: var(--font-mono);
+        color: var(--text-faint);
+        background: transparent;
+        padding: 0 4px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-divider);
+      }
+
+      /* Columns 2-4: Environment Cells with vertical divider */
+      .matrix-table td.cell-env {
+        border-left: 1px solid var(--border-divider);
+      }
+
+      /* =========================================
+         LEVEL 3: Pipeline Stages — one segmented chip per step
+         (status text and source links share a single ButtonGroup)
+         ========================================= */
+      .stage-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .stage-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 24px;
+      }
+
+      .stage-name {
+        width: 24px;
+        flex: 0 0 24px;
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 550;
+      }
+
+      .stage-chip {
+        display: inline-flex;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: var(--radius-sm);
+        background: transparent;
+        overflow: hidden;
+        line-height: 1;
+      }
+
+      /* Leading segment: the step verdict */
+      .chip-status {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 7px;
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-muted);
+        background: transparent;
+        border-right: 1px solid rgba(226, 232, 240, 0.8);
+        letter-spacing: -0.1px;
+        user-select: none;
+      }
+      .chip-status.tone-ok {
+        color: #15803d;
+        background: #f0fdf4;
+        border-right-color: rgba(187, 247, 208, 0.6);
+      }
+      .chip-status.tone-pending {
+        color: #b45309;
+        background: #fffbeb;
+        border-right-color: rgba(253, 230, 138, 0.6);
+      }
+      .chip-status.tone-failed {
+        color: #b91c1c;
+        background: #fef2f2;
+        border-right-color: rgba(254, 202, 202, 0.6);
+      }
+
+      /* Following segments: one per PR / pipeline run / service */
+      .chip-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 22px;
+        min-width: 22px;
+        padding: 0 6px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--link);
+        background: transparent;
+        text-decoration: none;
+        border-right: 1px solid rgba(226, 232, 240, 0.8);
+        transition: all 0.12s ease;
+      }
+      .chip-link:hover {
+        background: var(--surface-hover);
+        color: var(--link-hover);
+      }
+      .chip-link.tone-ok {
+        color: #15803d;
+        background: #f0fdf4;
+        border-right-color: rgba(187, 247, 208, 0.6);
+      }
+      .chip-link.tone-ok:hover {
+        background: #dcfce7;
+      }
+      .chip-link.tone-failed {
+        color: #b91c1c;
+        background: #fef2f2;
+        border-right-color: rgba(254, 202, 202, 0.6);
+      }
+      .chip-link.tone-failed:hover {
+        background: #fee2e2;
+      }
+      .chip-link.tone-pending {
+        color: #b45309;
+        background: #fffbeb;
+        border-right-color: rgba(253, 230, 138, 0.6);
+      }
+      .chip-link.tone-pending:hover {
+        background: #fef3c7;
+      }
+      .chip-link.tone-muted {
+        color: var(--text-faint);
+        background: transparent;
+        border-right-color: rgba(226, 232, 240, 0.8);
+      }
+      .chip-link.tone-muted:hover {
+        background: var(--surface-hover);
+      }
+
+      .stage-chip > :last-child {
+        border-right: none;
+      }
+
+      /* Compact Empty State for Features without links */
+      .empty-links-box {
+        padding: 15px 22px;
+        background: var(--surface-subtle);
+        border-top: 1px solid var(--border-divider);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .empty-links-box svg {
+        color: var(--text-faint);
+      }
+
+      /* Collapsible Document Panel */
+      .doc-panel {
+        padding: 18px 22px;
+        background: var(--surface-subtle);
+        border-top: 1px solid var(--border-card);
+        font-size: 12px;
+        color: var(--text-secondary);
+        line-height: 1.65;
+        white-space: pre-wrap;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+
+      .empty-feed {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-muted);
+        font-size: 13px;
+        background: var(--surface);
+        border: 1px dashed var(--border-card);
+        border-radius: var(--radius-lg);
+      }
+
+      /* Troubleshooting Drawer Modal */
+      .drawer-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        z-index: 50;
+        display: none;
+      }
+      .drawer-overlay.open { display: block; }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 480px;
+        background: var(--surface);
+        box-shadow: -8px 0 32px rgba(15, 23, 42, 0.15);
+        z-index: 60;
+        transform: translateX(100%);
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--border-card);
+      }
+      .drawer.open { transform: translateX(0); }
+
+      .drawer-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-card);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .drawer-title { font-size: 14px; font-weight: 650; color: var(--text-primary); }
+
+      .drawer-body {
+        padding: 18px 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .issue-card {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-card);
+        border-radius: var(--radius-sm);
+        padding: 12px 14px;
+        font-size: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .issue-card-top {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .archive-summary { cursor: pointer; padding: 14px 20px; color: var(--text-secondary); background: var(--surface-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-sm); font-size: 13px; }
+      .archive-list { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+
+      /* Responsive Rules */
+      @media (max-width: 860px) {
+        .matrix-table { min-width: 780px; }
+        .table-scroll { overflow-x: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Topbar Navigation -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="brand-box">
+          <div class="brand-logo">F</div>
+          <span class="brand-title">功能进展</span>
+          <span class="brand-count" id="statsCount">—</span>
+        </div>
+
+        <div class="navbar-actions">
+          <button class="issue-chip" id="btnIssueChip">⚠️ <span id="issueChipText">39 项受阻</span></button>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="搜索功能或仓库... (/)"
+              autocomplete="off"
+            />
+            <button id="searchClear" class="search-clear">✕</button>
+          </div>
+
+          <div class="sync-box">
+            <span class="dot" id="syncDot"></span>
+            <span id="syncText">连接中</span>
+          </div>
+
+          <button id="btnRefresh" class="btn-nav" title="刷新数据 (R)">
+            <span>↻ 刷新</span>
+          </button>
+
+          <button id="btnThemeToggle" class="btn-nav" title="切换模式">
+            <span id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-layout">
+      <!-- Minimalist Segmented Filter Strip -->
+      <section class="toolbar-strip">
+        <div class="segmented-control" id="filterTabs">
+          <button class="segment-tab active" data-filter="all">全部</button>
+          <button class="segment-tab" data-filter="has-links">有关联项目</button>
+          <button class="segment-tab" data-filter="pending">进行中</button>
+          <button class="segment-tab" data-filter="merged">已合并</button>
+        </div>
+
+        <div>
+          <button class="btn-nav" id="btnToggleAll" style="font-size: 11px; height: 26px; padding: 0 8px;">
+            折叠全部
+          </button>
+        </div>
+      </section>
+
+      <!-- Features Stream -->
+      <div id="featuresList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    </main>
+
+    <!-- Side Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer" id="issueDrawer">
+      <div class="drawer-header">
+        <span class="drawer-title">外部依赖与查询异常</span>
+        <button class="btn-nav" id="btnCloseDrawer">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+
+    <script type="module">
+      import { branchState, featureArchived, ciRunState, targetDeploymentState } from "/branch-state.js";
+
+      let rawState = null;
+      let searchQuery = "";
+      let currentFilter = "all";
+      let allCollapsed = false;
+      let archiveExpanded = false;
+      let busy = false;
+      let lastSignature = "";
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (x) =>
+        String(x ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+
+      function formatTime(isoStr) {
+        if (!isoStr) return "";
+        try {
+          return new Date(isoStr).toLocaleTimeString("zh-CN", { hour12: false });
+        } catch {
+          return isoStr;
+        }
+      }
+
+      function formatRelative(isoStr) {
+        if (!isoStr) return "";
+        try {
+          const delta = Math.floor((Date.now() - new Date(isoStr).getTime()) / 1000);
+          if (delta < 60) return "刚刚";
+          if (delta < 3600) return `${Math.floor(delta / 60)} 分钟前`;
+          if (delta < 86400) return `${Math.floor(delta / 3600)} 小时前`;
+          return `${Math.floor(delta / 86400)} 天前`;
+        } catch {
+          return "";
+        }
+      }
+
+      function reason(error) {
+        if (!error) return "未知错误";
+        if (/timeout|timed out|超时/i.test(error)) return "网络请求超时";
+        if (/certificate/i.test(error)) return "证书校验异常";
+        if (/login|401|403|登录|认证/i.test(error)) return "凭据或登录已过期，需重新登录 SSO";
+        return error;
+      }
+
+      // Segments of one step: one anchor per PR / pipeline run / service.
+      function renderSegments(items) {
+        if (!items || !items.length) return "";
+        return items
+          .map((it, idx) => {
+            const toneClass = it.tone ? ` tone-${it.tone}` : "";
+            const label = it.label ?? String(idx + 1);
+            return `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="chip-link${toneClass}" title="${esc(it.title || label)}">${esc(label)}</a>`;
+          })
+          .join("");
+      }
+
+      // Render Stage Line with 3-Column Micro Grid
+      function renderStage(name, stateObj, segmentsHtml) {
+        const tone = stateObj.tone || "muted";
+        const stale = Boolean(stateObj.stale);
+        const okPrefix = tone === "ok" ? "✓ " : "";
+        const verdict = `<span class="chip-status tone-${tone}">${okPrefix}${esc(stateObj.label)}${stale ? " · 缓存" : ""}</span>`;
+        return `
+          <div class="stage-row">
+            <span class="stage-name">${name}</span>
+            <div class="stage-chip">${verdict}${segmentsHtml || ""}</div>
+          </div>
+        `;
+      }
+
+      // Render Environment Cell
+      function renderEnvCell(link, branch) {
+        const s = branchState(link, branch);
+
+        // PR segments — always the real PR number, toned by that PR's own state
+        const prItems = s.prs.map((p) => {
+          const state = p.observation?.data?.state;
+          const tone = !p.observation?.data ? "muted" : state === "merged" ? "ok" : "pending";
+          return {
+            url: p.url,
+            label: `#${p.number}`,
+            title: `${p.observation?.data?.title || `PR #${p.number}`} (${state === "merged" ? "已合并" : state || "未知"})`,
+            tone,
+          };
+        });
+
+        // CI segments — a single run collapses to an external-link arrow
+        const runs = [...new Map(s.ciRuns.map((r) => [r.url, r])).values()];
+        let ciItems = [];
+        if (runs.length === 1) {
+          const runState = ciRunState(runs[0]);
+          const tone = runState === "success" ? "ok" : runState === "failed" ? "failed" : runState === "running" ? "pending" : "muted";
+          ciItems = [{ url: runs[0].url, label: "↗", title: `${runs[0].spec} (${runs[0].status || ""})`, tone }];
+        } else if (runs.length > 1) {
+          ciItems = runs.map((r, i) => {
+            const runState = ciRunState(r);
+            const tone = runState === "success" ? "ok" : runState === "failed" ? "failed" : runState === "running" ? "pending" : "muted";
+            return {
+              url: r.url,
+              label: String(i + 1),
+              title: `${r.spec || "流水线"} (${r.status || ""})`,
+              tone,
+            };
+          });
+        } else if (link.ciProjectUrl) {
+          ciItems = [{ url: link.ciProjectUrl, label: "↗", title: "CI 流水线" }];
+        }
+
+        // Deployment segments — a single service collapses to an external-link arrow
+        const targets = [...new Map(s.targets.map((d) => [d.deploymentUrl, d])).values()];
+        let deploymentItems = [];
+        if (targets.length === 1) {
+          const tState = targetDeploymentState(targets[0], s.prs);
+          deploymentItems = [{ url: targets[0].deploymentUrl, label: "↗", title: `${targets[0].service} (${tState.desc})`, tone: tState.tone }];
+        } else if (targets.length > 1) {
+          deploymentItems = targets.map((d, i) => {
+            const tState = targetDeploymentState(d, s.prs);
+            return {
+              url: d.deploymentUrl,
+              label: String(i + 1),
+              title: `${d.githubEnvironment || d.service || ""} (${tState.desc})`,
+              tone: tState.tone,
+            };
+          });
+        }
+
+        return `
+          <td class="cell-env">
+            <div class="stage-stack">
+              ${renderStage("合并", s.merge, renderSegments(prItems))}
+              ${renderStage("CI", s.ci, renderSegments(ciItems))}
+              ${renderStage("CD", s.deploy, renderSegments(deploymentItems))}
+            </div>
+          </td>
+        `;
+      }
+
+      // Render Feature Card
+      function renderFeatureCard(f) {
+        const hasLinks = f.links && f.links.length > 0;
+        const relativeTime = formatRelative(f.createdAt);
+
+        let totalPrs = 0;
+        let mergedPrs = 0;
+        if (hasLinks) {
+          f.links.forEach((l) => {
+            (l.prs || []).forEach((p) => {
+              totalPrs++;
+              if (p.observation?.data?.state === "merged") mergedPrs++;
+            });
+          });
+        }
+
+        let badgeHtml = "";
+        if (!hasLinks) {
+          badgeHtml = `<span class="badge-overall muted">尚未关联项目</span>`;
+        } else if (totalPrs > 0 && mergedPrs === totalPrs) {
+          badgeHtml = `<span class="badge-overall ok">✓ 全部合并 (${mergedPrs}/${totalPrs})</span>`;
+        } else if (mergedPrs > 0) {
+          badgeHtml = `<span class="badge-overall pending">部分合并 (${mergedPrs}/${totalPrs})</span>`;
+        } else if (totalPrs > 0) {
+          badgeHtml = `<span class="badge-overall pending">待合并 (${totalPrs} PR)</span>`;
+        }
+
+        let rowsHtml = "";
+        if (hasLinks) {
+          rowsHtml = f.links
+            .map((link) => {
+              const name = link.repoName ? link.repoName.split("/").pop() : link.repo;
+              const branchTags = (link.branches || [])
+                .map((b) => `<span class="branch-tag">${esc(b)}</span>`)
+                .join("");
+
+              return `
+                <tr>
+                  <td>
+                    <div class="project-cell">
+                      <a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" class="project-name-link">
+                        <span>${esc(name)}</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                      </a>
+                      <div class="project-repo-path">${esc(link.repoName || link.repo)}</div>
+                      ${branchTags ? `<div class="branch-pills">${branchTags}</div>` : ""}
+                    </div>
+                  </td>
+                  ${renderEnvCell(link, "dev")}
+                  ${renderEnvCell(link, "pre")}
+                  ${renderEnvCell(link, "main")}
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        const tableContent = hasLinks
+          ? `
+            <div class="table-scroll">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th class="col-project">项目 / 仓库</th>
+                    <th class="col-env"><span class="env-header-badge"><span class="env-dot dev"></span>dev</span></th>
+                    <th class="col-env"><span class="env-header-badge"><span class="env-dot pre"></span>pre</span></th>
+                    <th class="col-env"><span class="env-header-badge"><span class="env-dot prod"></span>main</span></th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          `
+          : `
+            <div class="empty-links-box">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>尚未关联代码仓库 · 当前仅记录技术目标与方案决策</span>
+            </div>
+          `;
+
+        const hasDoc = Boolean(f.body && f.body.trim());
+
+        return `
+          <article class="feature-card" id="feat-${esc(f.id)}">
+            <header class="card-header">
+              <div class="card-header-main">
+                <div class="feature-title-row">
+                  <h2 class="feature-title">${esc(f.title)}</h2>
+                  ${badgeHtml}
+                </div>
+                ${f.summary ? `<div class="feature-summary">${esc(f.summary)}</div>` : ""}
+                <div class="feature-meta-bar">
+                  <span>首次记录于 ${relativeTime || "未知"}</span>
+                  ${hasDoc ? `<span class="meta-dot">·</span><button class="btn-doc-toggle" data-doc-target="doc-${esc(f.id)}">查看决策与记录 ▾</button>` : ""}
+                </div>
+              </div>
+              <button class="btn-nav" data-archive-id="${esc(f.id)}" data-archive-value="${!f.archived}">${f.archived ? "恢复" : "归档"}</button>
+            </header>
+
+            <div class="card-body-content" ${allCollapsed ? 'style="display:none;"' : ""}>
+              ${tableContent}
+              ${hasDoc ? `<div class="doc-panel" id="doc-${esc(f.id)}" style="display:none;">${esc(f.body)}</div>` : ""}
+            </div>
+          </article>
+        `;
+      }
+
+      // Filter Features
+      function getFilteredFeatures(features) {
+        if (!features) return [];
+        return features.filter((f) => {
+
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const matchTitle = (f.title || "").toLowerCase().includes(q);
+            const matchSummary = (f.summary || "").toLowerCase().includes(q);
+            const matchRepos = (f.links || []).some((l) => (l.repoName || l.repo || "").toLowerCase().includes(q));
+            if (!matchTitle && !matchSummary && !matchRepos) return false;
+          }
+
+          if (currentFilter === "has-links") return f.links && f.links.length > 0;
+          if (currentFilter === "pending") {
+            return (f.links || []).some((l) => (l.prs || []).some((p) => p.observation?.data?.state === "open"));
+          }
+          if (currentFilter === "merged") {
+            const hasPr = (f.links || []).some((l) => (l.prs || []).length > 0);
+            const allMerged = (f.links || []).every((l) => (l.prs || []).every((p) => p.observation?.data?.state === "merged"));
+            return hasPr && allMerged;
+          }
+
+          return true;
+        });
+      }
+
+      // Collect Issues
+      function collectIssues(state) {
+        const issues = new Map();
+        if (!state || !state.features) return issues;
+        for (const f of state.features) {
+          for (const l of f.links || []) {
+            for (const p of l.prs || []) {
+              if (p.observation?.error) issues.set(p.url, { source: "GitHub", label: `PR #${p.number}`, context: f.title, error: p.observation.error });
+              if (p.ci?.error) issues.set(p.url + "ci", { source: "CI", label: `PR #${p.number}`, context: f.title, error: p.ci.error });
+            }
+            for (const d of l.deployments || []) {
+              if (d.observation?.error) issues.set(d.id, { source: "CD", label: `${d.environment} (${d.service})`, context: f.title, error: d.observation.error });
+            }
+          }
+        }
+        return issues;
+      }
+
+      // Render Drawer
+      function renderDrawer(issues, state) {
+        const list = [...issues.values()];
+        if (!list.length && !state.runtimeError) {
+          $("drawerBody").innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px;">外部系统查询全部正常。</div>`;
+          return;
+        }
+
+        let html = "";
+        list.forEach((i) => {
+          html += `
+            <div class="issue-card">
+              <div class="issue-card-top">
+                <span>${esc(i.source)} · ${esc(i.label)}</span>
+              </div>
+              <div style="color:var(--text-muted); font-size:11px;">所属功能：${esc(i.context)}</div>
+              <div><b>诊断：</b>${esc(reason(i.error))}</div>
+            </div>
+          `;
+        });
+        $("drawerBody").innerHTML = html;
+      }
+
+      // Main Render
+      function render() {
+        if (!rawState) return;
+
+        const filtered = getFilteredFeatures(rawState.features);
+        const issues = collectIssues(rawState);
+
+        $("statsCount").textContent = `${rawState.features.length} 个功能`;
+
+        // Issue Chip
+        const chip = $("btnIssueChip");
+        if (issues.size > 0 || rawState.runtimeError) {
+          chip.style.display = "inline-flex";
+          $("issueChipText").textContent = `${issues.size} 项受阻`;
+        } else {
+          chip.style.display = "none";
+        }
+
+        renderDrawer(issues, rawState);
+
+        if (!filtered.length) {
+          $("featuresList").innerHTML = `<div class="empty-feed">没有找到匹配的功能记录</div>`;
+          return;
+        }
+
+        const active = filtered.filter(f => !featureArchived(f));
+        const archived = filtered.filter(featureArchived);
+        $("featuresList").innerHTML = active.map(renderFeatureCard).join("") +
+          (archived.length ? `<details id="archiveSection" ${archiveExpanded ? "open" : ""}>
+            <summary class="archive-summary">已归档 · ${archived.length} 个功能</summary>
+            <div class="archive-list">${archived.map(renderFeatureCard).join("")}</div>
+          </details>` : "");
+        const section = $("archiveSection");
+        if (section) section.addEventListener("toggle", () => { archiveExpanded = section.open; });
+      }
+
+      // Network Polling
+      async function poll() {
+        if (busy) return;
+        busy = true;
+        try {
+          const res = await fetch("/api/state", { cache: "no-store", signal: AbortSignal.timeout(6000) });
+          if (!res.ok) throw new Error();
+          const s = await res.json();
+          rawState = s;
+
+          $("syncDot").className = "dot" + (s.syncing ? " busy" : "");
+          $("syncText").textContent = s.syncing ? "同步中…" : `${formatTime(s.finishedAt)} 更新`;
+          $("btnRefresh").disabled = s.syncing;
+
+          const stamp = JSON.stringify(s.features);
+          if (stamp !== lastSignature) {
+            lastSignature = stamp;
+            render();
+          }
+        } catch {
+          $("syncDot").className = "dot error";
+          $("syncText").textContent = "离线";
+          $("btnRefresh").disabled = false;
+        } finally {
+          busy = false;
+        }
+      }
+
+      // Setup Listeners
+      function setupListeners() {
+        // Theme (Default Light)
+        const saved = localStorage.getItem("ft-theme") || "light";
+        document.documentElement.setAttribute("data-theme", saved);
+        $("themeIcon").textContent = saved === "dark" ? "🌙" : "☀️";
+
+        $("btnThemeToggle").addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme") || "light";
+          const next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("ft-theme", next);
+          $("themeIcon").textContent = next === "dark" ? "🌙" : "☀️";
+        });
+
+        // Filter Tabs
+        $("filterTabs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".segment-tab");
+          if (!btn) return;
+          $("filterTabs").querySelectorAll(".segment-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          render();
+        });
+
+        // Toggle All Collapse
+        $("btnToggleAll").addEventListener("click", () => {
+          allCollapsed = !allCollapsed;
+          $("btnToggleAll").textContent = allCollapsed ? "展开全部" : "折叠全部";
+          document.querySelectorAll(".card-body-content").forEach((el) => {
+            el.style.display = allCollapsed ? "none" : "block";
+          });
+        });
+
+        // Refresh
+        $("btnRefresh").addEventListener("click", async () => {
+          $("btnRefresh").disabled = true;
+          $("syncDot").className = "dot busy";
+          $("syncText").textContent = "同步中…";
+          try {
+            await fetch("/api/refresh", { method: "POST" });
+            await poll();
+          } catch {
+            $("btnRefresh").disabled = false;
+          }
+        });
+
+        // Search
+        const searchInput = $("searchInput");
+        const searchClear = $("searchClear");
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value.trim();
+          searchClear.style.display = searchQuery ? "block" : "none";
+          render();
+        });
+
+        searchClear.addEventListener("click", () => {
+          searchInput.value = "";
+          searchQuery = "";
+          searchClear.style.display = "none";
+          searchInput.focus();
+          render();
+        });
+
+        // Doc Toggle
+        $("featuresList").addEventListener("click", async (e) => {
+          const archiveBtn = e.target.closest("[data-archive-id]");
+          if (archiveBtn) {
+            archiveBtn.disabled = true;
+            try {
+              const res = await fetch("/api/archive", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id: archiveBtn.dataset.archiveId, archived: archiveBtn.dataset.archiveValue === "true" }),
+              });
+              if (!res.ok) throw new Error((await res.json()).error || "保存失败");
+              const stateRes = await fetch("/api/state", { cache: "no-store" });
+              if (!stateRes.ok) throw new Error("状态刷新失败，请刷新页面");
+              rawState = await stateRes.json();
+              lastSignature = JSON.stringify(rawState.features);
+              render();
+            } catch (error) {
+              archiveBtn.disabled = false;
+              alert(`归档操作失败：${error.message}`);
+            }
+            return;
+          }
+          const docBtn = e.target.closest(".btn-doc-toggle");
+          if (docBtn) {
+            const doc = document.getElementById(docBtn.dataset.docTarget);
+            if (doc) {
+              const open = doc.style.display !== "none";
+              doc.style.display = open ? "none" : "block";
+              docBtn.textContent = open ? "查看决策与记录 ▾" : "收起记录 ▴";
+            }
+          }
+        });
+
+        // Drawer
+        const overlay = $("drawerOverlay");
+        const drawer = $("issueDrawer");
+        const openDrawer = () => { overlay.classList.add("open"); drawer.classList.add("open"); };
+        const closeDrawer = () => { overlay.classList.remove("open"); drawer.classList.remove("open"); };
+
+        $("btnIssueChip").addEventListener("click", openDrawer);
+        $("btnCloseDrawer").addEventListener("click", closeDrawer);
+        overlay.addEventListener("click", closeDrawer);
+
+        // Shortcuts
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeDrawer();
+          if (e.key === "/" && document.activeElement !== searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+          if ((e.key === "r" || e.key === "R") && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+            e.preventDefault();
+            $("btnRefresh").click();
+          }
+        });
+      }
+
+      setupListeners();
+      poll();
+      setInterval(poll, 5000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) poll();
+      });
+    </script>
+  </body>
+</html>

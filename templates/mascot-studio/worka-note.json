@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "形象工坊",
+  "hidden": true,
+  "compactSize": { "width": 340, "height": 260 },
+  "scenarios": "想自己设计或修改 Home 吉祥物（身体、眼睛、气泡样式、发送按钮）的人；在对话里描述想要的样子，在这里预览和安装。",
+  "locales": {
+    "en": { "name": "Mascot workshop", "summary": "Design mascot bodies, eyes, message bubbles and send buttons by describing them; preview and install them here." }
+  },
+  "files": ["README.md", "SKILL.md", "package.json", "model.ts", "actions.ts", "view.tsx", "compact.tsx", "expanded.tsx", "pack-preview.tsx", "messages.ts", "preview.json", "icon.svg"],
+  "icon": { "type": "svg", "path": "icon.svg", "monochrome": false }
+}

@@ -1,0 +1,95 @@
+.super-agent-welcome {
+  position: fixed; inset: 0; width: 100%; height: var(--worka-viewport-height, 100dvh);
+  max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0;
+  color: var(--foreground); background: transparent; overflow: hidden;
+}
+.super-agent-welcome::backdrop { background: transparent; }
+.super-agent-welcome-backdrop { position: absolute; inset: 0; background: var(--background); transition: opacity var(--ui-duration-slow) var(--ui-ease-out); pointer-events: none; }
+.super-agent-welcome-scroll { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.super-agent-welcome-scroll [data-slot="scroll-area-viewport"] { position: absolute; inset: 0; width: 100%; height: 100%; }
+.super-agent-welcome-page { position: relative; min-height: 100%; padding: max(32px, env(safe-area-inset-top)) 0 max(32px, env(safe-area-inset-bottom)); }
+.super-agent-welcome h1 { margin: 0; font-size: var(--ui-text-stat); font-weight: var(--ui-weight-semibold); line-height: 1.4; overflow-wrap: anywhere; }
+.super-agent-welcome h1:focus-visible { outline: none; }
+.super-agent-welcome p { margin: 0; }
+.super-agent-welcome button { min-height: var(--ui-touch); }
+.super-agent-welcome-back { width: fit-content; margin-left: -12px; margin-bottom: 20px; }
+.super-agent-welcome-decision { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); align-items: start; gap: 48px; box-sizing: border-box; width: min(900px, 100%); margin: 0 auto; padding: 32px var(--ui-gutter-page); }
+.super-agent-welcome-decision-content { min-width: 0; }
+.super-agent-welcome-decision-intro { display: grid; gap: 12px; margin-bottom: 28px; }
+.super-agent-welcome-decision-intro > p { font-size: var(--ui-text-body); line-height: 1.7; color: var(--muted-foreground); }
+.super-agent-welcome-decision-intro .super-agent-welcome-eyebrow { font-size: var(--ui-text-small); }
+.super-agent-welcome-key-label { margin-bottom: 8px; }
+.super-agent-welcome-key { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.super-agent-welcome-key input { min-width: 0; width: 100%; min-height: var(--ui-touch); }
+.super-agent-welcome-key button { flex: none; }
+.super-agent-welcome-decision-form .super-agent-welcome-note { margin-top: 8px; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.6; }
+.super-agent-welcome-decision-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.super-agent-welcome-decision-actions > button:first-child { min-width: 156px; }
+.super-agent-welcome .super-agent-welcome-error { margin-top: 12px; color: var(--destructive); font-size: var(--ui-text-body); line-height: 1.6; overflow-wrap: anywhere; }
+.super-agent-welcome-key-guide { margin-top: 24px; padding: 8px 16px; border-radius: var(--ui-radius-lg); background: var(--hover); color: var(--foreground); font-size: var(--ui-text-body); line-height: 1.75; }
+.super-agent-welcome-key-guide summary { display: list-item; align-content: center; min-height: var(--ui-touch); cursor: pointer; font-weight: var(--ui-weight-medium); }
+.super-agent-welcome-key-guide summary:focus-visible { outline: var(--ui-ring-focus); outline-offset: 2px; }
+.super-agent-welcome-key-guide ol { display: grid; gap: 12px; margin: 12px 0 0; padding-left: 20px; }
+.super-agent-welcome-key-guide li { padding-left: 4px; overflow-wrap: anywhere; }
+.super-agent-welcome-key-guide p { margin: 16px 0 0; color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.super-agent-welcome-key-guide a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.super-agent-welcome-guide-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: var(--ui-text-small); }
+.super-agent-welcome-guide-links a { display: inline-flex; align-items: center; min-height: var(--ui-touch); }
+.super-agent-welcome-appearance { box-sizing: border-box; width: min(720px, 100%); margin: 0 auto; padding: 0 var(--ui-gutter-page); }
+.super-agent-welcome-appearance > .super-agent-welcome-back { position: absolute; margin-bottom: 0; z-index: 2; }
+.super-agent-welcome-intro { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.super-agent-welcome-intro > p { color: var(--muted-foreground); font-size: var(--ui-text-body); line-height: 1.6; }
+.super-agent-welcome-stage { position: relative; width: 100%; height: 164px; flex: none; }
+.super-agent-welcome-shadow { position: absolute; left: calc(50% - 51px); bottom: 12px; width: 102px; height: 8px; border-radius: 50%; background: var(--hover); }
+.super-agent-welcome-hero { position: absolute; width: 64px; height: 56px; transform-origin: top left; z-index: 4; pointer-events: none; }
+.super-agent-welcome-hero-motion { width: 100%; height: 100%; transform-origin: center; }
+.super-agent-welcome-hero-motion > .mascot-settings-preview { width: 100%; height: 100%; }
+.super-agent-welcome-sparkles { position: absolute; inset: 0; color: var(--primary); pointer-events: none; }
+.super-agent-welcome-sparkles svg { position: absolute; width: 10px; height: 10px; opacity: 0; }
+.super-agent-welcome-sparkles svg:nth-child(1) { left: -24px; top: 4px; transform: rotate(-12deg); }
+.super-agent-welcome-sparkles svg:nth-child(2) { right: -24px; top: -12px; width: 14px; height: 14px; transform: rotate(12deg); }
+.super-agent-welcome-sparkles svg:nth-child(3) { left: -12px; bottom: -12px; width: 8px; height: 8px; }
+.super-agent-welcome-sparkles svg:nth-child(4) { right: -20px; bottom: -4px; width: 8px; height: 8px; }
+.super-agent-welcome-choices { padding-top: 24px; transition: opacity var(--ui-duration-slow) var(--ui-ease-out); }
+.super-agent-welcome-choices .mascot-appearance-tabs { gap: 20px; }
+.super-agent-welcome-choices [data-slot="tabs-list"] { align-self: center; min-height: var(--ui-touch); border-radius: var(--ui-radius-pill); }
+.super-agent-welcome-choices [data-slot="tabs-trigger"] { min-width: 88px; min-height: var(--ui-touch); padding: 8px 24px; border-radius: var(--ui-radius-pill); }
+.super-agent-welcome-choices .mascot-settings-choices { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.super-agent-welcome-choices .mascot-settings-choice { justify-content: center; min-height: 84px; }
+.super-agent-welcome-choices .mascot-settings-choice .mascot-settings-preview { transform: scale(.76); transform-origin: center; }
+.super-agent-welcome-choices .super-agent-welcome-selection { min-height: 20px; margin-top: 16px; text-align: center; color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.super-agent-welcome-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0 24px; text-align: center; }
+.super-agent-welcome-footer > button { min-width: 180px; }
+.super-agent-welcome-footer > p { color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.5; }
+.super-agent-welcome-fast-forward { position: absolute; right: max(24px, env(safe-area-inset-right)); top: max(20px, env(safe-area-inset-top)); z-index: 5; }
+.super-agent-welcome[data-step="ready"] .super-agent-welcome-choices { opacity: 0; pointer-events: none; }
+.super-agent-welcome[data-step="appearance"] .super-agent-welcome-hero-motion { animation: super-agent-welcome-arrive calc(var(--ui-duration-slow) * 2) var(--ui-ease-out) both; }
+.super-agent-welcome[data-step="ready"] .super-agent-welcome-sparkles svg { animation: super-agent-welcome-spark calc(var(--ui-duration-slow) * 3) var(--ui-ease-out) both; }
+.super-agent-welcome[data-motion="travel"] .super-agent-welcome-backdrop,
+.super-agent-welcome[data-motion="travel"] .super-agent-welcome-page { opacity: 0; pointer-events: none; }
+.super-agent-welcome-page { transition: opacity var(--ui-duration-slow) var(--ui-ease-out); }
+@keyframes super-agent-welcome-spark { 0%, 100% { opacity: 0; scale: .5; } 35% { opacity: .9; scale: 1.35; } 70% { opacity: .45; scale: 1; } }
+@keyframes super-agent-welcome-arrive { 0% { opacity: 0; transform: translateY(15px) rotate(-7deg) scale(.8); } 65% { opacity: 1; transform: translateY(-6px) rotate(3deg) scale(1.04); } 100% { opacity: 1; transform: none; } }
+@media (max-width: 800px) {
+  .super-agent-welcome-page { padding-top: max(12px, env(safe-area-inset-top)); }
+  .super-agent-welcome-decision { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 490px; padding: 8px var(--ui-gutter-page) 24px; }
+}
+@media (max-width: 560px) {
+  .super-agent-welcome-decision, .super-agent-welcome-appearance { padding-right: var(--ui-gutter-compact); padding-left: var(--ui-gutter-compact); }
+  .super-agent-welcome-decision-intro { margin-bottom: 24px; }
+  .super-agent-welcome-key input { font-size: var(--ui-text-title); }
+  .super-agent-welcome-decision-actions { align-items: stretch; }
+  .super-agent-welcome-decision-actions > button:first-child { flex: 1; }
+  .super-agent-welcome-stage { height: 144px; }
+  .super-agent-welcome-choices .mascot-settings-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .super-agent-welcome-fast-forward { right: var(--ui-gutter-compact); }
+}
+@media (max-width: 359px) {
+  .super-agent-welcome-choices .mascot-settings-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .super-agent-welcome-decision-actions { flex-direction: column; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .super-agent-welcome-backdrop, .super-agent-welcome-page, .super-agent-welcome-choices { transition: none; }
+  .super-agent-welcome[data-step="ready"] .super-agent-welcome-sparkles svg { animation: none; }
+  .super-agent-welcome[data-step="appearance"] .super-agent-welcome-hero-motion { animation: none; }
+}

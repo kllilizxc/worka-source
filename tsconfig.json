@@ -1,0 +1,115 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "@realiz3r/worka/host": [
+        "./src/host.ts"
+      ],
+      "@deepseek-ai/dsh-client-store": [
+        "./node_modules/@deepseek-ai/dsh-client-store"
+      ],
+      "@deepseek-ai/dsh-client-ui-slots": [
+        "./node_modules/@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "@deepseek-ai/dsh-client-ui-primitives": [
+        "./node_modules/@deepseek-ai/dsh-client-ui-primitives"
+      ],
+      "@deepseek-ai/dsh-client-ui-dockkit": [
+        "./node_modules/@deepseek-ai/dsh-client-ui-dockkit"
+      ],
+      "@deepseek-ai/dsh-invariants": [
+        "./node_modules/@deepseek-ai/dsh-invariants"
+      ],
+      "@deepseek-ai/dsh-client-modules": [
+        "./vendor/dsh-client-modules/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-client-modules/client": [
+        "./vendor/dsh-client-modules/src/client/index.ts"
+      ],
+      "@realiz3r/worka-runtime": [
+        "./sdk/runtime/src/index.ts"
+      ],
+      "@dsh-workbench/runtime": [
+        "./sdk/runtime/src/index.ts"
+      ],
+      "@dsh-workbench/runtime/internal": [
+        "./sdk/runtime/src/internal.ts"
+      ],
+      "@dsh-workbench/runtime/view": [
+        "./sdk/runtime/src/view.ts"
+      ],
+      "@realiz3r/worka-runtime/internal": [
+        "./sdk/runtime/src/internal.ts"
+      ],
+      "@realiz3r/worka-runtime/view": [
+        "./sdk/runtime/src/view.ts"
+      ],
+      "@realiz3r/worka-runtime/connection": [
+        "./sdk/runtime/src/connection.ts"
+      ],
+      "@realiz3r/worka-runtime/preview": [
+        "./sdk/runtime/src/preview-project.mjs"
+      ],
+      "@realiz3r/worka-runtime/extension-contracts": [
+        "./sdk/runtime/src/extension-contracts.ts"
+      ],
+      "@realiz3r/worka-react": [
+        "./sdk/react/src/index.tsx"
+      ],
+      "@dsh-workbench/react": [
+        "./sdk/react/src/index.tsx"
+      ],
+      "@dsh-workbench/react/internal": [
+        "./sdk/react/src/internal.tsx"
+      ],
+      "@realiz3r/worka-react/internal": [
+        "./sdk/react/src/internal.tsx"
+      ],
+      "@realiz3r/worka-ui": [
+        "./sdk/ui/src/index.ts"
+      ],
+      "@realiz3r/worka-ui/*": [
+        "./sdk/ui/src/*"
+      ],
+      "@/components/ui/*": [
+        "./sdk/ui/src/components/ui/*"
+      ],
+      "@/components/charts": [
+        "./sdk/ui/src/components/charts"
+      ],
+      "@/lib/utils": [
+        "./sdk/ui/src/lib/utils"
+      ]
+    },
+    "types": [
+      "bun",
+      "react",
+      "react-dom"
+    ],
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ]
+  },
+  "include": [
+    "providers",
+    "src",
+    "sdk",
+    "plugins/workbench-timer/src",
+    "scripts",
+    "tests"
+  ],
+  "exclude": [
+    "src/native-client",
+    "tests/native-client",
+    "tests/web/fixtures/expansion/native.tsx"
+  ]
+}

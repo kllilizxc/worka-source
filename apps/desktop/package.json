@@ -1,0 +1,113 @@
+{
+  "name": "worka-desktop",
+  "version": "0.3.48",
+  "private": true,
+  "description": "Worka desktop application",
+  "author": "Worka contributors",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "prepare:runtime": "bun scripts/prepare.ts",
+    "start": "electron .",
+    "package": "bun run build && bun scripts/package.ts",
+    "test": "bun test tests",
+    "typecheck": "tsc --noEmit",
+    "prepare:electron": "node node_modules/electron/install.js"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.2",
+    "@types/node": "24.10.1",
+    "electron": "44.4.3",
+    "electron-builder": "26.15.3",
+    "playwright": "1.58.2",
+    "typescript": "7.0.2"
+  },
+  "build": {
+    "appId": "org.worka.desktop",
+    "productName": "Worka",
+    "directories": {
+      "output": "../../artifacts/desktop"
+    },
+    "files": [
+      "dist/**",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "icon": "dist/icon.png",
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Worka uses the microphone when you choose voice input."
+      },
+      "compression": "maximum",
+      "electronLanguages": [
+        "en",
+        "en_GB",
+        "zh_CN",
+        "zh_TW"
+      ]
+    },
+    "dmg": {
+      "sign": false,
+      "format": "ULFO"
+    },
+    "npmRebuild": false,
+    "afterPack": "scripts/after-pack.cjs",
+    "win": {
+      "electronLanguages": [
+        "en",
+        "en_GB",
+        "zh_CN",
+        "zh_TW"
+      ],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "dist/icon.png",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "scripts/nsis/worka-installer.nsh",
+      "preCompressedFileExtensions": []
+    }
+  },
+  "dependencies": {
+    "builder-util-runtime": "9.7.0",
+    "electron-updater": "6.6.2",
+    "yaml": "2.9.0"
+  },
+  "overrides": {
+    "electron-updater": {
+      "builder-util-runtime": "9.7.0"
+    }
+  }
+}

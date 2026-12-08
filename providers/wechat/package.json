@@ -1,0 +1,55 @@
+{
+  "name": "@realiz3r/worka-provider-wechat",
+  "version": "0.1.12",
+  "private": true,
+  "worka": {
+    "dataVersion": 1,
+    "resourceManifestVersion": 1,
+    "resources": [
+      "extension.worka-wechat.setup",
+      "extension.worka-wechat.connection",
+      "extension.worka-wechat.status",
+      "extension.worka-wechat.chats",
+      "extension.worka-wechat.messages",
+      "extension.worka-wechat.sessions",
+      "extension.worka-wechat.snapshots"
+    ]
+  },
+  "type": "module",
+  "description": "Shared local read-only WeChat provider for Worka",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "cordis.patch.yml"
+  ],
+  "peerDependencies": {
+    "@realiz3r/worka": ">=0.3.24 <0.4.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    }
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "@types/bun": "1.4.2"
+  },
+  "scripts": {
+    "build": "bun build.ts"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}

@@ -1,0 +1,100 @@
+/* Model connection settings: a modal floating dialog with the shared surface header. */
+.desktop-settings { --panel-gutter: var(--ui-gutter); inset: 0; width: min(520px, calc(100vw - 32px)); max-height: min(680px, calc(100dvh - 32px)); margin: auto; padding: 0; overflow: visible; border: 0; border-radius: var(--ui-radius-xl); color: var(--foreground); font-family: var(--font-family); }
+.desktop-settings[open] { display: flex; flex-direction: column; animation: ui-pop var(--ui-duration) var(--ui-ease-out); }
+.desktop-settings-body { min-height: 0; overflow: auto; border-radius: 0 0 var(--ui-radius-xl) var(--ui-radius-xl); }
+.desktop-settings-content { display: flex; flex-direction: column; gap: 20px; padding: 0 var(--panel-gutter) var(--panel-gutter); }
+.desktop-settings-section { --ui-separator-inset: 0; display: flex; flex-direction: column; gap: 12px; }
+.desktop-settings-section + .desktop-settings-section { padding-top: 18px; }
+.desktop-section-heading h3 { margin: 0; color: var(--foreground); font-size: var(--ui-text-body); font-weight: 600; }
+.desktop-section-heading p { margin: 4px 0 0; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.5; }
+
+/* Provider choice: three option cards, the chosen one uses the shared selected state. */
+.desktop-provider-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.desktop-provider-choices .desktop-provider-choice {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 10px 12px;
+  white-space: normal;
+  justify-content: flex-start;
+  border: 0;
+  border-radius: var(--ui-radius-md);
+  color: var(--foreground);
+  background: var(--card);
+  text-align: left;
+  transition: color var(--ui-duration-fast) ease, background-color var(--ui-duration-fast) ease, box-shadow var(--ui-duration-fast) ease;
+}
+.desktop-provider-choice:hover { color: var(--foreground); background: var(--muted); }
+.desktop-provider-choice { cursor: pointer; font: inherit; }
+.desktop-provider-choice.is-selected { color: var(--primary); background: var(--accent); box-shadow: var(--ui-ring-selected); }
+.desktop-provider-name { flex-shrink: 0; overflow: hidden; font-size: var(--ui-text-body); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+/* Hints wrap inside their card: a long one never runs past the card edge. */
+.desktop-provider-hint { display: block; max-width: 100%; color: var(--muted-foreground); font-size: var(--ui-text-caption); line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }
+.desktop-provider-hint.is-ready { color: var(--success); }
+.desktop-provider-choice.is-selected .desktop-provider-hint:not(.is-ready) { color: color-mix(in srgb, var(--primary) 72%, var(--muted-foreground)); }
+
+.desktop-connection-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--ui-radius-md); background: var(--card); }
+.desktop-connection-status { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.desktop-status-mark { --ui-tile-size: var(--ui-tile-sm); color: var(--warning); background: var(--warning-muted); }
+.desktop-status-mark.is-connected { color: var(--success); background: var(--success-muted); }
+.desktop-connection-status > div { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.desktop-connection-status strong { overflow: hidden; color: var(--foreground); font-size: var(--ui-text-small); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.desktop-connection-status span:not(.desktop-status-mark) { color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+.desktop-login-link { flex: 0 0 auto; color: var(--primary); font-size: var(--ui-text-caption); text-decoration: none; }
+.desktop-login-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.desktop-login-copy { margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.65; }
+
+.desktop-key-field { display: flex; flex-direction: column; gap: 10px; }
+.desktop-settings .desktop-key-field [data-slot="label"] { color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+.desktop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.desktop-model-actions { justify-content: space-between; }
+.desktop-model-actions .button:last-child { min-width: 116px; }
+
+.desktop-model-field { min-width: 0; }
+.desktop-model-select { width: 100%; }
+.desktop-model-select [data-slot="label"] { margin-bottom: 6px; color: var(--muted-foreground); font-size: var(--ui-text-caption); }
+.desktop-model-trigger { width: 100%; min-height: var(--ui-touch); border: 0; border-radius: var(--ui-radius-field); color: var(--foreground); background: var(--background); box-shadow: var(--ui-field-shadow); }
+.desktop-model-trigger:hover { background: var(--muted); }
+.desktop-model-popover { width: min(var(--trigger-width, 472px), calc(100vw - 32px)); max-height: min(280px, calc(100dvh - 300px)); overflow: hidden; border: 0; border-radius: var(--ui-radius-lg); }
+.desktop-model-popover[data-entering="true"] { animation: ui-pop var(--ui-duration) ease-out both !important; }
+.desktop-model-list { max-height: min(280px, calc(100dvh - 300px)); overflow: auto; padding: 6px; }
+.desktop-model-list [role="option"] { min-width: 0; min-height: 38px; border-radius: var(--ui-radius-md); color: var(--foreground); white-space: normal; overflow-wrap: anywhere; }
+.desktop-model-list [role="option"][data-focused="true"] { color: var(--foreground); background: var(--hover); }
+.desktop-model-list [role="option"][aria-selected="true"] { color: var(--primary); background: var(--accent); }
+
+.desktop-current-model { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--ui-radius-md); color: var(--muted-foreground); background: var(--card); font-size: var(--ui-text-caption); }
+.desktop-current-model strong { overflow: hidden; color: var(--foreground); font-size: var(--ui-text-caption); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.desktop-feedback { padding: 10px 12px; border-radius: var(--ui-radius-md); color: var(--success); background: var(--success-muted); font-size: var(--ui-text-caption); line-height: 1.5; }
+.desktop-feedback.is-error { color: var(--destructive); background: var(--destructive-muted); }
+
+@media (max-width: 390px) {
+  .desktop-provider-choices { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+  .desktop-provider-choice { min-height: var(--ui-touch); }
+  .desktop-provider-hint { display: none; }
+  .desktop-connection-card { align-items: flex-start; flex-direction: column; }
+  .desktop-login-link { margin-left: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-provider-choice { transition: none; }
+  .desktop-model-popover[data-entering="true"], .desktop-settings[open] { animation: none !important; }
+}
+
+.desktop-settings:focus { outline: none; }
+
+.official-model-settings { width: min(880px, calc(100vw - 32px)); height: min(760px, calc(100dvh - 32px)); max-height: calc(100dvh - 32px); }
+.official-model-frame { position: relative; display: flex; flex: 1; min-height: 0; overflow: hidden; border-radius: 0 0 var(--ui-radius-xl) var(--ui-radius-xl); }
+.official-model-frame iframe { flex: 1; width: 100%; min-width: 0; border: 0; }
+.official-model-loading { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted-foreground); background: var(--background); font-size: var(--ui-text-body); }
+
+.desktop-progress { position: relative; height: var(--ui-control-sm); overflow: hidden; border-radius: var(--ui-radius-sm); background: var(--card); }
+.desktop-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width var(--ui-duration) var(--ui-ease-out); }
+.desktop-progress > em { position: absolute; inset: 0; display: grid; place-items: center; color: var(--foreground); font-size: var(--ui-text-caption); font-style: normal; font-weight: var(--ui-weight-semibold); }
+@media (prefers-reduced-motion: reduce) { .desktop-progress > span { transition: none; } }
+/* Dialog subtitles explain the setting: let them wrap instead of cutting off mid-word. */
+.desktop-settings .panel-title { align-items: flex-start; }
+.desktop-settings .panel-title p { white-space: normal; }

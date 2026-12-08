@@ -1,0 +1,37 @@
+.phone-continuation-hint {
+  position: fixed;
+  top: calc(var(--worka-shell-controls-top) + var(--ui-touch) + 12px + env(safe-area-inset-top, 0px));
+  right: var(--ui-gutter-compact);
+  z-index: var(--z-banner);
+  width: min(320px, calc(100vw - 2 * var(--ui-gutter-compact)));
+  padding: var(--ui-gutter-compact);
+  border-radius: var(--ui-radius-lg);
+  color: var(--foreground);
+  font-size: var(--ui-text-body);
+}
+.phone-continuation-heading { display: flex; align-items: center; gap: 8px; color: var(--foreground); }
+.phone-continuation-heading > svg { color: var(--muted-foreground); flex: none; }
+.phone-continuation-heading > strong { flex: 1; font-size: var(--ui-text-lead); font-weight: var(--ui-weight-semibold); }
+.phone-continuation-hint p { margin: 8px 0 12px; color: var(--muted-foreground); font-size: var(--ui-text-small); }
+.phone-continuation-dialog {
+  inset: 0;
+  margin: auto;
+  max-width: calc(100vw - 2 * var(--ui-gutter-compact));
+  width: min(420px, calc(100vw - 2 * var(--ui-gutter-compact)));
+  max-height: calc(100dvh - 2 * var(--ui-gutter-compact));
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ui-radius-xl);
+  color: var(--foreground);
+}
+.phone-continuation-dialog[open] { display: flex; flex-direction: column; }
+.phone-continuation-dialog .icon-button { min-width: var(--ui-touch); min-height: var(--ui-touch); }
+.phone-continuation-body { min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--ui-gutter) var(--ui-gutter); overflow-y: auto; }
+.phone-continuation-body button { min-height: var(--ui-touch); }
+.phone-continuation-body p { margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-body); }
+.phone-continuation-qr { align-self: center; width: min(240px, 100%); aspect-ratio: 1; border-radius: var(--ui-radius-sm); }
+@media (max-width: 768px) { .phone-continuation-hint { display: none; } }
+@media (max-width: 680px) {
+  .phone-continuation-body { padding: 0 var(--ui-gutter-compact) var(--ui-gutter-compact); }
+}

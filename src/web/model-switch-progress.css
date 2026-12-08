@@ -1,0 +1,46 @@
+.model-switch-dialog {
+  inset: 0;
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  font-family: var(--font-family);
+}
+.model-switch-dialog .panel-header { padding: 0; }
+.model-switch-dialog .panel-header::after { display: none; }
+.model-switch-dialog .panel-title-copy { min-width: 0; }
+.model-switch-dialog .panel-title p { overflow: visible; white-space: normal; text-wrap: balance; }
+.model-switch-dialog .model-switch-target { overflow-wrap: anywhere; }
+.model-switch-dialog[data-stopped] .panel-title-icon { color: var(--destructive); background: var(--destructive-muted); }
+.model-switch-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-block: 24px 16px; }
+/* User-requested rectangular choices; other host buttons keep the shared pill shape. */
+.model-switch-dialog .model-switch-choice {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: var(--ui-tile-xl);
+  padding: 12px 8px;
+  border-radius: var(--ui-radius-md);
+  font-size: var(--ui-text-body);
+  font-weight: var(--ui-weight-semibold);
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+}
+.model-switch-progress { display: grid; gap: 12px; margin-block: 28px 24px; }
+.model-switch-current { display: flex; align-items: center; gap: 8px; color: var(--foreground); font-size: var(--ui-text-body); font-weight: var(--ui-weight-semibold); }
+.model-switch-count { margin-inline-start: auto; flex-shrink: 0; color: var(--muted-foreground); font-size: var(--ui-text-caption); font-weight: var(--ui-weight-regular); font-variant-numeric: tabular-nums; }
+.model-switch-steps { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.model-switch-steps li { position: relative; flex: 1; height: 4px; border-radius: var(--ui-radius-pill); background: var(--hover); }
+.model-switch-steps [data-state="done"] { background: var(--accent); }
+.model-switch-steps [data-state="current"] { background: var(--primary); }
+.model-switch-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.5; }
+.model-switch-time { font-variant-numeric: tabular-nums; }
+.model-switch-detail { margin-block: 24px; font-size: var(--ui-text-body); line-height: 1.6; overflow-wrap: anywhere; }
+.model-switch-detail strong { color: var(--destructive); font-weight: var(--ui-weight-medium); }
+.model-switch-detail p { margin: 8px 0 0; color: var(--foreground); }
+.model-switch-error { color: var(--destructive); font-size: var(--ui-text-body); overflow-wrap: anywhere; }
+.model-switch-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.model-switch-footer p { margin: 0; color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.5; }
+.model-switch-reminder { position: fixed; z-index: var(--z-banner); top: max(68px, calc(env(safe-area-inset-top) + 68px)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px); min-height: var(--ui-touch); white-space: normal; }
+.model-switch-reminder > span:last-child { color: var(--muted-foreground); font-size: var(--ui-text-small); }
+@media (prefers-reduced-motion: reduce) { .confirm-dialog.model-switch-dialog { animation: none; } }

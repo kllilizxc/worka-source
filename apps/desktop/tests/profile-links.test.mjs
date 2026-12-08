@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as fs from 'node:fs/promises';
+import {resolve,join,sep} from 'node:path';
+import {ensureRuntimeDirectoryLink} from '../runtime/profile-links.cjs';
+test('keeps correct links without writes and repairs changed or dangling links',async t=>{
+ const base=resolve('.verification');await fs.mkdir(base,{recursive:true});
+ const root=await fs.mkdtemp(join(base,'profile-links-'));
+ t.after(async()=>{const actual=await fs.realpath(root);assert(actual.startsWith(base+sep+'profile-links-'));await fs.rm(actual,{recursive:true,force:true});});
+ const a=join(root,'a'),b=join(root,'b'),link=join(root,'link');
+ await fs.mkdir(a);await fs.mkdir(b);
+ let mutations=0;
+ const fileSystem={...fs,rm:async(...args)=>{mutations++;return fs.rm(...args);},symlink:async(...args)=>{mutations++;return fs.symlink(...args);}};
+ const ensure=target=>ensureRuntimeDirectoryLink(link,target,'junction',{fileSystem});
+ assert.equal(await ensure(a),true);assert.equal(await ensure(a),false);assert.equal(mutations,2);
+ assert.equal(await ensure(b),true);assert.equal(await ensure(b),false);assert.equal(mutations,4);
+ assert.equal(await fs.realpath(link),await fs.realpath(b));
+ await fs.rmdir(b);
+ assert.equal(await ensure(a),true);assert.equal(await fs.realpath(link),await fs.realpath(a));
+ const file=join(root,'ordinary-file');await fs.writeFile(file,'keep');
+ await assert.rejects(ensureRuntimeDirectoryLink(file,a,'junction'),/not a directory link/);
+ assert.equal(await fs.readFile(file,'utf8'),'keep');
+});

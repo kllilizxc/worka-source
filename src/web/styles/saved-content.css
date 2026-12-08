@@ -1,0 +1,17 @@
+.saved-note-content { height: 100%; min-height: 0; min-width: 0; overflow: auto; padding: var(--ui-gutter); color: var(--foreground); background: var(--background); overflow-wrap: anywhere; }
+.saved-note-status { color: var(--muted-foreground); font-size: var(--ui-text-small); line-height: 1.5; margin: 0 0 16px; }
+.saved-note-save-error { position: absolute; left: 12px; right: 12px; bottom: 0; padding: 8px 12px; background: var(--background); pointer-events: none; }
+.saved-note-reading { font-size: var(--ui-text-body); line-height: 1.65; }
+.saved-note-reading :is(h1,h2,h3,h4,h5,h6) { font-size: var(--ui-text-title); font-weight: 600; line-height: 1.4; margin: 20px 0 10px; }
+.saved-note-reading :is(p,ul,ol,dl,blockquote,figure) { margin: 10px 0; }
+.saved-note-reading :is(ul,ol) { padding-inline-start: 24px; }
+.saved-note-reading ul { list-style-type: disc; }
+.saved-note-reading ol { list-style-type: decimal; }
+.saved-note-reading li { margin-block: 4px; }
+.saved-note-reading blockquote { padding: 8px 16px; background: var(--card); }
+.saved-note-reading pre { max-width: 100%; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--card); border-radius: var(--ui-radius-md); }
+.saved-note-reading table { width: 100%; border-collapse: collapse; text-align: start; }
+.saved-note-reading :is(th,td) { padding: 8px 12px; vertical-align: top; }
+.saved-note-reading th { font-weight: 600; background: var(--card); }
+.saved-note-reading img { display: block; max-width: 100%; height: auto; margin-block: 12px; }
+.saved-note-media { display: block; margin-block: 12px; color: var(--muted-foreground); font-size: var(--ui-text-small); }

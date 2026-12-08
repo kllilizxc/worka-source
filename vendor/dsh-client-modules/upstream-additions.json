@@ -1,0 +1,16 @@
+{
+  "source": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "d1b9c0406783051f53587719372489aa0a9d76ac",
+    "packageVersion": "0.2.1-rc.2",
+    "directory": "packages/client/modules"
+  },
+  "copiedFiles": {
+    "src/client/entries.ts": "a0347ea85e10c19669ea83f24e8faa0e9748343038c6671abce950a802276dbb",
+    "src/client/manifest.ts": "dca304d22bda0d467b47dba653d245eaf335f3b225af24decd8a294e91840c6b",
+    "src/client/release-change.ts": "756a26411ba30c4da16e48c5367a6b941b8f2f381c2e49823bc5fca65e35aada",
+    "src/client/notify.ts": "e1015b1044e66d86ec7d347bf1a441f672b1c2e172682195ad390087d25d0891"
+  },
+  "adaptedFiles": ["src/client/entries.ts", "src/client/notify.ts"],
+  "note": "Original copied-file hashes retain upstream provenance. Worka adapts entry startup, diagnostics and failure containment; src/client/boot-policy.ts is local. The original upstream-sha256.json continues to identify the earlier maintained baseline."
+}

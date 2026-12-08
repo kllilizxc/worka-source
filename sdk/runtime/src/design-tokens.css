@@ -1,0 +1,70 @@
+/* Worka structural tokens (design/language.md), shared by the host and every note.
+   Colours, shadows, font and base radius come from theme.json; these
+   scales derive from them where the theme has an opinion. The layer keeps them
+   below any unlayered rule, so a note that wants its own look redeclares a
+   token on its root and wins without !important. */
+@layer worka-kit {
+  :root {
+    /* Type roles */
+    --ui-text-caption: 11px;
+    --ui-text-small: 12px;
+    --ui-text-body: 13px;
+    --ui-text-lead: 14px;
+    --ui-text-title: 16px;
+    --ui-text-heading: 20px;
+    --ui-text-stat: 26px;
+    --ui-text-display: clamp(30px, 3.6vw, 48px);
+    --ui-weight-regular: 400;
+    --ui-weight-medium: 500;
+    --ui-weight-semibold: 600;
+    --ui-weight-bold: 650;
+    --ui-weight-display: 550;
+    --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Radius: sm and lg are the theme's; the rest follow them. */
+    --ui-radius-sm: var(--radius-sm, 8px);
+    --ui-radius-lg: var(--radius, 16px);
+    --ui-radius-xs: calc(var(--ui-radius-sm) / 2);
+    --ui-radius-md: calc((var(--ui-radius-sm) + var(--ui-radius-lg)) / 2);
+    --ui-radius-xl: calc(var(--ui-radius-lg) + 4px);
+    --ui-radius-bubble: calc(var(--ui-radius-lg) + var(--ui-radius-sm));
+    --ui-radius-pill: 999px;
+    --ui-radius-field: var(--ui-radius-md);
+
+    /* Space and size */
+    --ui-gutter: 20px;
+    --ui-gutter-page: 32px;
+    --ui-gutter-compact: 16px;
+    --ui-control-sm: 28px;
+    --ui-control: 32px;
+    --ui-control-lg: 40px;
+    --ui-touch: 44px;
+    --ui-tile-sm: 28px;
+    --ui-tile: 32px;
+    --ui-tile-md: 36px;
+    --ui-tile-lg: 44px;
+    --ui-tile-xl: 48px;
+    --ui-tile-hero: 64px;
+
+    /* Interaction overlays work on any surface colour. */
+    --hover: color-mix(in srgb, var(--foreground) 6%, transparent);
+    --pressed: color-mix(in srgb, var(--foreground) 10%, transparent);
+    --ui-ring-focus: 2px solid var(--primary);
+    --ui-ring-selected: 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent);
+    --ui-ring-danger: 0 0 0 2px color-mix(in srgb, var(--destructive) 45%, transparent);
+
+    /* Soft surfaces and reading measure */
+    --ui-hairline: color-mix(in srgb, var(--foreground) 8%, transparent);
+    --ui-surface-subtle: color-mix(in srgb, var(--foreground) 3.5%, var(--background));
+    --ui-measure: 880px;
+
+    /* Motion */
+    --ui-duration-fast: 120ms;
+    --ui-duration: 180ms;
+    --ui-duration-slow: 260ms;
+    --ui-ease-out: cubic-bezier(.2, .9, .3, 1);
+    --ui-ease-spring: cubic-bezier(.2, .9, .3, 1.1);
+  }
+
+
+}

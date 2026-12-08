@@ -1,0 +1,13 @@
+{
+  "name": "@realiz3r/worka-session-activity",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": "./dist/index.js",
+  "files": ["dist", "worka.json", "cordis.patch.yml", "README.md"],
+  "engines": {"node": ">=24"},
+  "peerDependencies": {"@realiz3r/worka": ">=0.3.15 <0.4.0", "@deepseek-ai/cordis": "4.0.5", "@deepseek-ai/dsh-api-session-controller": "0.2.1-rc.5"},
+  "dsh": {"bundle": {"patch": "cordis.patch.yml"}},
+  "scripts": {"build": "bun build src/index.ts --target=node --packages=external --outdir=dist --minify"}
+}

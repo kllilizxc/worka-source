@@ -1,0 +1,12 @@
+{
+  "commit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+  "files": {
+    "src/client/entries.ts": "52b438c9541a470b63e41b8880fd608909117168bfcd76cbe65be6dbff651edc",
+    "src/client/entry-lifecycle.ts": "1b6f54b4fbebf5c440e753b9c104d4741e632b744b496a6a23af6f8fc20cc198",
+    "src/client/index.ts": "2a19de1156ad5dd7de1a5c5ccc8a77b3311217e8e301031dd07d244e04fff7e4",
+    "src/client/manifest.ts": "2e44bce01dc004fcb6a21b68445dfd3a8cb05fb2b715b1df8e75ed642609686e",
+    "src/client/system.ts": "01ae8f4cac487eecfd5133aaaa045fd531cb21616638f3c694f1ab43c7fba8bf",
+    "src/index.ts": "683dace2553c67226cb5b0603cd235e65cd1f521dec31f69d972391eb6688f69",
+    "src/invariant.ts": "9ef71b179a93799496edb59ae5e1758ab7f7caad41d0c86bb8a861e09ffa808b"
+  }
+}

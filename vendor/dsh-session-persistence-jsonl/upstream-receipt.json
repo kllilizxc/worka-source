@@ -1,0 +1,135 @@
+{
+  "upstream": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "commit": "639ed015397290b3745d163aafe02ffee4aa3f84",
+    "package": "@deepseek-ai/dsh-session-persistence-jsonl",
+    "version": "0.2.0-rc.2",
+    "sourceDirectory": "packages/session/session-persistence-jsonl",
+    "srcTreeSha": "870192dddac33666dc11aaa4ae70d7d485cebda5",
+    "srcTreeTruncated": false,
+    "srcFileCount": 13,
+    "retrieval": "Pinned GitHub contents API, base64 decoded; each source Git blob SHA-1 and byte length verified before local edits",
+    "files": {
+      "src/catalog-migration.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/catalog-migration.ts",
+        "gitBlobSha1": "f0aefc057f661465028a301518f1e25a4494ab8d",
+        "bytes": 4596
+      },
+      "src/format.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/format.ts",
+        "gitBlobSha1": "781c5d83c32e14e30b37d7ae5c3a68cfe7f7b10b",
+        "bytes": 21586
+      },
+      "src/generation.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/generation.ts",
+        "gitBlobSha1": "ff01e9a038a848b70342af6672533388056c40fc",
+        "bytes": 39034
+      },
+      "src/index.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/index.ts",
+        "gitBlobSha1": "1a89b76d29e920772175950e25ffe943f4014b90",
+        "bytes": 70510
+      },
+      "src/lease.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/lease.ts",
+        "gitBlobSha1": "59dfe27fcacc9943ae0eda8fe7bde4d136c86afb",
+        "bytes": 6374
+      },
+      "src/migration-verifier.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/migration-verifier.ts",
+        "gitBlobSha1": "75ef5db3b19b61bdb3533af897152086e1a69c99",
+        "bytes": 6555
+      },
+      "src/storage.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/storage.ts",
+        "gitBlobSha1": "029bb4839d9c5f1a5f4e3f1683dfc4f35eef4619",
+        "bytes": 23935
+      },
+      "src/testing/generation.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/testing/generation.ts",
+        "gitBlobSha1": "dbec2b63fc5128a79d66f3d35f1d7fdff2e087f4",
+        "bytes": 530
+      },
+      "src/win32.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/win32.ts",
+        "gitBlobSha1": "2369f474f28b592a68d6ff33d84305477577c1e8",
+        "bytes": 8595
+      },
+      "src/worker.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/worker.ts",
+        "gitBlobSha1": "cc77016c30a283b9b655d6997269209371e7b108",
+        "bytes": 2042
+      },
+      "src/zstd-private-decoder.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/zstd-private-decoder.ts",
+        "gitBlobSha1": "6cc88aadf7aa762292a0494552adb5364c098561",
+        "bytes": 6631
+      },
+      "src/zstd-public-decoder.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/zstd-public-decoder.ts",
+        "gitBlobSha1": "b08c77dfdbbaa68c66c4f3d9e7b101a916d48e96",
+        "bytes": 1247
+      },
+      "src/zstd.ts": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/src/zstd.ts",
+        "gitBlobSha1": "01b4d459f0dc810a13373e506959a5329d9ebf34",
+        "bytes": 6076
+      },
+      "LICENSE": {
+        "upstreamPath": "LICENSE",
+        "gitBlobSha1": "c1f7a78e89e4e4dc7b86664c3b3c76eb5eee1785",
+        "bytes": 1065
+      },
+      "upstream/package.json": {
+        "upstreamPath": "packages/session/session-persistence-jsonl/package.json",
+        "gitBlobSha1": "42b57a588073beb58c4d37a421efe83074c7811f",
+        "bytes": 1543
+      }
+    },
+    "omitted": [
+      "Upstream tests and README translations (not runtime source)",
+      "Unrelated monorepo packages and build infrastructure"
+    ]
+  },
+  "distribution": {
+    "packageVersion": "0.2.1-rc.5",
+    "registryMetadataUrl": "https://registry.npmjs.org/@deepseek-ai%2fdsh-session-persistence-jsonl/0.2.1-rc.5",
+    "tarballUrl": "https://registry.npmjs.org/@deepseek-ai/dsh-session-persistence-jsonl/-/dsh-session-persistence-jsonl-0.2.1-rc.5.tgz",
+    "integrity": "sha512-1APyllUwtDCoEa2572NVZMdv6xO+RX6ZBHJNfE8ukXTkPoOfXue/EMZN5oyp5PdAoYAdPN3RWm30DT8+/a5/GQ==",
+    "shasum": "36eb6120bbb8c59954870bb3a367e9f653979e13",
+    "sha256": "0df5ce77626ee7f337cbc41675bdc3a87c0e664662880c5ead9b94d24a1a28ad",
+    "bytes": 204364,
+    "files": {
+      "LICENSE": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be",
+      "lib/worker.cjs": "4b0f235e772792d7d2ccffc8446ef1a47b080fafc00b71fca899af5886f91066",
+      "lib/index.js": "973dd78679b2661d6f492343bc22b124ae958aa597d3b36c698a2c650f909984",
+      "locale/en.json": "42954c226713cf426aad6999000f1e92c03c766e78dfb266931dd84bfae94a8b",
+      "package.json": "70299a81743572acbe3347cf54fce58e5b40f4905a9ba1546840ead6c97a978b",
+      "locale/zh.json": "35bc0cb94928be56b65e04758ab21b240160385d9046698f54c84dba3f4f51e5",
+      "README.md": "6d62ac64f96e41f29ee0fad2afbecbb531ff3ed3f29af47829c114eb37682370",
+      "README.zh.md": "564cce778f4f3c96206a4e3db772031b3cbc1550e04d3b36c182034002b58cee",
+      "lib/types/catalog-migration.d.ts": "dee8e830dca13ab3aaef72c61a0aad5881089ab99095e27dd826dd72386d94a7",
+      "lib/types/format.d.ts": "deccb6e31d3a84a11122b2fb5f4b244aefe5dd3c8d34fe598da7ff4e6b58d294",
+      "lib/types/generation.d.ts": "98e0a24166a91a4c737ab0ea62d2ba0b795aa10a4939f3c3d2db3ed522aacb9c",
+      "lib/types/testing/generation.d.ts": "1da765e30572ce0f285798831ec8d3dbc3ecadd6f7a797a4fd735254d1ea06c5",
+      "lib/types/index.d.ts": "a0508a5c516ad8c293de03df67371dadf0e4ce416959f2865b0f44c75e7f62d4",
+      "lib/types/lease.d.ts": "2b80f7691290130b2815dadcb4eb4fabfaad4b6eb1a93ba818084d41a5e6526e",
+      "lib/types/migration-verifier.d.ts": "a2e1cb89ff8006f07a0195f5fedfc7bc6d20fe1c6ad7d75a992336dac53f2d67",
+      "lib/types/storage.d.ts": "82477803044f5a9e8463384a38b2ab1f9ecc64164c6859580a756f1bc7e55d97",
+      "lib/types/win32.d.ts": "364e6b54a78280ef60dd3a93b521284c1ba52bd640fe7c6e7ddccb096855dcf9",
+      "lib/types/worker.d.ts": "31b66ee58ecf78c8f3ca920919d5fb1226d4bd4056e0c10d2040a13082067d85",
+      "lib/types/zstd-private-decoder.d.ts": "3ac7e1537b6c11ec9cd9e5961311e1e356f704512871ea7006fd8243ec9ac332",
+      "lib/types/zstd-public-decoder.d.ts": "3155e2b6185842374fb0d4f4dd66fd4999d64131e9e17556b8e0bd67d7a777e9",
+      "lib/types/zstd.d.ts": "4b1f793d0a1d12b242f0c9eb239ab6f67c2e8e38a3fc4ca4e0f0c0fadf120630",
+      "README.i18n.yaml": "15e702ca9de8e48d65043abffad74bb662f532d728494ae58e7bbc1b32e9a0e1"
+    },
+    "inventorySha256": "723ef76a751190d7af42ce6c78b6754a49a5edb7a4b97f4c6a5aa0cf63924c3b",
+    "verification": "Official npm tarball verified against registry SHA-512 and SHA-1; every unpacked regular-file SHA-256 and the complete inventory fingerprint matched the installed package. Source provenance is recorded separately; publisher provenance attestation and publishing build reproduction were not performed.",
+    "libIndexSha256": "973dd78679b2661d6f492343bc22b124ae958aa597d3b36c698a2c650f909984",
+    "workerSha256": "4b0f235e772792d7d2ccffc8446ef1a47b080fafc00b71fca899af5886f91066",
+    "manifestPath": "upstream/npm-package.json",
+    "manifestSha256": "70299a81743572acbe3347cf54fce58e5b40f4905a9ba1546840ead6c97a978b"
+  },
+  "verifiedOn": "2026-11-05",
+  "compatibilityNote": "Maintained source remains based on the separately recorded 0.2.0-rc.2 commit; the distribution inventory verifies the official 0.2.1-rc.5 dependency, not a source rebase. The official 0.2.1-rc.2 and 0.2.1-rc.5 distributions differ only in package.json."
+}

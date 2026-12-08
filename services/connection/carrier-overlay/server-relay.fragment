@@ -1,0 +1,22 @@
+	mux.HandleFunc("/relay", func(w http.ResponseWriter, r *http.Request) {
+		conn, err := internal.AcceptRelayUpgrade(w, r)
+		if err != nil {
+			return
+		}
+		defer conn.Close()
+		slog.Warn("HTTPS relay carrier negotiated", "event", "relay_carrier", "framing", internal.RelayFramingV1)
+		udpConn, err := net.ListenUDP("udp", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
+		if err != nil {
+			slog.Error("relay listen error", "err", err)
+			return
+		}
+		defer udpConn.Close()
+		if err := internal.RelayWithFraming(conn, udpConn, &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: internal.GetListenPort()}); err != nil && !errors.Is(err, io.EOF) {
+			var timeout net.Error
+			if errors.As(err, &timeout) && timeout.Timeout() {
+				slog.Debug("idle relay carrier closed")
+			} else {
+				slog.Error("relay error", "err", err)
+			}
+		}
+	})

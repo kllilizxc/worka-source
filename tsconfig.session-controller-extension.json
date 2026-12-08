@@ -1,0 +1,32 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "vendor/dsh-session-controller/src/*.ts"
+  ],
+  "exclude": [],
+  "compilerOptions": {
+    "types": [
+      "bun"
+    ],
+    "rootDir": "vendor/dsh-session-controller/src",
+    "outDir": "dist/native-session-controller/lib/types",
+    "noEmit": false,
+    "noEmitOnError": true,
+    "declaration": true,
+    "rewriteRelativeImportExtensions": true,
+    "paths": {
+      "@deepseek-ai/dsh-api-session-controller": [
+        "./vendor/dsh-session-controller/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-api-session-controller/types": [
+        "./vendor/dsh-session-controller/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-api-session-controller/remote-events": [
+        "./vendor/dsh-session-controller/src/remote-events.ts"
+      ],
+      "zod": [
+        "./node_modules/zod"
+      ]
+    }
+  }
+}

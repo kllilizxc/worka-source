@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "name": "候选预览",
+  "compactSize": {
+    "width": 440,
+    "height": 230
+  },
+  "scenarios": "开发者：将关联 Todo 产出的前端页面或服务版本跑起来，在合入前检查效果。",
+  "locales": {
+    "en": {
+      "name": "Candidate preview",
+      "summary": "Run a candidate build from the linked Todo and inspect its checks and failure logs."
+    }
+  },
+  "files": [
+    "README.md",
+    "actions.ts",
+    "package.json",
+    "view.tsx",
+    "routes.tsx",
+    "view-expanded.tsx",
+    "model.ts",
+    "projection.ts",
+    "icon.svg",
+    "SKILL.md",
+    "state.ts",
+    "schemas.ts",
+    "messages.ts",
+    "view-model.tsx",
+    "view-compact.tsx",
+    "view-report.tsx",
+    "document.ts",
+    "record-links.tsx",
+    "preview.json"
+  ],
+  "icon": {
+    "type": "svg",
+    "path": "icon.svg",
+    "monochrome": true
+  },
+  "onboarding": {
+    "title": "查看执行成果的预览",
+    "description": "关联 Todo 产出可运行版本后，预览会出现在这里。",
+    "steps": [
+      "先在关联 Todo 中查看任务是否已有可预览的版本。",
+      "没有版本时不会自动启动项目。",
+      "有了版本后，会分别显示准备、运行和检查的结果；能启动不代表已经验收。"
+    ],
+    "locales": {
+      "en": {
+        "title": "Preview execution results",
+        "description": "Runnable candidates from the linked Todo appear here.",
+        "steps": [
+          "Check the linked Todo to see whether the task has produced a candidate.",
+          "Projects do not start automatically when there are no candidates.",
+          "Candidates show preparation, runtime and verification separately. Starting is not acceptance."
+        ]
+      }
+    }
+  },
+  "sharing": {
+    "state": [
+      "title",
+      "attached"
+    ],
+    "stateResources": [
+      "view"
+    ],
+    "previews": true,
+    "statePaths": [
+      "candidates.*.key",
+      "candidates.*.title",
+      "candidates.*.receivedAt",
+      "candidates.*.featureId",
+      "candidates.*.desired.*",
+      "candidates.*.surfaces.*.name",
+      "candidates.*.surfaces.*.title",
+      "candidates.*.surfaces.*.url",
+      "candidates.*.status.*.phase",
+      "candidates.*.status.*.pass",
+      "candidates.*.status.*.since",
+      "candidates.*.status.*.updatedAt",
+      "candidates.*.status.*.url",
+      "candidates.*.status.*.verified.ok",
+      "candidates.*.status.*.failure.step",
+      "candidates.*.status.*.failure.owner"
+    ],
+    "records": [
+      {
+        "collection": "candidates",
+        "into": "candidates",
+        "key": "id",
+        "value": "view",
+        "shape": "array"
+      }
+    ],
+    "document": {
+      "collection": "metadata",
+      "id": "root"
+    }
+  }
+}

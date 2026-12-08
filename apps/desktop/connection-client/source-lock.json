@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "name": "worka-tunnel",
+  "module": "worka.local/connection",
+  "go": "1.26.0",
+  "upstream": {
+    "repository": "https://github.com/tiann/tunwg",
+    "revision": "7d13cc77ae8a489cae5f1d86d86091d27764fee2",
+    "module": "github.com/ntnj/tunwg",
+    "replacement": "github.com/tiann/tunwg",
+    "version": "v0.0.0-20260908100717-7d13cc77ae8a",
+    "sum": "h1:8+FB1YHVHUljbJV95NDZWrPds/tEylxTg2o3c/sn74g=",
+    "license": "MIT"
+  },
+  "productionGoFiles": [
+    "main.go",
+    "peer.go",
+    "production.go"
+  ],
+  "files": {
+    "cmd/worka-tunnel/main.go": {
+      "gitBlob": "be1858d37bc01c31744e88a569aef078af68839f",
+      "sha256": "cd3978a8417765a37e8771b18b9be85d302b8faac87edfa157b250e65f26db49",
+      "bytes": 6689
+    },
+    "cmd/worka-tunnel/main_test.go": {
+      "gitBlob": "051a93a2533db2f72357949afc6ecbd39ebaf672",
+      "sha256": "f1fee5856a2b3202fa8b554df38aba4d225af647627228e848955d7cdbfcac00",
+      "bytes": 5123
+    },
+    "cmd/worka-tunnel/production.go": {
+      "gitBlob": "17d7ef156cd86a73320de77058769090b0b5a514",
+      "sha256": "71e82030aaeef9a4aa52719db40307b73a6ee7a364a8a88717216854321acec5",
+      "bytes": 234
+    },
+    "cmd/worka-tunnel/production_test.go": {
+      "gitBlob": "993029ff3df55820ef210b482d5ed9b0ff4e2420",
+      "sha256": "05c56cd0e4d78e48879ca800500334f975cb1be50d61b293b8bb30ef230540bd",
+      "bytes": 337
+    },
+    "go.mod": {
+      "gitBlob": "efdd570e71f5162ecc90be7240213779bfca1660",
+      "sha256": "f030208596173d9dd87e7343f2552fa4ea734b38f53f0937b1a4421e294ac02a",
+      "bytes": 1762
+    },
+    "go.sum": {
+      "gitBlob": "95223d4784c91f09cd83200a70da55f5128cbeeb",
+      "sha256": "3dc8b32e03db49445ebd402bf4f9975a1e3cea1885ca6e3a4afcbfddebab94ed",
+      "bytes": 6855
+    },
+    "LICENSE": {
+      "gitBlob": "abbafa36be293dc9e69414d4366537391c7834bf",
+      "sha256": "d8ac11fb1304443975a04293266bc30227d0dbf01a44f9d51d9ece096aadbe36",
+      "bytes": 1067
+    },
+    "build-client.py": {
+      "gitBlob": "74a8cbfecb304ac7570a03c4b9edf695e613505d",
+      "sha256": "7a413051e2d4ecf2570bd947b39d5e5c00023e8578b02cea41aef7d4abeed194",
+      "bytes": 3954
+    },
+    "carrier-overlay/client-relay.fragment": {
+      "gitBlob": "d9464a6667386e94ebaabdd6e32cbb67e0de7f31",
+      "sha256": "54d415319b8f90d0f9dd9b8981bd3565c064d705c670c8dcc4ce5242ba451b99",
+      "bytes": 1152
+    },
+    "carrier-overlay/relay_framed.go": {
+      "gitBlob": "ecbe7410e7b8a8d2b06b90f42af1cef83057302f",
+      "sha256": "7e8a8dd77f47d2566ac8415434189efd72d4e883dd6cb2a322e8770cdf6958bc",
+      "bytes": 5233
+    },
+    "carrier-overlay/relay_framed_test.go": {
+      "gitBlob": "8c1841f2a3543194cce99298ec41ce310e201494",
+      "sha256": "202e0d36e7c032920358c5fba41080d0a4cf2a0b00c21782860421bec65b9564",
+      "bytes": 14327
+    },
+    "carrier-overlay/relay_server_test.go": {
+      "gitBlob": "70438c311568ecc9518731d56a744d161b5e9f73",
+      "sha256": "36c90cadcbdebcc63d52967cbe99b3afa8ebd1822ac07fd40d6c8629b90d1ac3",
+      "bytes": 1638
+    },
+    "carrier-overlay/server-relay.fragment": {
+      "gitBlob": "5a3c8e08fa1179f7adc5498a97dd08bf70b90920",
+      "sha256": "a826a09d122b9e88b3977ce1d471c414d5a3caaf28440c86b6171ec765defbf2",
+      "bytes": 685
+    },
+    "carrier-overlay/upstream.json": {
+      "gitBlob": "e7c5d5f51009cdb4f4a6c44f9841c8797dda9ce6",
+      "sha256": "2834b9e2524e4b4e5db848ed425477ba6bb061411843d93f435590c82d47524b",
+      "bytes": 440
+    },
+    "carrier_overlay.py": {
+      "gitBlob": "b2c5154e490009651d33e8f2dbd4ac2c643623de",
+      "sha256": "aee3fecb333866dff27cce52ddb08d44968ddc82fdb5a282f5c9e24e3e908a01",
+      "bytes": 2814
+    },
+    "cmd/worka-tunnel/peer.go": {
+      "gitBlob": "9f9c195db207cdf2bf30d3e1b7d1df5619e9bfb7",
+      "sha256": "f2ce71df7d29fccca522193b4f5fd2706d7e8da1ee79fedec638759fcef4ac27",
+      "bytes": 10474
+    },
+    "cmd/worka-tunnel/peer_test.go": {
+      "gitBlob": "c0ffa9f24ddb73735f443c1effb838b882d9942d",
+      "sha256": "dd09cb5feae43d39e8faae141143e2227599957ac01675174a1560a6bff48758",
+      "bytes": 6173
+    }
+  },
+  "carrier": {
+    "protocol": "length-v1",
+    "replacement": "./.worka-carrier-upstream"
+  }
+}

@@ -1,0 +1,4 @@
+import { defineMessages } from '@realiz3r/worka-runtime';
+export const messages = defineMessages('zh-CN', {
+  noteName:'事项清单', title:'事项名称', add:'添加', empty:'暂无未归档事项', emptyHint:'添加事项，或查看已归档事项。', open:'查看全部', progress:'清单完成', list:'事项清单', count:'完成进度', entries:'记录数', latest:'最新记录', summary:'内容摘要', emptyRecordHint:'添加内容，或查看已归档事项。', archive:'归档', restore:'恢复', archived:'已归档', showArchived:'查看已归档', hideArchived:'隐藏已归档', archiveItem:'归档事项', restoreItem:'恢复事项',
+}, {en:{noteName:'Starter list',title:'Item title',add:'Add',empty:'No active items',emptyHint:'Add an item or view archived items.',open:'View all',progress:'Completed items',list:'Items',count:'Completion progress',entries:'Entries',latest:'Latest entry',summary:'Summary',emptyRecordHint:'Add an entry or view archived items.', archive:'Archive', restore:'Restore', archived:'Archived', showArchived:'Show archived', hideArchived:'Hide archived', archiveItem:'Archive item', restoreItem:'Restore item'}});

@@ -1,0 +1,17 @@
+{
+  "commit": "687f282e8625c6b8d11ff58211a90524be2e4317",
+  "version": "0.2.1-rc.2",
+  "files": {
+    "src/css-modules.d.ts": "e28410d74a0d763364c04fa690c2ca2202ad3019c74f8f5205e8dc6cba69c02f",
+    "src/index.ts": "4a27dae71056521f33897160de6cf497bb5949bda12f37ea485fb7a5e54d48ff",
+    "src/client/provider-order.ts": "4eec9d5c9a7c5224102a6438260ce96d5c52b228bf070faf73258d645cb80638",
+    "src/client/ModelSelect.tsx": "081a79904b09e45c3226e39baa711ed1c72138f00f3d29ba1f0c1aa5c3b768cb",
+    "src/client/directory.ts": "305ad0c95eabf8d314c648eb9e4614c356ebd080d864216b2995a49981bfcd42",
+    "src/client/locales.ts": "e29c5fd48a916f15a00a608a1ddef079527637b9295c41a933becc290f8ef231",
+    "src/client/ModelSelect.module.css": "7754687bfd5b18693e326f29367bf96a5ecf2906f0a00da82290406c9f12f80b",
+    "src/client/slots.ts": "861e034b0d527c15469372fd0f27dd5201330bf45deb0b7bf6a0101c6adfef00",
+    "src/client/index.ts": "5d069997b930a98967b320d9581d027fb132c3c85f2a7310941cc7ed8773c25a",
+    "src/client/service.ts": "488f7634405fe666728ab9687d7bfe57b3d96e2309aebe5fb838e279718472f5",
+    "src/client/catalog.ts": "751568938f6918a8e7734b44ab003bdf53e9390d7264dab6501fb582558a955d"
+  }
+}

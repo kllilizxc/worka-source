@@ -1,0 +1,27 @@
+.harness/
+.workbench/
+.verification/
+.playwright-cli/
+.tmp/
+.git/
+node_modules/
+**/node_modules/
+artifacts/
+*.tgz
+*.log
+.env*
+
+templates/**/.dsh-tailwind*.css
+
+# Defense in depth; supported release packing uses the audited production stage.
+**/*.map
+/src/
+/sdk/*/src/
+/apps/
+/services/
+/tests/
+/scripts/
+/docs/design/
+/docs/verification/
+plugins/**/src/
+plugins/**/scripts/*.ts

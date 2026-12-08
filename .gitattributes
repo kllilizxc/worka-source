@@ -1,0 +1,3 @@
+# Preserve pinned upstream text hashes under core.autocrlf; leave binaries intact.
+/vendor/** text=auto eol=lf
+/apps/desktop/connection-client/** text=auto eol=lf

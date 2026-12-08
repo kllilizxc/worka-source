@@ -1,0 +1,34 @@
+{
+  "repos": {
+    "my-app": {
+      "host": "github.com",
+      "owner": "YOUR_ORG",
+      "name": "YOUR_REPO",
+      "ci": {
+        "provider": "github-actions",
+        "workflows": [
+          ".github/workflows/ci.yml"
+        ],
+        "branches": {
+          ".github/workflows/ci.yml": [
+            "main"
+          ]
+        }
+      },
+      "cd": {
+        "provider": "github-actions",
+        "environments": [
+          "production"
+        ]
+      }
+    }
+  },
+  "targets": {
+    "my-app-production": {
+      "provider": "github",
+      "repo": "my-app",
+      "environment": "prod",
+      "githubEnvironment": "production"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "now": "2026-11-24T09:00:00+08:00",
+  "documents": [
+    {
+      "collection": "card",
+      "id": "main",
+      "value": {
+        "kind": "message",
+        "text": "周四上午 10:00 对齐发布清单：\n- 核对线上配置与监控告警\n- 确认回滚脚本已验证",
+        "source": {
+          "role": "assistant",
+          "label": "AI 回复",
+          "pinnedAt": 1763967600000
+        },
+        "updatedAt": 1763967600000
+      }
+    }
+  ]
+}
