@@ -2,7 +2,9 @@
 
 Worka is a visual workspace for AI-assisted work. Organize conversations, interactive notes, and ongoing agent tasks on a persistent canvas. Connections let notes hand off work or react to changes without losing the original context.
 
-This repository is a standalone source snapshot, not the project's development or release repository. It includes the Web workbench, SDK, templates, and desktop and mobile client sources. It does not include the original Git history, internal distribution settings, or release and deployment workflows.
+This is the open-source Worka repository. It includes the Web workbench, SDK, templates, and desktop and mobile client sources. Signed downloads are published separately.
+
+Issues and pull requests are welcome. See [Contributing](CONTRIBUTING.md) for local build and review steps.
 
 - [Product downloads and release notes](https://github.com/kllilizxc/worka-releases/releases)
 - [Published package and usage examples](https://www.npmjs.com/package/@realiz3r/worka)
